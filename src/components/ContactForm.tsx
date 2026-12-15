@@ -139,6 +139,7 @@ export default function ContactForm() {
             _replyto: v.email,
             _subject: `Project inquiry — ${v.projectType} — ${v.name}`,
             _template: "table",
+            _captcha: "false",
             project_type: v.projectType,
             budget: v.budget || "Not specified",
             white_label: v.whiteLabel ? "Yes" : "No",
@@ -182,10 +183,12 @@ export default function ContactForm() {
     <div>
       {sent() ? (
         <div class="fsent" role="status">
-          <p class="meta">Inquiry sent</p>
+          <p class="meta">Thank you</p>
+          <h2 class="font-display thanks-h">Thank you, {sentName()}.</h2>
           <p>
-            Thanks, {sentName()}. Your project details have been delivered directly to{" "}
-            <strong>{CONTACT_EMAIL}</strong>. Expect a personal reply within one business day.
+            Your project details have been sent directly to{" "}
+            <strong>{CONTACT_EMAIL}</strong>. I appreciate you reaching out
+            and will reply personally within one business day.
           </p>
           <button
             type="button"
