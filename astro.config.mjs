@@ -21,12 +21,16 @@ export default defineConfig({
       provider: fontProviders.fontshare(),
       name: "Melodrama",
       cssVariable: "--font-display",
-      weights: [400, 500, 600],
+      weights: [400],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["Georgia", "serif"],
     },
   ],
+
+  build: {
+    inlineStylesheets: "always",
+  },
 
   vite: {
     build: {

@@ -35,11 +35,7 @@
       });
     };
 
-    // Hero: above the fold, staggered on load.
-    const hero = Array.from(document.querySelectorAll("[data-hero]"));
-    if (hero.length > 0) show(hero, "14px", 800, 90);
-
-    // Scroll reveals: singles + staggered groups.
+    // Hero stays immediately painted for zero LCP delay; animate below-the-fold reveals only.
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -62,12 +58,7 @@
       const boot = () => {
         import("lenis")
           .then(({ default: Lenis }) => {
-            const lenis = new Lenis({ anchors: true });
-            const raf = (time: number) => {
-              lenis.raf(time);
-              requestAnimationFrame(raf);
-            };
-            requestAnimationFrame(raf);
+            new Lenis({ anchors: true, autoRaf: true });
           })
           .catch(() => {});
       };

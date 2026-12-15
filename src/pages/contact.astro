@@ -25,8 +25,10 @@ import Footer from "../components/Footer.astro";
       <aside class="aside" aria-label="Contact details">
         <div class="ablock">
           <p class="meta h">Direct</p>
-          <p class="big">
-            <a href="mailto:webcodersevvy@gmail.com">webcodersevvy@gmail.com</a>
+          <p>
+            <a href="mailto:webcodersevvy@gmail.com" class="meta email">
+              webcodersevvy@gmail.com
+            </a>
           </p>
           <p class="meta">
             Replies within 1 business day · India (IST, UTC+5:30)
@@ -162,6 +164,10 @@ import Footer from "../components/Footer.astro";
   .elsewhere {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .email {
+    text-decoration: none;
   }
 
   @media (min-width: 900px) {

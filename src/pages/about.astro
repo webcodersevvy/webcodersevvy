@@ -42,8 +42,9 @@ const principles = [
         <img
           src="/images/about-portrait.webp"
           alt="Editorial studio portrait of Sewak Singh (Sevvy) at a minimalist low base wooden chair"
-          width="960"
-          height="1200"
+          width="840"
+          height="1050"
+          fetchpriority="high"
           decoding="async"
         />
       </div>
@@ -166,11 +167,16 @@ const principles = [
     padding-bottom: var(--s-12);
   }
 
+  .grid > * {
+    min-width: 0;
+  }
+
   .portrait {
     aspect-ratio: 4 / 5;
     border: var(--rule);
     background: var(--line);
     overflow: hidden;
+    width: 100%;
     max-width: 420px;
   }
 
@@ -186,9 +192,10 @@ const principles = [
   .elsewhere {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: start;
     align-items: center;
-    gap: 1rem;
+    gap: var(--s-2) var(--s-4);
   }
 
   .elsewhere a {
@@ -203,19 +210,21 @@ const principles = [
     max-width: 62ch;
     color: var(--ink-60);
     margin: 0 0 var(--s-4);
+    overflow-wrap: break-word;
   }
 
   .facts {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-4);
+    grid-template-columns: 1fr;
+    gap: var(--s-4) var(--s-6);
     margin: var(--s-6) 0 0;
     padding-top: var(--s-6);
     border-top: var(--rule);
   }
 
-  .facts div {
+  .facts > div {
     margin: 0;
+    min-width: 0;
   }
 
   .facts dt {
@@ -226,6 +235,7 @@ const principles = [
   .facts dd {
     margin: 0;
     font-weight: 500;
+    overflow-wrap: anywhere;
   }
 
   .prin {
@@ -277,10 +287,20 @@ const principles = [
     color: var(--ink-60);
   }
 
+  @media (min-width: 560px) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
   @media (min-width: 900px) {
     .grid {
       grid-template-columns: 340px 1fr;
       gap: var(--s-12);
+    }
+
+    .portrait {
+      max-width: none;
     }
 
     .prin ol {

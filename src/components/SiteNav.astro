@@ -23,7 +23,7 @@ const current = Astro.url.pathname;
       </ul>
       <a class="btn btn-nav" href="/contact">Start a project</a>
     </nav>
-    <MobileMenu client:load links={links} current={current} />
+    <MobileMenu client:media="(max-width: 899px)" links={links} current={current} />
   </div>
 </header>
 

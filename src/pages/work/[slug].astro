@@ -124,7 +124,14 @@ const structured = [
         <h2 class="meta ehead">Visual evidence</h2>
         {d.evidence.map((item: { image: string; alt: string; caption: string }) => (
           <figure class="ev">
-            <img src={`/${item.image}`} alt={item.alt} loading="lazy" decoding="async" />
+            <img
+              src={`/${item.image}`}
+              alt={item.alt}
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption class="meta">{item.caption}</figcaption>
           </figure>
         ))}
