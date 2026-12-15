@@ -199,6 +199,23 @@ import Footer from "../components/Footer.astro";
     padding-left: 1.25rem;
   }
 
+  .fallback-row {
+    margin: var(--s-4) 0 0;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .btn[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
   .fsent {
     border: 2px solid var(--ink);
     padding: var(--s-8);

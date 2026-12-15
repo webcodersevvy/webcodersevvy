@@ -14,8 +14,8 @@ function validate(v: Fields): Record<string, string> {
   return errs;
 }
 
-// Composes a validated mailto: draft addressed to Sewak Singh's direct inbox.
 const CONTACT_EMAIL = "webcodersevvy@gmail.com";
+const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 const projectTypes = [
   "Shopify Theme Development",
@@ -36,13 +36,39 @@ type Fields = {
   budget: string;
   message: string;
   whiteLabel: boolean;
+  website: string;
 };
 
-const empty: Fields = { name: "", email: "", projectType: "", budget: "", message: "", whiteLabel: false };
+const empty: Fields = {
+  name: "",
+  email: "",
+  projectType: "",
+  budget: "",
+  message: "",
+  whiteLabel: false,
+  website: "",
+};
+
+function buildMailto(v: Inquiry) {
+  const subject = `Project inquiry — ${v.projectType} — ${v.name}`;
+  const body = [
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    `Project type: ${v.projectType}`,
+    `Budget: ${v.budget || "—"}`,
+    `White-label: ${v.whiteLabel ? "Yes" : "No"}`,
+    ``,
+    v.message,
+  ].join("\n");
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function ContactForm() {
   const [values, setValues] = createSignal<Fields>({ ...empty });
   const [errors, setErrors] = createSignal<Record<string, string>>({});
+  const [submitting, setSubmitting] = createSignal(false);
+  const [submitError, setSubmitError] = createSignal("");
+  const [sentName, setSentName] = createSignal("");
   const [sent, setSent] = createSignal(false);
   const [mailto, setMailto] = createSignal("");
 
@@ -58,8 +84,10 @@ export default function ContactForm() {
     });
   };
 
-  const onSubmit = (e: Event) => {
+  const onSubmit = async (e: Event) => {
     e.preventDefault();
+    if (submitting()) return;
+
     const errs = validate(values());
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
@@ -67,20 +95,85 @@ export default function ContactForm() {
       document.getElementById("form-errors")?.focus();
       return;
     }
-    const v = { ...values(), name: values().name.trim(), email: values().email.trim(), message: values().message.trim() } satisfies Inquiry;
-    const subject = `Project inquiry — ${v.projectType} — ${v.name}`;
-    const body = [
-      `Name: ${v.name}`,
-      `Email: ${v.email}`,
-      `Project type: ${v.projectType}`,
-      `Budget: ${v.budget || "—"}`,
-      `White-label: ${v.whiteLabel ? "Yes" : "No"}`,
-      ``,
-      v.message,
-    ].join("\n");
-    setMailto(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+
+    const v = {
+      name: values().name.trim(),
+      email: values().email.trim(),
+      projectType: values().projectType.trim(),
+      budget: values().budget.trim(),
+      message: values().message.trim(),
+      whiteLabel: values().whiteLabel,
+      website: values().website,
+    } satisfies Inquiry;
+
+    const mailtoHref = buildMailto(v);
+    setMailto(mailtoHref);
     setErrors({});
-    setSent(true);
+    setSubmitError("");
+    setSubmitting(true);
+
+    try {
+      const apiRes = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(v),
+      });
+      const apiData = (await apiRes.json().catch(() => ({}))) as {
+        ok?: boolean;
+        delivered?: boolean;
+        mode?: string;
+        error?: string;
+      };
+
+      if (!apiRes.ok) {
+        throw new Error(apiData.error || "Unable to submit inquiry.");
+      }
+
+      if (apiData.mode === "client_relay") {
+        const relayRes = await fetch(FORMSUBMIT_AJAX_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: v.name,
+            email: v.email,
+            _replyto: v.email,
+            _subject: `Project inquiry — ${v.projectType} — ${v.name}`,
+            _template: "table",
+            project_type: v.projectType,
+            budget: v.budget || "Not specified",
+            white_label: v.whiteLabel ? "Yes" : "No",
+            message: v.message,
+            _honey: v.website,
+          }),
+        });
+
+        const relayData = (await relayRes.json().catch(() => ({}))) as {
+          success?: boolean | string;
+          message?: string;
+        };
+
+        const isSuccess = relayData.success === true || relayData.success === "true";
+        if (!relayRes.ok || !isSuccess) {
+          throw new Error(
+            relayData.message ||
+              "Direct delivery could not complete right now. Use the direct email button below so nothing is lost.",
+          );
+        }
+      }
+
+      setSentName(v.name);
+      setSent(true);
+      setValues({ ...empty });
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Something went wrong sending your message. You can still send via email below.";
+      setSubmitError(msg);
+      document.getElementById("form-submit-error")?.focus();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const err = (k: string) => errors()[k];
@@ -89,31 +182,28 @@ export default function ContactForm() {
     <div>
       {sent() ? (
         <div class="fsent" role="status">
-          <p class="meta">Ready to send</p>
+          <p class="meta">Inquiry sent</p>
           <p>
-            Your inquiry is composed and validated. Your email client should open with the draft —
-            just press send. Prefer to copy-paste? The draft opens from the button below.
-          </p>
-          <p>
-            <a class="btn" href={mailto()}>
-              Open email draft <span aria-hidden="true">→</span>
-            </a>
+            Thanks, {sentName()}. Your project details have been delivered directly to{" "}
+            <strong>{CONTACT_EMAIL}</strong>. Expect a personal reply within one business day.
           </p>
           <button
             type="button"
             class="btn btn-ghost"
             onClick={() => {
               setSent(false);
+              setSentName("");
+              setSubmitError("");
               setValues({ ...empty });
             }}
           >
-            Start over
+            Send another inquiry
           </button>
         </div>
       ) : (
         <form novalidate onSubmit={onSubmit} aria-describedby="form-note">
           <p id="form-note" class="meta fnote">
-            All fields marked * are required. Validated in your browser; nothing is stored.
+            All fields marked * are required. Delivered directly to {CONTACT_EMAIL}.
           </p>
           {Object.keys(errors()).length > 0 && (
             <div id="form-errors" class="fsum" role="alert" tabindex="-1">
@@ -129,6 +219,33 @@ export default function ContactForm() {
               </ul>
             </div>
           )}
+
+          {submitError() && (
+            <div id="form-submit-error" class="fsum" role="alert" tabindex="-1">
+              <p class="meta">Delivery issue</p>
+              <p>{submitError()}</p>
+              {mailto() && (
+                <p class="fallback-row">
+                  <a class="btn btn-ghost" href={mailto()}>
+                    Send via email app instead <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              )}
+            </div>
+          )}
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input
+              id="f-website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              value={values().website}
+              onInput={set("website")}
+            />
+          </div>
 
           <div class="fgrid">
             <div class="field">
@@ -229,8 +346,9 @@ export default function ContactForm() {
             <label for="f-whiteLabel">This is a white-label / agency inquiry</label>
           </div>
 
-          <button class="btn" type="submit">
-            Compose inquiry <span aria-hidden="true">→</span>
+          <button class="btn" type="submit" disabled={submitting()} aria-busy={submitting()}>
+            {submitting() ? "Sending inquiry…" : "Send inquiry"}{" "}
+            <span aria-hidden="true">→</span>
           </button>
         </form>
       )}
