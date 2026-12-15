@@ -4,7 +4,10 @@ import SectionHeading from "./SectionHeading.astro";
 import "../styles/rows.css";
 
 type WorkEntry = CollectionEntry<"work">;
-const items: WorkEntry[] = (await getCollection("work", (entry: WorkEntry) => entry.data.status === "published")).slice(0, 4);
+const all: WorkEntry[] = await getCollection("work", (e: WorkEntry) => e.data.status === "published");
+const items: WorkEntry[] = all
+  .sort((a: WorkEntry, b: WorkEntry) => Number(b.data.featured) - Number(a.data.featured) || Number(b.data.kind === "concept") - Number(a.data.kind === "concept"))
+  .slice(0, 4);
 const slugOf = (entry: WorkEntry) => entry.id.replace(/\.mdx?$/, "");
 ---
 
@@ -15,10 +18,10 @@ const slugOf = (entry: WorkEntry) => entry.id.replace(/\.mdx?$/, "");
       label="Selected Work"
       title="Proof, not promises"
       headingId="work-heading"
-      blurb="[Placeholder intro] A short index of representative engagements. Full case studies document challenge, approach, implementation, and verified outcomes."
+      blurb="A curated index of representative engagements across Shopify, headless commerce, Webflow, Framer, and frontend systems."
     />
     {items.length === 0 ? (
-      <p class="meta">[Placeholder — published case studies]</p>
+      <p class="meta">No published case studies yet.</p>
     ) : (
       <ul class="rows" data-reveal-group>
         {items.map((p, i) => (
@@ -27,10 +30,14 @@ const slugOf = (entry: WorkEntry) => entry.id.replace(/\.mdx?$/, "");
               <span class="idx meta" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <span class="rt">
                 <span class="rtitle">{p.data.title}</span>
-                <span class="rclient meta">{p.data.client}</span>
+                <span class="rclient meta">
+                  {p.data.client}
+                  {p.data.kind === "concept" ? " · Concept" : ""}
+                  {p.data.repoUrl ? " · GitHub" : ""}
+                </span>
               </span>
               <span class="rtype meta">{p.data.projectType}</span>
-              <span class="ryear meta">{p.data.year}</span>
+              {/* <span class="ryear meta">{p.data.year}</span> */}
               <span class="arr" aria-hidden="true">→</span>
             </a>
           </li>

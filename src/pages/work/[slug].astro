@@ -21,7 +21,8 @@ const { Content } = await render(entry);
 const slug = (entry as WorkEntry).id.replace(/\.mdx?$/, "");
 const d = entry.data;
 
-const all: WorkEntry[] = await getCollection("work", (e: WorkEntry) => e.data.status === "published");
+const all: WorkEntry[] = (await getCollection("work", (e: WorkEntry) => e.data.status === "published"))
+  .sort((a: WorkEntry, b: WorkEntry) => Number(b.data.kind === "concept") - Number(a.data.kind === "concept"));
 const at = all.findIndex((e) => e.id === entry.id);
 const prev = at > 0 ? all[at - 1] : undefined;
 const next = at >= 0 && at < all.length - 1 ? all[at + 1] : undefined;
@@ -37,6 +38,7 @@ const structured = [
     name: d.title,
     description: d.description,
     url: pageUrl,
+    ...(d.repoUrl ? { codeRepository: d.repoUrl } : {}),
     datePublished: d.year,
     author: { "@type": "Person", name: "Sewak Singh", alternateName: "Sevvy" },
     about: d.stack,
@@ -64,23 +66,52 @@ const structured = [
           <a href="/work">Work</a><span aria-hidden="true"> / </span>
           <span aria-current="page">{d.title}</span>
         </nav>
-        <p class="meta eyebrow">{d.client} — {d.projectType} — {d.year}</p>
+        <p class="meta eyebrow">
+          {d.client} — {d.projectType}
+          {d.kind === "concept" && " — Concept Project"} — {d.year}
+        </p>
         <h1 id="page-title" class="font-display h">{d.title}</h1>
         <p class="lead">{d.description}</p>
+        {(d.repoUrl || d.liveUrl) && (
+          <div class="links-row">
+            {d.repoUrl && (
+              <a class="btn" href={d.repoUrl} target="_blank" rel="noopener noreferrer">
+                View GitHub Repo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {d.liveUrl && (
+              <a class="btn btn-ghost" href={d.liveUrl} target="_blank" rel="noopener noreferrer">
+                Live Preview <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )}
         <dl class="meta-grid">
-          <div><dt class="meta">Client</dt><dd>{d.client}</dd></div>
-          <div><dt class="meta">Type</dt><dd>{d.projectType}</dd></div>
+          <div><dt class="meta">Client / Brand</dt><dd>{d.client}</dd></div>
+          <div><dt class="meta">Type</dt><dd>{d.kind === "concept" ? `${d.projectType} (Concept)` : d.projectType}</dd></div>
           <div><dt class="meta">Role</dt><dd>{d.role}</dd></div>
           <div><dt class="meta">Year</dt><dd>{d.year}</dd></div>
           <div><dt class="meta">Services</dt><dd>{d.services.join(" · ")}</dd></div>
           <div><dt class="meta">Stack</dt><dd class="tags">{d.stack.map((t: string) => <span class="tag">{t}</span>)}</dd></div>
         </dl>
-        {d.deliverables.length > 0 && (
-          <div class="deliv">
-            <p class="meta">Deliverables</p>
-            <ul>
-              {d.deliverables.map((x: string) => <li>{x}</li>)}
-            </ul>
+        {(d.features.length > 0 || d.deliverables.length > 0) && (
+          <div class="spec-lists">
+            {d.features.length > 0 && (
+              <div class="deliv">
+                <p class="meta">Key features</p>
+                <ul>
+                  {d.features.map((f: string) => <li>{f}</li>)}
+                </ul>
+              </div>
+            )}
+            {d.deliverables.length > 0 && (
+              <div class="deliv">
+                <p class="meta">Deliverables</p>
+                <ul>
+                  {d.deliverables.map((x: string) => <li>{x}</li>)}
+                </ul>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -98,8 +129,8 @@ const structured = [
           </figure>
         ))}
         {d.evidence.length === 0 && (
-          <div class="ebox" role="img" aria-label="[Placeholder — visual evidence]">
-            <span class="meta">[Placeholder — visual evidence]</span>
+          <div class="ebox" role="img" aria-label="Visual evidence preview unavailable">
+            <span class="meta">Visual evidence preview unavailable</span>
           </div>
         )}
       </div>
@@ -161,6 +192,26 @@ const structured = [
     margin: var(--s-6) 0 0;
   }
 
+  .links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+
+  .spec-lists {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+    margin-top: var(--s-6);
+  }
+
+  @media (min-width: 768px) {
+    .spec-lists {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
   .meta-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -192,7 +243,7 @@ const structured = [
   }
 
   .deliv {
-    margin-top: var(--s-6);
+    margin-top: 0;
   }
 
   .deliv .meta {

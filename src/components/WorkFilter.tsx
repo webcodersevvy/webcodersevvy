@@ -6,13 +6,19 @@ export interface WorkListEntry {
   client: string;
   type: string;
   year: string;
+  kind?: "client" | "concept";
+  repoUrl?: string;
 }
 
 export default function WorkFilter(props: { entries: WorkListEntry[]; types: string[] }) {
   const [active, setActive] = createSignal("All");
-  const filters = () => ["All", ...props.types];
-  const visible = () =>
-    active() === "All" ? props.entries : props.entries.filter((e) => e.type === active());
+  const filters = () => ["All", "Concept Projects", ...props.types];
+  const visible = () => {
+    const f = active();
+    if (f === "All") return props.entries;
+    if (f === "Concept Projects") return props.entries.filter((e) => e.kind === "concept");
+    return props.entries.filter((e) => e.type === f);
+  };
 
   return (
     <div>
@@ -44,7 +50,11 @@ export default function WorkFilter(props: { entries: WorkListEntry[]; types: str
                 </span>
                 <span class="rt">
                   <span class="rtitle">{p.title}</span>
-                  <span class="rclient meta">{p.client}</span>
+                  <span class="rclient meta">
+                    {p.client}
+                    {p.kind === "concept" ? " · Concept" : ""}
+                    {p.repoUrl ? " · GitHub" : ""}
+                  </span>
                 </span>
                 <span class="rtype meta">{p.type}</span>
                 <span class="ryear meta">{p.year}</span>

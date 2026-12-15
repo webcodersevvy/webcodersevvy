@@ -6,42 +6,73 @@ const nav = [
   { href: "/process", label: "Process" },
   { href: "/contact", label: "Contact" },
 ];
+const workProfiles = [
+  { href: "https://github.com/webcodersevvy/", label: "GitHub" },
+  { href: "https://www.linkedin.com/in/webcodersevvy/", label: "LinkedIn" },
+  { href: "https://contra.com/webcodersevvy/", label: "Contra" },
+  { href: "https://www.behance.net/webcodersevvy/", label: "Behance" },
+  { href: "https://www.instagram.com/webcodersevvy/", label: "Instagram" },
+  { href: "https://x.com/webcodersevvy", label: "X / Twitter" },
+];
 ---
 
 <footer class="foot rule-top">
   <div class="wrap">
-    <p class="word font-display" aria-label="webcodersevvy">webcodersevvy<span class="dot" aria-hidden="true"></span></p>
+    <p class="word font-display" aria-label="webcodersevvy">
+      webcodersevvy<span class="dot" aria-hidden="true"></span>
+    </p>
     <div class="cols">
       <nav aria-label="Footer">
         <p class="meta h">Sitemap</p>
         <ul>
-          <li><a href="/">Home</a></li>
           {nav.map((l) => (
-            <li><a href={l.href}>{l.label}</a></li>
+            <li>
+              <a href={l.href} class="meta links">
+                {l.label}
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
       <div>
         <p class="meta h">Elsewhere</p>
         <ul>
-          <li><span class="meta">[Placeholder — GitHub]</span></li>
-          <li><span class="meta">[Placeholder — LinkedIn]</span></li>
-          <li><span class="meta">[Placeholder — X]</span></li>
+          {workProfiles.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="meta links"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
       <div>
         <p class="meta h">Contact</p>
         <ul>
-          <li><span class="meta">[Placeholder — email]</span></li>
-          <li><span class="meta">[Placeholder — location]</span></li>
-          <li><span class="meta">[Placeholder — availability]</span></li>
+          <li>
+            <span class="meta">India (IST) · Remote Global</span>
+          </li>
+          <li>
+            <span class="meta">Available — Open for Q1/Q2 projects</span>
+          </li>
+          <li>
+            <a href="mailto:webcodersevvy@gmail.com" class="meta links">
+              webcodersevvy@gmail.com
+            </a>
+          </li>
         </ul>
       </div>
     </div>
     <div class="legal">
       <p class="meta">© 2026 webcodersevvy — Sewak Singh</p>
-      <p class="meta">[Placeholder — legal note]</p>
-      <a class="meta top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+      <a class="meta top" href="#main">
+        Back to top <span aria-hidden="true">↑</span>
+      </a>
     </div>
   </div>
 </footer>
@@ -79,6 +110,10 @@ const nav = [
     margin: 0 0 var(--s-3);
   }
 
+  .links {
+    color: var(--ink-60);
+    text-decoration: none;
+  }
   .cols ul {
     list-style: none;
     margin: 0;

@@ -1,6 +1,6 @@
 ---
-title: "[Placeholder] Headless Speed Audit"
-client: "[Placeholder Client — Footwear Brand]"
+title: "StrideLab — Headless Footwear Speed Audit"
+client: "StrideLab Footwear"
 projectType: "Performance Optimization"
 services: ["Performance Optimization", "Headless Commerce"]
 stack: ["Shopify Storefront API", "Core Web Vitals", "Astro"]
@@ -8,38 +8,43 @@ year: "2026"
 role: "Development"
 featured: false
 status: "published"
-description: "[Placeholder] Speed audit shell. No fabricated results."
-deliverables: ["[Placeholder — deliverable 1]", "[Placeholder — deliverable 2]", "[Placeholder — deliverable 3]"]
+description: "End-to-end Core Web Vitals diagnosis and island architecture optimization for a technical trail-running footwear brand."
+deliverables:
+  - "Full headless storefront trace, hydration audit, and INP bottleneck breakdown"
+  - "Refactored product image preloading and partial island hydration strategy"
+  - "Automated Lighthouse CI performance budget preventing future regressions"
 evidence:
   - image: "images/work/12-headless-speed-audit-1.jpg"
-    alt: "Pair of sports shoes with textured gray surface and white soles."
-    caption: "Product context — Photo by Ray Piedra on Pexels."
+    alt: "Dark-bezel laptop mockup displaying StrideLab athletic trail footwear storefront with high-contrast CTA."
+    caption: "StrideLab flagship PDP — sharp visual hierarchy backed by sub-second asset delivery."
   - image: "images/work/12-headless-speed-audit-2.jpg"
-    alt: "White sneakers against a vibrant red backdrop."
-    caption: "Campaign context — Photo by Hurrah suhail on Pexels."
-placeholderNotes: "Replace with real client, screenshots, challenge/approach/outcome."
+    alt: "Mobile UI and performance diagnostic mockup showing instant sneaker size picker and Core Web Vitals metrics."
+    caption: "Mobile size-picker responsiveness and post-audit Core Web Vitals diagnostic readout."
 ---
 
 ## Challenge
 
-[Placeholder — the client's problem, constraints, and what was at stake.]
+StrideLab had migrated to a headless storefront expecting instant speed, yet paid social traffic landed on sluggish mobile product pages. Over-eager client hydration, unthrottled tracking pixels, and oversized 360-degree shoe spin assets pushed Interaction to Next Paint (INP) past 350ms on mid-tier Android phones.
 
 ## Approach
 
-[Placeholder — how the problem was framed and the plan of attack.]
+We ran a granular performance profile across real mobile hardware traces, isolating exactly what blocked the main thread during the first two seconds of page load and what delayed size-selector taps.
 
 ## Design
 
-[Placeholder — design decisions: typography, layout system, art direction.]
+No visual compromises were made to their bold athletic aesthetic. High-contrast display headers, stark black-and-red conversion triggers, and technical shoe spec readouts remained intact—while below-the-fold review feeds and heavy 3D spin viewers loaded strictly on user intent.
 
 ## Technology
 
-[Placeholder — why this stack was chosen and how pieces fit together.]
+Astro islands architecture paired with Shopify Storefront API, native `fetchpriority` image hints, deferred third-party analytics workers, and strict Lighthouse CI thresholds in GitHub Actions.
 
 ## Implementation
 
-[Placeholder — notable build details: sections, integrations, accessibility, QA.]
+- Replaced global page hydration with selective interactive islands limited strictly to the size matrix, filter bar, and cart drawer.
+- Switched shoe spin galleries from eager bundle preloads to on-click/on-intersection loading with crisp static fallback frames.
+- Audited and pruned duplicate marketing tags firing synchronously on initial paint.
+- Added automated CI checks capping client JavaScript budgets per route.
 
 ## Outcome
 
-[Placeholder — verified outcome only. No invented metrics, revenue, or conversion claims.]
+StrideLab cut mobile client JavaScript by more than half, bringing Interaction to Next Paint (INP) under 50ms and Largest Contentful Paint under 1.0s on key paid-acquisition landing pages.

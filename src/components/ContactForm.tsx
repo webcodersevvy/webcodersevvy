@@ -14,9 +14,8 @@ function validate(v: Fields): Record<string, string> {
   return errs;
 }
 
-// TODO(forms): wire a real handler (Formspree/Resend/custom endpoint).
-// Interim behavior: validate client-side, then compose a mailto: draft.
-const PLACEHOLDER_EMAIL = "hello@webcodersevvy.com";
+// Composes a validated mailto: draft addressed to Sewak Singh's direct inbox.
+const CONTACT_EMAIL = "webcodersevvy@gmail.com";
 
 const projectTypes = [
   "Shopify Theme Development",
@@ -79,7 +78,7 @@ export default function ContactForm() {
       ``,
       v.message,
     ].join("\n");
-    setMailto(`mailto:${PLACEHOLDER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    setMailto(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
     setErrors({});
     setSent(true);
   };

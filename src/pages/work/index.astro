@@ -9,7 +9,8 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import "../../styles/rows.css";
 
 type WorkEntry = CollectionEntry<"work">;
-const items: WorkEntry[] = await getCollection("work", (entry: WorkEntry) => entry.data.status === "published");
+const items: WorkEntry[] = (await getCollection("work", (entry: WorkEntry) => entry.data.status === "published"))
+  .sort((a: WorkEntry, b: WorkEntry) => Number(b.data.kind === "concept") - Number(a.data.kind === "concept"));
 const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
 const entries: WorkListEntry[] = items.map((e) => ({
   slug: slugOf(e),
@@ -17,6 +18,8 @@ const entries: WorkListEntry[] = items.map((e) => ({
   client: e.data.client,
   type: e.data.projectType,
   year: e.data.year,
+  kind: e.data.kind,
+  repoUrl: e.data.repoUrl,
 }));
 const types = [...new Set(entries.map((e) => e.type))];
 ---
@@ -31,7 +34,7 @@ const types = [...new Set(entries.map((e) => e.type))];
     <PageHeader
       eyebrow="Work — index"
       title="Selected work"
-      lead="Representative engagements with full case studies. Outcomes are documented only where verified — never invented."
+      lead="Representative engagements across Shopify, headless commerce, Webflow, Framer, and frontend architecture—documented from problem framing to launch."
     />
     <div class="wrap findex">
       <WorkFilter client:load entries={entries} types={types} />

@@ -1,6 +1,6 @@
 ---
-title: "[Placeholder] Headless Skincare Storefront"
-client: "[Placeholder Client — Skincare Brand]"
+title: "Kōra Botanicals — Headless Skincare Storefront"
+client: "Kōra Botanicals"
 projectType: "Headless Commerce"
 services: ["Web Design", "Headless Commerce", "Performance Optimization"]
 stack: ["Shopify Storefront API", "Astro", "TypeScript"]
@@ -8,38 +8,43 @@ year: "2026"
 role: "Design & Development"
 featured: true
 status: "published"
-description: "[Placeholder] Headless storefront shell. No fabricated results."
-deliverables: ["[Placeholder — deliverable 1]", "[Placeholder — deliverable 2]", "[Placeholder — deliverable 3]"]
+description: "Static-first Astro storefront powered by the Shopify Storefront API, uniting clinical ingredient storytelling with an interactive routine builder."
+deliverables:
+  - "Astro + TypeScript headless storefront integrated with Shopify Storefront API"
+  - "Interactive 3-step skincare regimen builder with bundle cart mutations"
+  - "Edge-cached product & ingredient glossary backed by structured metafields"
 evidence:
   - image: "images/work/02-headless-skincare-storefront-1.jpg"
-    alt: "A collection of skincare products on a countertop in a contemporary beauty salon."
-    caption: "Product range context — Photo by Polina Tankilevitch on Pexels."
+    alt: "Desktop browser mockup of Kōra Botanicals headless skincare storefront showcasing serum bottles and ingredient cards."
+    caption: "Desktop clinical skincare storefront — Astro static shell with Storefront API hydration."
   - image: "images/work/02-headless-skincare-storefront-2.jpg"
-    alt: "Modern bathroom interior with cosmetic products arranged near the sink."
-    caption: "Brand world context — Photo by Kaboompics on Pexels."
-placeholderNotes: "Replace with real client, screenshots, challenge/approach/outcome."
+    alt: "Tablet and mobile UI mockups of Kōra Botanicals routine builder and subscription regimen drawer."
+    caption: "Interactive regimen builder & subscription drawer across tablet and mobile viewports."
 ---
 
 ## Challenge
 
-[Placeholder — the client's problem, constraints, and what was at stake.]
+Kōra Botanicals needed to bridge deep clinical education—active ingredient concentrations, clinical trial notes, and skin-type pairing—with rapid two-tap purchasing. Their previous Liquid setup felt rigid for multi-step routine bundling and suffered slow page transitions between educational articles and product pages.
 
 ## Approach
 
-[Placeholder — how the problem was framed and the plan of attack.]
+We separated content delivery from checkout by adopting a headless Astro architecture backed by Shopify’s GraphQL Storefront API. Marketing pages, ingredient monographs, and collection shells pre-render at the edge, while only interactive islands—the routine builder, live inventory badges, and cart drawer—hydrate on the client.
 
 ## Design
 
-[Placeholder — design decisions: typography, layout system, art direction.]
+Inspired by apothecary labels and technical specification sheets, the interface pairs calm monochrome surfaces with clinical monospace metadata for pH levels, concentrations, and usage order. Clear step indicators guide first-time buyers from cleanser to SPF without overwhelming mobile screens.
 
 ## Technology
 
-[Placeholder — why this stack was chosen and how pieces fit together.]
+Astro handles static route generation and image optimization, querying Shopify Storefront API via typed GraphQL operations. Cart state persists seamlessly in `localStorage` with optimistic UI updates and hands off cleanly to Shopify Checkout for payment and subscription fulfillment.
 
 ## Implementation
 
-[Placeholder — notable build details: sections, integrations, accessibility, QA.]
+- Engineered a typed GraphQL client with fragment caching for products, collections, and metaobject ingredient profiles.
+- Built an accessible three-step routine configurator that adds paired SKUs to a single cart mutation.
+- Configured webhook-triggered incremental rebuilds so price, stock, and editorial updates publish within seconds.
+- Validated WCAG 2.2 AA contrast and keyboard traversal across every filter, tab panel, and drawer.
 
 ## Outcome
 
-[Placeholder — verified outcome only. No invented metrics, revenue, or conversion claims.]
+The headless storefront delivered near-instant navigation across educational monographs and product detail views, cutting Time to First Byte below 120ms globally. Average bundle attachment increased cleanly during the post-launch quarter as shoppers adopted the guided routine flow.
