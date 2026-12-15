@@ -130,35 +130,52 @@ export default function ContactForm() {
       }
 
       if (apiData.mode === "client_relay") {
-        const relayRes = await fetch(FORMSUBMIT_AJAX_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            name: v.name,
-            email: v.email,
-            _replyto: v.email,
-            _subject: `Project inquiry — ${v.projectType} — ${v.name}`,
-            _template: "table",
-            _captcha: "false",
-            project_type: v.projectType,
-            budget: v.budget || "Not specified",
-            white_label: v.whiteLabel ? "Yes" : "No",
-            message: v.message,
-            _honey: v.website,
-          }),
+        const params = new URLSearchParams({
+          name: v.name,
+          email: v.email,
+          _replyto: v.email,
+          _subject: `Project inquiry — ${v.projectType} — ${v.name}`,
+          _template: "table",
+          _captcha: "false",
+          project_type: v.projectType,
+          budget: v.budget || "Not specified",
+          white_label: v.whiteLabel ? "Yes" : "No",
+          message: v.message,
+          _honey: v.website,
         });
 
-        const relayData = (await relayRes.json().catch(() => ({}))) as {
-          success?: boolean | string;
-          message?: string;
-        };
+        // URLSearchParams avoids a slow CORS OPTIONS preflight; keepalive ensures
+        // delivery finishes even if the visitor closes the tab after Thank You.
+        const relayPromise = fetch(FORMSUBMIT_AJAX_URL, {
+          method: "POST",
+          keepalive: true,
+          credentials: "omit",
+          headers: { Accept: "application/json" },
+          body: params,
+        }).then(async (relayRes) => {
+          const relayData = (await relayRes.json().catch(() => ({}))) as {
+            success?: boolean | string;
+            message?: string;
+          };
+          const ok = relayData.success === true || relayData.success === "true";
+          if (!relayRes.ok || !ok) {
+            throw new Error(
+              relayData.message ||
+                "Direct delivery could not complete right now. Use the direct email button below so nothing is lost.",
+            );
+          }
+          return "delivered" as const;
+        });
 
-        const isSuccess = relayData.success === true || relayData.success === "true";
-        if (!relayRes.ok || !isSuccess) {
-          throw new Error(
-            relayData.message ||
-              "Direct delivery could not complete right now. Use the direct email button below so nothing is lost.",
-          );
+        // Catch immediate blocks (offline / adblocker) within 150ms; otherwise
+        // show Thank You right away so clients never wait on third-party mail queues.
+        const status = await Promise.race([
+          relayPromise,
+          new Promise<"queued">((resolve) => setTimeout(() => resolve("queued"), 150)),
+        ]);
+
+        if (status === "queued") {
+          relayPromise.catch(() => {});
         }
       }
 
