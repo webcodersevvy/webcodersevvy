@@ -1,4 +1,5 @@
 import { createSignal, For } from "solid-js";
+import { actions, isInputError } from "astro:actions";
 import type { Inquiry } from "../lib/validation";
 
 // Runtime checks mirror inquirySchema in src/lib/validation.ts (Zod, server/source
@@ -15,7 +16,6 @@ function validate(v: Fields): Record<string, string> {
 }
 
 const CONTACT_EMAIL = "webcodersevvy@gmail.com";
-const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 const projectTypes = [
   "Shopify Theme Development",
@@ -106,77 +106,33 @@ export default function ContactForm() {
       website: values().website,
     } satisfies Inquiry;
 
-    const mailtoHref = buildMailto(v);
-    setMailto(mailtoHref);
+    setMailto(buildMailto(v));
     setErrors({});
     setSubmitError("");
     setSubmitting(true);
 
     try {
-      const apiRes = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(v),
-      });
-      const apiData = (await apiRes.json().catch(() => ({}))) as {
-        ok?: boolean;
-        delivered?: boolean;
-        mode?: string;
-        error?: string;
-      };
+      const { data, error } = await actions.contact(v);
 
-      if (!apiRes.ok) {
-        throw new Error(apiData.error || "Unable to submit inquiry.");
+      if (error) {
+        if (isInputError(error)) {
+          const fieldErrs: Record<string, string> = {};
+          for (const [key, messages] of Object.entries(error.fields)) {
+            if (Array.isArray(messages) && messages[0]) {
+              fieldErrs[key] = messages[0];
+            }
+          }
+          if (Object.keys(fieldErrs).length > 0) {
+            setErrors(fieldErrs);
+            document.getElementById("form-errors")?.focus();
+            return;
+          }
+        }
+        throw new Error(error.message || "Unable to send your inquiry right now.");
       }
 
-      if (apiData.mode === "client_relay") {
-        const params = new URLSearchParams({
-          name: v.name,
-          email: v.email,
-          _replyto: v.email,
-          _subject: `Project inquiry — ${v.projectType} — ${v.name}`,
-          _template: "table",
-          _captcha: "false",
-          project_type: v.projectType,
-          budget: v.budget || "Not specified",
-          white_label: v.whiteLabel ? "Yes" : "No",
-          message: v.message,
-          _honey: v.website,
-        });
-
-        // URLSearchParams avoids a slow CORS OPTIONS preflight; keepalive ensures
-        // delivery finishes even if the visitor closes the tab after Thank You.
-        const relayPromise = fetch(FORMSUBMIT_AJAX_URL, {
-          method: "POST",
-          keepalive: true,
-          credentials: "omit",
-          headers: { Accept: "application/json" },
-          body: params,
-        }).then(async (relayRes) => {
-          const relayData = (await relayRes.json().catch(() => ({}))) as {
-            success?: boolean | string;
-            message?: string;
-          };
-          const ok = relayData.success === true || relayData.success === "true";
-          if (!relayRes.ok || !ok) {
-            throw new Error(
-              relayData.message ||
-                "Direct delivery could not complete right now. Use the direct email button below so nothing is lost.",
-            );
-          }
-          return "delivered" as const;
-        });
-
-        // Catch immediate blocks (offline / adblocker) within 150ms; otherwise
-        // show Thank You right away so clients never wait on third-party mail queues.
-        const status = await Promise.race([
-          relayPromise,
-          new Promise<"queued">((resolve) => setTimeout(() => resolve("queued"), 150)),
-        ]);
-
-        if (status === "queued") {
-          relayPromise.catch(() => {});
-        }
+      if (!data?.ok) {
+        throw new Error("Unable to send your inquiry right now.");
       }
 
       setSentName(v.name);

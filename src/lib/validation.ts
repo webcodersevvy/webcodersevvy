@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "astro/zod";
 
 export const inquirySchema = z.object({
   name: z.string().trim().min(2, "Name is required"),
