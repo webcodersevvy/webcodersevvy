@@ -10,9 +10,15 @@ export default defineConfig({
   output: "static",
   integrations: [solid(), sitemap()],
 
-  // Self-hosted Google Fonts via Astro's native Fonts API:
-  // downloaded at build, served from /_astro/fonts with zero third-party runtime
-  // requests, metric-matched fallbacks, and font-display: swap.
+  // Native Astro Image Optimization (Sharp):
+  // responsive srcset generation, automatic width/height (zero CLS), AVIF/WebP via <Picture />.
+  image: {
+    layout: "constrained",
+  },
+
+  // Built-in Font Provider API (Astro 7):
+  // downloads and self-hosts woff2 files at build time under /_astro/fonts with
+  // zero third-party runtime requests, metric-matched optimized fallbacks, and swap display.
   fonts: [
     {
       provider: fontProviders.google(),
@@ -21,7 +27,10 @@ export default defineConfig({
       weights: [500],
       styles: ["normal"],
       subsets: ["latin"],
+      formats: ["woff2"],
+      display: "swap",
       fallbacks: ["system-ui", "-apple-system", "sans-serif"],
+      optimizedFallbacks: true,
     },
     {
       provider: fontProviders.google(),
@@ -30,7 +39,10 @@ export default defineConfig({
       weights: [400, 500],
       styles: ["normal"],
       subsets: ["latin"],
+      formats: ["woff2"],
+      display: "swap",
       fallbacks: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      optimizedFallbacks: true,
     },
     {
       provider: fontProviders.google(),
@@ -39,7 +51,10 @@ export default defineConfig({
       weights: [400],
       styles: ["normal"],
       subsets: ["latin"],
+      formats: ["woff2"],
+      display: "swap",
       fallbacks: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      optimizedFallbacks: true,
     },
   ],
 

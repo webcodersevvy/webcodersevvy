@@ -14,10 +14,10 @@ deliverables:
   - "Shop-the-room architectural hotspot lookbook with slide-out quick cart"
   - "Material finish switcher and trade-spec PDF download flows"
 evidence:
-  - image: "images/work/08-headless-homeware-editorial-1.jpg"
+  - image: "../../assets/images/work/08-headless-homeware-editorial-1.jpg"
     alt: "Desktop monitor mockup showcasing Marrow & Stone sculptural lighting editorial storefront."
     caption: "Desktop editorial flagship — magazine-style split layouts with instant Storefront API pricing."
-  - image: "images/work/08-headless-homeware-editorial-2.jpg"
+  - image: "../../assets/images/work/08-headless-homeware-editorial-2.jpg"
     alt: "Tablet and mobile mockups showing Marrow & Stone interactive shop-the-room lookbook and cart drawer."
     caption: "Interactive room lookbook and instant slide-out cart across tablet and mobile."
 ---

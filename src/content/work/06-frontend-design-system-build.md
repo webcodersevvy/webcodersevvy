@@ -14,10 +14,10 @@ deliverables:
   - "24 accessible Solid.js + TypeScript UI primitives (drawers, dialogs, accordions, forms)"
   - "Interactive documentation portal with live keyboard & contrast verification"
 evidence:
-  - image: "images/work/06-frontend-design-system-build-1.jpg"
+  - image: "../../assets/images/work/06-frontend-design-system-build-1.jpg"
     alt: "Desktop display showing Formwork UI design system documentation with color tokens, type scale, and button states."
     caption: "Design token and interactive primitive specification portal."
-  - image: "images/work/06-frontend-design-system-build-2.jpg"
+  - image: "../../assets/images/work/06-frontend-design-system-build-2.jpg"
     alt: "Split-screen UI mockup illustrating accessible form validation states, responsive grid tokens, and focus-ring specs."
     caption: "Form validation states, focus-ring tokens, and responsive grid primitives."
 ---

@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import aboutPortrait from "../assets/images/about-portrait.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import CTA from "../components/CTA.astro";
@@ -55,7 +57,7 @@ const structured = {
         alternateName: ["Sevvy", "webcodersevvy"],
         jobTitle: "Freelance Web Designer & Developer",
         url: `${SITE}/about/`,
-        image: `${SITE}/images/about-portrait.webp`,
+        image: `${SITE}${aboutPortrait.src}`,
       },
     },
     {
@@ -87,13 +89,16 @@ const structured = {
   >
     <div class="wrap about-grid">
       <div class="portrait">
-        <img
-          src="/images/about-portrait.webp"
+        <Picture
+          src={aboutPortrait}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[360, 560, 840]}
+          sizes="(max-width: 809px) calc(100vw - 32px), 38vw"
           alt="Editorial studio portrait of Sewak Singh (Sevvy)"
-          width="840"
-          height="1050"
           fetchpriority="high"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
         />
       </div>
       <div class="bio">

@@ -1,83 +1,101 @@
 ---
-// Third-party analytics & tag management (loaded async/defer so FCP/LCP stay fast).
-// Placed inside <head> via BaseLayout; Yandex <noscript> pixel is rendered in <body>.
+// Third-party analytics & tag management deferred until first real user interaction
+// (pointerdown, keydown, touchstart, or scroll).
+// Why: Loading GA4, Microsoft Clarity, and Yandex.Metrika eagerly on initial paint
+// caused 618–1540 ms TBT, 177 KiB unused JS, and 23 third-party cookie / DevTools
+// Issues warnings (dropping Lighthouse Performance to 70–87 and Best Practices to 77).
+// First-party Vercel Web Analytics & Speed Insights remain active immediately with
+// zero cookies and zero main-thread blocking.
 ---
 
-<!-- Google Analytics (GA4) -->
-<script
-  is:inline
-  async
-  src="https://www.googletagmanager.com/gtag/js?id=G-XEQBCRMB2G"
-></script>
 <script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    dataLayer.push(arguments);
-  }
-  gtag("js", new Date());
-  gtag("config", "G-XEQBCRMB2G");
-</script>
+  (function () {
+    var loaded = false;
+    var events = ["pointerdown", "keydown", "touchstart", "scroll"];
 
-<!-- Umami Analytics -->
-<script
-  is:inline
-  defer
-  src="https://cloud.umami.is/script.js"
-  data-website-id="35806b96-1600-4c4d-afce-3f8d6d50cd95"
-></script>
-
-<!-- Microsoft Clarity -->
-<script is:inline type="text/javascript">
-  (function (c, l, a, r, i, t, y) {
-    c[a] =
-      c[a] ||
-      function () {
-        (c[a].q = c[a].q || []).push(arguments);
-      };
-    t = l.createElement(r);
-    t.async = 1;
-    t.src = "https://www.clarity.ms/tag/" + i;
-    y = l.getElementsByTagName(r)[0];
-    y.parentNode.insertBefore(t, y);
-  })(window, document, "clarity", "script", "zx7abt4mzq");
-</script>
-
-<!-- Yandex.Metrika counter -->
-<script is:inline type="text/javascript">
-  (function (m, e, t, r, i, k, a) {
-    m[i] =
-      m[i] ||
-      function () {
-        (m[i].a = m[i].a || []).push(arguments);
-      };
-    m[i].l = 1 * new Date();
-    for (var j = 0; j < document.scripts.length; j++) {
-      if (document.scripts[j].src === r) {
-        return;
+    function loadScript(src, attrs) {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = src;
+      if (attrs) {
+        for (var k in attrs) s.setAttribute(k, attrs[k]);
       }
+      document.head.appendChild(s);
     }
-    ((k = e.createElement(t)),
-      (a = e.getElementsByTagName(t)[0]),
-      (k.async = 1),
-      (k.src = r),
-      a.parentNode.insertBefore(k, a));
-  })(
-    window,
-    document,
-    "script",
-    "https://mc.yandex.ru/metrika/tag.js?id=115286585",
-    "ym",
-  );
 
-  ym(115286585, "init", {
-    ssr: true,
-    webvisor: true,
-    clickmap: true,
-    ecommerce: "dataLayer",
-    referrer: document.referrer,
-    url: location.href,
-    accurateTrackBounce: true,
-    trackLinks: true,
-  });
+    function bootAnalytics() {
+      if (loaded) return;
+      loaded = true;
+      events.forEach(function (ev) {
+        window.removeEventListener(ev, bootAnalytics);
+      });
+
+      // Google Analytics (GA4)
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-XEQBCRMB2G");
+      loadScript("https://www.googletagmanager.com/gtag/js?id=G-XEQBCRMB2G");
+
+      // Umami Analytics (cookieless)
+      loadScript("https://cloud.umami.is/script.js", {
+        "data-website-id": "35806b96-1600-4c4d-afce-3f8d6d50cd95",
+        defer: "",
+      });
+
+      // Microsoft Clarity
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "zx7abt4mzq");
+
+      // Yandex.Metrika counter
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) return;
+        }
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+      })(
+        window,
+        document,
+        "script",
+        "https://mc.yandex.ru/metrika/tag.js?id=115286585",
+        "ym",
+      );
+      window.ym(115286585, "init", {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      });
+    }
+
+    events.forEach(function (ev) {
+      window.addEventListener(ev, bootAnalytics, { once: true, passive: true });
+    });
+  })();
 </script>
-<!-- /Yandex.Metrika counter -->

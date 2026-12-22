@@ -23,10 +23,10 @@ deliverables:
   - "Structured Shopify Admin metafield architecture for skincare SKUs and collections"
   - "Theme Check verified codebase (shopify theme check --fail-level warning)"
 evidence:
-  - image: "images/work/15-vesloria-shopify-theme-1.jpg"
+  - image: "../../assets/images/work/15-vesloria-shopify-theme-1.webp"
     alt: "Desktop mockup of VESLORIA Luxury Skincare Shopify theme with Alabaster and Deep Olive Clay sections."
     caption: "VESLORIA storefront — Framer design system translated to Shopify OS 2.0 Liquid."
-  - image: "images/work/15-vesloria-shopify-theme-2.jpg"
+  - image: "../../assets/images/work/15-vesloria-shopify-theme-2.jpg"
     alt: "Mobile UI mockup showing VESLORIA formulation technical strip, INCI key actives accordion, and ritual guide."
     caption: "Formulation detail view — clinical technical strip, INCI accordion, and fluid 390px layout."
 ---

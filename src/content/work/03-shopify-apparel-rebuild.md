@@ -14,10 +14,10 @@ deliverables:
   - "Faceted Search & Discovery filtering with instant URL state sync"
   - "Quick-shop size matrix and multi-region measurement toggle"
 evidence:
-  - image: "images/work/03-shopify-apparel-rebuild-1.jpg"
+  - image: "../../assets/images/work/03-shopify-apparel-rebuild-1.jpg"
     alt: "MacBook Pro mockup displaying Northfield Goods heritage menswear storefront homepage and outerwear photography."
     caption: "Desktop heritage outerwear storefront — structured collection grid and clean navigation."
-  - image: "images/work/03-shopify-apparel-rebuild-2.jpg"
+  - image: "../../assets/images/work/03-shopify-apparel-rebuild-2.jpg"
     alt: "Mobile UI mockup showing Northfield Goods filter drawer and garment size/color swatch selector."
     caption: "Mobile faceted filter drawer and quick-shop size/swatch controls."
 ---

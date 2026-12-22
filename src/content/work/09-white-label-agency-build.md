@@ -14,10 +14,10 @@ deliverables:
   - "Modular CMS-ready section blocks with strict TypeScript schemas"
   - "Staged milestone previews, QA matrix, and client-ready handoff docs"
 evidence:
-  - image: "images/work/09-white-label-agency-build-1.jpg"
+  - image: "../../assets/images/work/09-white-label-agency-build-1.jpg"
     alt: "Laptop mockup showing Bramble & Co. creative agency campaign showcase website."
     caption: "Agency-designed campaign site engineered white-label in Astro + TypeScript."
-  - image: "images/work/09-white-label-agency-build-2.jpg"
+  - image: "../../assets/images/work/09-white-label-agency-build-2.jpg"
     alt: "Multi-device responsive mockup showing modular CMS content sections and clean handoff structure."
     caption: "Responsive layout verification and modular content section architecture."
 ---

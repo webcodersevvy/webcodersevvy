@@ -7,6 +7,7 @@ import WorkFilter, {
 } from "../../components/WorkFilter.tsx";
 import CTA from "../../components/CTA.astro";
 import JsonLd from "../../components/JsonLd.astro";
+import { getImage } from "astro:assets";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 type WorkEntry = CollectionEntry<"work">;
@@ -41,20 +42,35 @@ const items: WorkEntry[] = (
 
 const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
 
-const entries: WorkListEntry[] = items.map((e) => ({
-  slug: slugOf(e),
-  title: e.data.title,
-  client: e.data.client,
-  type: e.data.projectType,
-  category: CATEGORY_MAP[e.data.projectType] || e.data.projectType,
-  year: e.data.year,
-  description: e.data.description,
-  stack: e.data.stack,
-  coverImage: e.data.evidence[0]?.image,
-  coverAlt: e.data.evidence[0]?.alt,
-  kind: e.data.kind,
-  repoUrl: e.data.repoUrl,
-}));
+const entries: WorkListEntry[] = await Promise.all(
+  items.map(async (e) => {
+    const cover = e.data.evidence[0];
+    const opt = cover
+      ? await getImage({
+          src: cover.image,
+          widths: [380, 560, 800],
+          format: "webp",
+        })
+      : undefined;
+    return {
+      slug: slugOf(e),
+      title: e.data.title,
+      client: e.data.client,
+      type: e.data.projectType,
+      category: CATEGORY_MAP[e.data.projectType] || e.data.projectType,
+      year: e.data.year,
+      description: e.data.description,
+      stack: e.data.stack,
+      coverImage: opt?.src,
+      coverSrcSet: opt?.srcSet.attribute,
+      coverWidth: cover?.image.width,
+      coverHeight: cover?.image.height,
+      coverAlt: cover?.alt,
+      kind: e.data.kind,
+      repoUrl: e.data.repoUrl,
+    };
+  }),
+);
 
 const counts = new Map<string, number>();
 for (const entry of entries) {
@@ -123,10 +139,12 @@ const structured = {
                 <div class="wf-media">
                   {p.coverImage && (
                     <img
-                      src={`/${p.coverImage}`}
+                      src={p.coverImage}
+                      srcset={p.coverSrcSet}
+                      sizes="(max-width: 809px) calc(100vw - 32px), (max-width: 1199px) 46vw, 31vw"
                       alt={p.coverAlt || p.title}
-                      width="1200"
-                      height="900"
+                      width={p.coverWidth || 1200}
+                      height={p.coverHeight || 900}
                       loading="lazy"
                       decoding="async"
                     />

@@ -14,10 +14,10 @@ deliverables:
   - "Modular editorial lookbook & shop-the-look section schema"
   - "Zero-dependency slide-out cart drawer with native Shopify Cart API"
 evidence:
-  - image: "images/work/01-shopify-theme-rebuild-1.jpg"
+  - image: "../../assets/images/work/01-shopify-theme-rebuild-1.webp"
     alt: "Desktop mockup of Vespera Atelier Shopify storefront displaying editorial womenswear lookbook and collection grid."
     caption: "Desktop flagship storefront — editorial lookbook and collection architecture."
-  - image: "images/work/01-shopify-theme-rebuild-2.jpg"
+  - image: "../../assets/images/work/01-shopify-theme-rebuild-2.jpg"
     alt: "Mobile UI mockups of Vespera Atelier product page, size selector, and slide-out shopping bag drawer."
     caption: "Mobile PDP & native Cart API drawer — zero third-party cart app overhead."
 ---

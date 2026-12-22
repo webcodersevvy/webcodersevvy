@@ -14,10 +14,10 @@ deliverables:
   - "Interactive 3-step skincare regimen builder with bundle cart mutations"
   - "Edge-cached product & ingredient glossary backed by structured metafields"
 evidence:
-  - image: "images/work/02-headless-skincare-storefront-1.jpg"
+  - image: "../../assets/images/work/02-headless-skincare-storefront-1.jpg"
     alt: "Desktop browser mockup of Kōra Botanicals headless skincare storefront showcasing serum bottles and ingredient cards."
     caption: "Desktop clinical skincare storefront — Astro static shell with Storefront API hydration."
-  - image: "images/work/02-headless-skincare-storefront-2.jpg"
+  - image: "../../assets/images/work/02-headless-skincare-storefront-2.jpg"
     alt: "Tablet and mobile UI mockups of Kōra Botanicals routine builder and subscription regimen drawer."
     caption: "Interactive regimen builder & subscription drawer across tablet and mobile viewports."
 ---

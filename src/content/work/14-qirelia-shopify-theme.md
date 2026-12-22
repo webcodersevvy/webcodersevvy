@@ -23,10 +23,10 @@ deliverables:
   - "Vanilla JS commerce and header modules (qirelia-commerce.js, qirelia-header.js)"
   - "Tokenized base.css and tokens.css styling system with .theme-check.yml config"
 evidence:
-  - image: "images/work/14-qirelia-shopify-theme-1.jpg"
+  - image: "../../assets/images/work/14-qirelia-shopify-theme-1.jpg"
     alt: "Desktop mockup of QIRÉLIA Parfums Shopify storefront showcasing flacon photography and minimalist editorial header."
     caption: "QIRÉLIA Parfums flagship — 'Presence, without noise.' editorial layout and amber accent system."
-  - image: "images/work/14-qirelia-shopify-theme-2.jpg"
+  - image: "../../assets/images/work/14-qirelia-shopify-theme-2.jpg"
     alt: "Tablet and mobile UI mockup displaying QIRÉLIA olfactory note matrix, bottle format selector, and shopping bag drawer."
     caption: "Olfactory matrix block, format selector, and Section Rendering bag drawer on tablet & mobile."
 ---

@@ -23,10 +23,10 @@ deliverables:
   - "GitHub Actions Shopify Theme Check CI workflow and .theme-check.yml configuration"
   - "Edition 01 product import CSV and seravolt.* metafield schema"
 evidence:
-  - image: "images/work/16-seravolt-shopify-theme-1.jpg"
+  - image: "../../assets/images/work/16-seravolt-shopify-theme-1.webp"
     alt: "Desktop mockup of SERAVOLT Modular Handbags Shopify storefront featuring WebGL brass blueprint stage and architectural typography."
     caption: "SERAVOLT flagship — raw WebGL <sv-brass-stage> architectural grid with Brushed Volt Brass sheen."
-  - image: "images/work/16-seravolt-shopify-theme-2.jpg"
+  - image: "../../assets/images/work/16-seravolt-shopify-theme-2.jpg"
     alt: "Tablet and mobile mockup displaying SERAVOLT modular handbag chassis/module picker and native sv-cart-drawer Web Component."
     caption: "Modular chassis variant picker, seravolt.* engineering specs, and native cart drawer."
 ---

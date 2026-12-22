@@ -14,10 +14,10 @@ deliverables:
   - "Responsive image pipeline, preloaded critical fonts, and deferred app hooks"
   - "Before/after Web Vitals benchmark & theme maintenance checklist"
 evidence:
-  - image: "images/work/07-shopify-speed-tuneup-1.jpg"
+  - image: "../../assets/images/work/07-shopify-speed-tuneup-1.jpg"
     alt: "Laptop mockup on warm oak table displaying Hearth & Loom home textiles and ceramics Shopify storefront."
     caption: "Hearth & Loom storefront after media, font, and Liquid render-path optimization."
-  - image: "images/work/07-shopify-speed-tuneup-2.jpg"
+  - image: "../../assets/images/work/07-shopify-speed-tuneup-2.jpg"
     alt: "Studio UI view comparing 99/100 Web Vitals score card alongside Hearth & Loom mobile product page."
     caption: "Core Web Vitals benchmark readout paired with the streamlined mobile PDP."
 ---

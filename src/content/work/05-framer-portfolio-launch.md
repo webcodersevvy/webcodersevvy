@@ -14,10 +14,10 @@ deliverables:
   - "Structured Framer CMS for residential, cultural, and exhibition archives"
   - "Custom code overrides for keyboard-accessible index filtering and smooth transitions"
 evidence:
-  - image: "images/work/05-framer-portfolio-launch-1.jpg"
+  - image: "../../assets/images/work/05-framer-portfolio-launch-1.jpg"
     alt: "Desktop screen mockup displaying Studio Kanso Swiss-grid architecture portfolio with monochrome project index."
     caption: "Desktop Swiss-grid project index — Framer CMS paired with custom filter overrides."
-  - image: "images/work/05-framer-portfolio-launch-2.jpg"
+  - image: "../../assets/images/work/05-framer-portfolio-launch-2.jpg"
     alt: "Tablet and smartphone mockups showing Studio Kanso architectural case study gallery and editorial captions."
     caption: "Tablet and mobile project detail gallery with responsive typographic scale."
 ---

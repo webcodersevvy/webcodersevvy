@@ -1,4 +1,7 @@
 ---
+import { Picture } from "astro:assets";
+import heroStack from "../assets/images/hero-stack.webp";
+
 const specs = [
   { label: "Focus", value: "Shopify / Headless / Frontend" },
   { label: "Services", value: "Design + Build + Optimize" },
@@ -57,21 +60,17 @@ const platforms = [
   <div class="wrap hero-inner">
     <div class="opening-split">
       <div class="visual-frame">
-        <picture>
-          <source
-            media="(max-width: 809px)"
-            srcset="/images/hero-stack-sm.webp"
-            type="image/webp"
-          />
-          <img
-            src="/images/hero-stack.webp"
-            alt="Showcase of bespoke editorial Shopify and headless commerce storefronts designed and engineered by webcodersevvy"
-            width="1056"
-            height="845"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </picture>
+        <Picture
+          src={heroStack}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[390, 640, 840, 1056]}
+          sizes="(max-width: 809px) calc(100vw - 32px), (max-width: 1199px) calc(100vw - 64px), 48vw"
+          alt="Showcase of bespoke editorial Shopify and headless commerce storefronts designed and engineered by webcodersevvy"
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+        />
       </div>
 
       <div class="narrative">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import aboutPortrait from "../assets/images/about-portrait.webp";
 import Hero from "../components/Hero.astro";
 import WorkIndex from "../components/WorkIndex.astro";
 import ServicesList from "../components/ServicesList.astro";
@@ -32,7 +33,7 @@ const graph = {
       jobTitle: "Freelance Web Designer & Developer",
       url: `${SITE}/`,
       email: "mailto:webcodersevvy@gmail.com",
-      image: `${SITE}/images/about-portrait.webp`,
+      image: `${SITE}${aboutPortrait.src}`,
       sameAs: [
         "https://github.com/webcodersevvy",
         "https://www.linkedin.com/in/webcodersevvy/",

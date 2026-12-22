@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import aboutPortrait from "../assets/images/about-portrait.webp";
 import SectionHeading from "./SectionHeading.astro";
 
 const facts = [
@@ -20,11 +22,13 @@ const facts = [
 
     <div class="agrid">
       <div class="portrait">
-        <img
-          src="/images/about-portrait.webp"
+        <Picture
+          src={aboutPortrait}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[360, 560, 840]}
+          sizes="(max-width: 809px) calc(100vw - 32px), 38vw"
           alt="Editorial studio portrait of Sewak Singh (Sevvy) in a charcoal suit on a minimalist wooden chair"
-          width="840"
-          height="1050"
           loading="lazy"
           decoding="async"
         />

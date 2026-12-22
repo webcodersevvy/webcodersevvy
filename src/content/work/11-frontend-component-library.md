@@ -14,10 +14,10 @@ deliverables:
   - "Client-side & schema-synchronized Zod validation for complex order forms"
   - "Accessible keyboard-first table navigation and inline error recovery"
 evidence:
-  - image: "images/work/11-frontend-component-library-1.jpg"
+  - image: "../../assets/images/work/11-frontend-component-library-1.jpg"
     alt: "Desktop monitor mockup showing CartGrid B2B quick-order matrix and typed component system."
     caption: "Desktop B2B bulk-ordering matrix — high-density tabular UI built in Solid.js."
-  - image: "images/work/11-frontend-component-library-2.jpg"
+  - image: "../../assets/images/work/11-frontend-component-library-2.jpg"
     alt: "Tablet and mobile UI mockups illustrating CartGrid responsive tables, modal dialogs, and validation states."
     caption: "Responsive wholesale controls, accessible dialogs, and Zod-backed inline validation."
 ---

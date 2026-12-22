@@ -2,6 +2,9 @@ import { createSignal, onSettled, Show } from "solid-js";
 
 export interface CaseStudyStageProps {
   image?: string;
+  srcSet?: string;
+  width?: number;
+  height?: number;
   alt: string;
   client: string;
   projectType: string;
@@ -350,9 +353,11 @@ export default function CaseStudyStage(props: CaseStudyStageProps) {
         >
           <img
             src={props.image}
+            srcset={props.srcSet}
+            sizes="(max-width: 809px) calc(100vw - 32px), (max-width: 1199px) calc(100vw - 64px), 1200px"
             alt={props.alt}
-            width="1600"
-            height="1000"
+            width={props.width || 1600}
+            height={props.height || 1000}
             decoding="async"
             class={["cs-img", { "is-blueprint": mode() === "blueprint" }]}
           />

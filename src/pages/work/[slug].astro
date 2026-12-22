@@ -1,4 +1,6 @@
 ---
+import { getImage, Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CaseStudyStage from "../../components/CaseStudyStage.tsx";
 import CTA from "../../components/CTA.astro";
@@ -50,6 +52,13 @@ const repoShort = d.repoUrl
 
 const heroMedia = d.evidence[0];
 const extraEvidence = d.evidence.slice(1);
+const heroOpt = heroMedia
+  ? await getImage({
+      src: heroMedia.image,
+      widths: [480, 800, 1200],
+      format: "webp",
+    })
+  : undefined;
 
 const SITE = "https://webcodersevvy.vercel.app";
 const pageUrl = `${SITE}/work/${slug}/`;
@@ -61,7 +70,7 @@ const structured = {
       name: d.title,
       description: d.description,
       url: pageUrl,
-      ...(heroMedia ? { image: `${SITE}/${heroMedia.image}` } : {}),
+      ...(heroOpt ? { image: `${SITE}${heroOpt.src}` } : {}),
       ...(d.repoUrl ? { codeRepository: d.repoUrl } : {}),
       datePublished: d.year,
       author: {
@@ -92,7 +101,7 @@ const structured = {
   title={`${d.title} — webcodersevvy`}
   description={d.description}
   canonicalPath={`/work/${slug}`}
-  ogImage={heroMedia ? `/${heroMedia.image}` : undefined}
+  ogImage={heroOpt?.src}
 >
   <JsonLd data={structured} />
   <article>
@@ -167,7 +176,10 @@ const structured = {
         <div class="cs-stage-wrap">
           <CaseStudyStage
             client:idle
-            image={heroMedia ? `/${heroMedia.image}` : undefined}
+            image={heroOpt?.src}
+            srcSet={heroOpt?.srcSet.attribute}
+            width={heroMedia?.image.width}
+            height={heroMedia?.image.height}
             alt={heroMedia?.alt || `${d.client} — ${d.title}`}
             client={d.client}
             projectType={d.projectType}
@@ -220,13 +232,19 @@ const structured = {
           <p class="eyebrow cs-extra-head">Additional visual evidence</p>
           <div class="cs-extra-grid">
             {extraEvidence.map(
-              (item: { image: string; alt: string; caption: string }) => (
+              (item: {
+                image: ImageMetadata;
+                alt: string;
+                caption: string;
+              }) => (
                 <figure class="cs-fig">
-                  <img
-                    src={`/${item.image}`}
+                  <Picture
+                    src={item.image}
+                    formats={["avif", "webp"]}
+                    fallbackFormat="webp"
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 809px) calc(100vw - 32px), 48vw"
                     alt={item.alt}
-                    width="1600"
-                    height="1000"
                     loading="lazy"
                     decoding="async"
                   />

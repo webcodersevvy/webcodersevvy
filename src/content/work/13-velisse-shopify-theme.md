@@ -23,10 +23,10 @@ deliverables:
   - "48 bundled CSS, JS, font, and editorial asset files for out-of-the-box merchant preview"
   - "10 alternate page templates (philosophy, size guide, care guide, client portal, policies)"
 evidence:
-  - image: "images/work/13-velisse-shopify-theme-1.webp"
+  - image: "../../assets/images/work/13-velisse-shopify-theme-1.webp"
     alt: "Desktop mockup of VÉLISSÉ luxury lingerie Shopify OS 2.0 storefront featuring Nuit de Calais editorial hero and Porcelain palette."
     caption: "VÉLISSÉ storefront flagship — Porcelain & Deep Espresso editorial system with Mazius Display type."
-  - image: "images/work/13-velisse-shopify-theme-2.webp"
+  - image: "../../assets/images/work/13-velisse-shopify-theme-2.webp"
     alt: "Tablet and mobile UI mockup displaying VÉLISSÉ product form, Colour/Size swatches, and native slide-out cart drawer."
     caption: "Native <velisse-product-form> & <velisse-cart-drawer> Web Components across mobile and tablet."
 ---

@@ -10,6 +10,9 @@ export interface WorkListEntry {
   description: string;
   stack: string[];
   coverImage?: string;
+  coverSrcSet?: string;
+  coverWidth?: number;
+  coverHeight?: number;
   coverAlt?: string;
   kind?: "client" | "concept";
   repoUrl?: string;
@@ -197,10 +200,12 @@ export default function WorkFilter(props: WorkFilterProps) {
                         }
                       >
                         <img
-                          src={`/${p.coverImage}`}
+                          src={p.coverImage}
+                          srcset={p.coverSrcSet}
+                          sizes="(max-width: 809px) calc(100vw - 32px), (max-width: 1199px) 46vw, 31vw"
                           alt={p.coverAlt || `${p.client} — ${p.title}`}
-                          width="1200"
-                          height="900"
+                          width={p.coverWidth || 1200}
+                          height={p.coverHeight || 900}
                           loading="lazy"
                           decoding="async"
                         />

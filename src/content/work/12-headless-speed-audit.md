@@ -14,10 +14,10 @@ deliverables:
   - "Refactored product image preloading and partial island hydration strategy"
   - "Automated Lighthouse CI performance budget preventing future regressions"
 evidence:
-  - image: "images/work/12-headless-speed-audit-1.jpg"
+  - image: "../../assets/images/work/12-headless-speed-audit-1.jpg"
     alt: "Dark-bezel laptop mockup displaying StrideLab athletic trail footwear storefront with high-contrast CTA."
     caption: "StrideLab flagship PDP — sharp visual hierarchy backed by sub-second asset delivery."
-  - image: "images/work/12-headless-speed-audit-2.jpg"
+  - image: "../../assets/images/work/12-headless-speed-audit-2.jpg"
     alt: "Mobile UI and performance diagnostic mockup showing instant sneaker size picker and Core Web Vitals metrics."
     caption: "Mobile size-picker responsiveness and post-audit Core Web Vitals diagnostic readout."
 ---

@@ -14,10 +14,10 @@ deliverables:
   - "Interactive metal finish & ring-size selector with bespoke engraving notes"
   - "Gift-ready slide-out cart drawer with complimentary note & packaging options"
 evidence:
-  - image: "images/work/10-shopify-jewelry-boutique-1.jpg"
+  - image: "../../assets/images/work/10-shopify-jewelry-boutique-1.jpg"
     alt: "Minimalist laptop mockup displaying Soraia Fine Jewelry storefront with gold ring macro photography."
     caption: "Soraia Fine Jewelry flagship — quiet luxury layout letting macro metalwork shine."
-  - image: "images/work/10-shopify-jewelry-boutique-2.jpg"
+  - image: "../../assets/images/work/10-shopify-jewelry-boutique-2.jpg"
     alt: "Smartphone mockups showing Soraia jewelry PDP with 18k Gold and Platinum swatches and gift-note cart drawer."
     caption: "Mobile metal-finish selector, ring-size guidance, and bespoke gift-note drawer."
 ---

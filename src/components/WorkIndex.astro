@@ -1,4 +1,5 @@
 ---
+import { Picture } from "astro:assets";
 import { getCollection, type CollectionEntry } from "astro:content";
 import SectionHeading from "./SectionHeading.astro";
 
@@ -36,11 +37,13 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
             <a class="wlink" href={`/work/${slugOf(p)}`}>
               <div class="wmedia">
                 {cover && (
-                  <img
-                    src={`/${cover.image}`}
+                  <Picture
+                    src={cover.image}
+                    formats={["avif", "webp"]}
+                    fallbackFormat="webp"
+                    widths={[400, 640, 880]}
+                    sizes="(max-width: 809px) calc(100vw - 32px), 46vw"
                     alt={cover.alt}
-                    width="1600"
-                    height="900"
                     loading="lazy"
                     decoding="async"
                   />
