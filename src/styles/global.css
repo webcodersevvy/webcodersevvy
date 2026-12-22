@@ -160,7 +160,6 @@ textarea {
 .section-alabaster {
   background: var(--surface-alabaster);
   color: var(--ink);
-  border-top: var(--rule);
 }
 
 .section-obsidian {
@@ -169,7 +168,7 @@ textarea {
 }
 
 .rule-top {
-  border-top: var(--rule);
+  border-top: none;
 }
 
 /* Buttons — architectural sharp corners matching Framer Button component */

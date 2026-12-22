@@ -116,7 +116,7 @@ const facts = [
 
 <style>
   .about-top {
-    border-top: var(--rule);
+    padding-top: var(--s-4);
   }
 
   .about-grid {
@@ -135,7 +135,6 @@ const facts = [
     width: 100%;
     max-width: 440px;
     background: var(--surface-tinted);
-    border: var(--rule);
     overflow: hidden;
   }
 
@@ -155,7 +154,6 @@ const facts = [
 
   .facts {
     margin: var(--s-6) 0 0;
-    border-top: var(--rule);
   }
 
   .fact-row {
@@ -163,7 +161,6 @@ const facts = [
     grid-template-columns: 1fr;
     gap: 0.25rem;
     padding: var(--s-3) 0;
-    border-bottom: var(--rule);
     min-width: 0;
   }
 
@@ -190,20 +187,15 @@ const facts = [
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    background: var(--surface-alabaster);
-    border: var(--rule);
+    gap: var(--s-4);
   }
 
   .prin-card {
+    background: var(--surface-alabaster);
     padding: var(--s-6);
     display: grid;
     gap: var(--s-2);
     align-content: start;
-    border-bottom: var(--rule);
-  }
-
-  .prin-card:last-child {
-    border-bottom: 0;
   }
 
   .prin-desc {
@@ -238,15 +230,6 @@ const facts = [
 
     .prin-card {
       padding: var(--s-8);
-      border-right: var(--rule);
-    }
-
-    .prin-card:nth-child(even) {
-      border-right: 0;
-    }
-
-    .prin-card:nth-last-child(-n + 2) {
-      border-bottom: 0;
     }
   }
 </style>

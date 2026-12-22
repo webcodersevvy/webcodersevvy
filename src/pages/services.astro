@@ -139,7 +139,6 @@ const structured = {
 
   .svc-card {
     background: var(--ground);
-    border: var(--rule);
     padding: var(--s-6);
     display: grid;
     grid-template-columns: 1fr;
@@ -182,7 +181,6 @@ const structured = {
 
   .svc-right {
     background: var(--surface-alabaster);
-    border: var(--rule);
     padding: var(--s-5);
     display: grid;
     gap: var(--s-5);
@@ -225,7 +223,6 @@ const structured = {
 
   .enga-card {
     background: var(--ground);
-    border: var(--rule);
     padding: var(--s-6);
     display: grid;
     gap: var(--s-3);
@@ -258,9 +255,7 @@ const structured = {
   .est {
     display: grid;
     grid-template-columns: 1fr;
-    border: var(--rule-strong);
-    border-top: 2px solid var(--ink);
-    background: var(--ground);
+    background: var(--surface-alabaster);
   }
 
   .est-left {
@@ -290,24 +285,22 @@ const structured = {
   .est-track {
     text-align: left;
     padding: var(--s-3) var(--s-4);
-    border: var(--rule);
-    background: var(--surface-alabaster);
+    border: 0;
+    background: var(--ground);
     color: var(--ink);
     cursor: pointer;
     display: grid;
     gap: 0.25rem;
     transition: background-color var(--dur-1) var(--ease-out),
-      border-color var(--dur-1) var(--ease-out),
       color var(--dur-1) var(--ease-out);
   }
 
   .est-track:hover {
-    border-color: var(--ink);
+    background: var(--surface-tinted);
   }
 
   .est-track.on {
     background: var(--ink);
-    border-color: var(--ink);
     color: #fff;
   }
 
@@ -334,23 +327,21 @@ const structured = {
   .est-tier {
     min-height: 40px;
     padding: 0 0.5rem;
-    border: var(--rule);
+    border: 0;
     background: var(--ground);
     color: var(--ink);
     font-size: 0.7rem;
     cursor: pointer;
     transition: background-color var(--dur-1) var(--ease-out),
-      border-color var(--dur-1) var(--ease-out),
       color var(--dur-1) var(--ease-out);
   }
 
   .est-tier:hover {
-    border-color: var(--ink);
+    background: var(--surface-tinted);
   }
 
   .est-tier.on {
     background: var(--ink);
-    border-color: var(--ink);
     color: #fff;
   }
 
@@ -372,24 +363,22 @@ const structured = {
     gap: 0.5rem;
     min-height: 36px;
     padding: 0 0.85rem;
-    border: var(--rule-strong);
+    border: 0;
     background: var(--ground);
     color: var(--ink-secondary);
     font-size: 0.68rem;
     cursor: pointer;
     transition: background-color var(--dur-1) var(--ease-out),
-      border-color var(--dur-1) var(--ease-out),
       color var(--dur-1) var(--ease-out);
   }
 
   .est-addon:hover {
-    border-color: var(--ink);
+    background: var(--surface-tinted);
     color: var(--ink);
   }
 
   .est-addon.on {
     background: var(--ink);
-    border-color: var(--ink);
     color: #fff;
   }
 
@@ -410,7 +399,6 @@ const structured = {
     justify-content: space-between;
     gap: var(--s-4);
     padding-top: var(--s-4);
-    border-top: var(--rule);
   }
 
   .est-agency-copy {
@@ -515,8 +503,6 @@ const structured = {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-4);
     padding: var(--s-4) 0;
-    border-top: var(--rule-dark);
-    border-bottom: var(--rule-dark);
   }
 
   .est-metric {
@@ -551,7 +537,7 @@ const structured = {
   .est-tag {
     font-size: 0.63rem;
     padding: 0.3rem 0.55rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
     color: #e5e5e5;
   }
 

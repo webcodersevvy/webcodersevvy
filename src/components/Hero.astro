@@ -107,7 +107,6 @@ const platforms = [
   .visual-frame {
     aspect-ratio: 5 / 4;
     background: var(--surface-alabaster);
-    border: var(--rule);
     overflow: hidden;
     width: 100%;
   }
@@ -156,20 +155,14 @@ const platforms = [
     display: grid;
     grid-template-columns: 1fr;
     margin: 0;
-    border: var(--rule);
     background: var(--surface-alabaster);
   }
 
   .spec-cell {
     padding: var(--s-4) var(--s-5);
-    border-bottom: var(--rule);
     display: grid;
     gap: 0.3rem;
     min-width: 0;
-  }
-
-  .spec-cell:last-child {
-    border-bottom: none;
   }
 
   .spec-cell dd {
@@ -215,14 +208,6 @@ const platforms = [
     .spec-strip {
       grid-template-columns: 1fr 1fr;
     }
-
-    .spec-cell:nth-child(odd) {
-      border-right: var(--rule);
-    }
-
-    .spec-cell:nth-child(3) {
-      border-bottom: none;
-    }
   }
 
   @media (min-width: 810px) {
@@ -232,15 +217,6 @@ const platforms = [
 
     .spec-strip {
       grid-template-columns: repeat(4, 1fr);
-    }
-
-    .spec-cell {
-      border-bottom: none;
-      border-right: var(--rule);
-    }
-
-    .spec-cell:last-child {
-      border-right: none;
     }
 
     .stack-bar {

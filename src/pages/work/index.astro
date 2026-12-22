@@ -131,7 +131,6 @@ for (const [label, count] of counts.entries()) {
 
   .wf-controls {
     background: var(--ground);
-    border: var(--rule);
     padding: var(--s-5);
     display: grid;
     gap: var(--s-5);
@@ -233,7 +232,6 @@ for (const [label, count] of counts.entries()) {
     display: grid;
     gap: var(--s-2);
     padding-top: var(--s-4);
-    border-top: var(--rule);
   }
 
   .wf-label {
@@ -272,15 +270,12 @@ for (const [label, count] of counts.entries()) {
     width: 100%;
     min-width: 0;
     background: var(--ground);
-    border: var(--rule);
     text-decoration: none;
     color: var(--ink);
-    transition: border-color var(--dur-1) var(--ease-out),
-      transform var(--dur-2) var(--ease-out);
+    transition: transform var(--dur-2) var(--ease-out);
   }
 
   .wf-card:hover {
-    border-color: var(--ink);
     color: var(--ink);
     transform: translateY(-2px);
   }
@@ -289,7 +284,6 @@ for (const [label, count] of counts.entries()) {
     aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--surface-tinted);
-    border-bottom: var(--rule);
   }
 
   .wf-media img {
@@ -363,7 +357,6 @@ for (const [label, count] of counts.entries()) {
   .wf-foot {
     margin-top: auto;
     padding-top: var(--s-3);
-    border-top: var(--rule);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -396,12 +389,8 @@ for (const [label, count] of counts.entries()) {
     margin: 0;
     padding: 0;
     background: var(--ground);
-    border: var(--rule);
-    border-top: 2px solid var(--ink);
-  }
-
-  .wf-index > li + li {
-    border-top: var(--rule);
+    display: grid;
+    gap: 2px;
   }
 
   .wf-row {
@@ -468,7 +457,6 @@ for (const [label, count] of counts.entries()) {
 
   .wf-empty {
     background: var(--ground);
-    border: var(--rule);
     padding: var(--s-12) var(--s-6);
     text-align: center;
     display: grid;
