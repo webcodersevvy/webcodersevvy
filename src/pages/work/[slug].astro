@@ -1,9 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SiteNav from "../../components/SiteNav.astro";
 import CaseStudyStage from "../../components/CaseStudyStage.tsx";
 import CTA from "../../components/CTA.astro";
-import Footer from "../../components/Footer.astro";
 import JsonLd from "../../components/JsonLd.astro";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
@@ -12,7 +10,7 @@ type WorkEntry = CollectionEntry<"work">;
 export async function getStaticPaths() {
   const items: WorkEntry[] = await getCollection(
     "work",
-    (entry: WorkEntry) => entry.data.status === "published"
+    (entry: WorkEntry) => entry.data.status === "published",
   );
   return items.map((entry: WorkEntry) => ({
     params: { slug: entry.id.replace(/\.mdx?$/, "") },
@@ -29,7 +27,7 @@ const all: WorkEntry[] = (
   await getCollection("work", (e: WorkEntry) => e.data.status === "published")
 ).sort(
   (a: WorkEntry, b: WorkEntry) =>
-    Number(b.data.kind === "concept") - Number(a.data.kind === "concept")
+    Number(b.data.kind === "concept") - Number(a.data.kind === "concept"),
 );
 const at = all.findIndex((e) => e.id === entry.id);
 const prev = at > 0 ? all[at - 1] : undefined;
@@ -44,7 +42,10 @@ const engagementLabel =
       : "Client Engagement";
 
 const repoShort = d.repoUrl
-  ? `GitHub: ${d.repoUrl.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "").replace("/", " / ")}`
+  ? `GitHub: ${d.repoUrl
+      .replace(/^https?:\/\/(www\.)?github\.com\//, "")
+      .replace(/\/$/, "")
+      .replace("/", " / ")}`
   : "Private / Client NDA";
 
 const heroMedia = d.evidence[0];
@@ -63,14 +64,23 @@ const structured = {
       ...(heroMedia ? { image: `${SITE}/${heroMedia.image}` } : {}),
       ...(d.repoUrl ? { codeRepository: d.repoUrl } : {}),
       datePublished: d.year,
-      author: { "@type": "Person", name: "Sewak Singh", alternateName: "Sevvy" },
+      author: {
+        "@type": "Person",
+        name: "Sewak Singh",
+        alternateName: "Sevvy",
+      },
       about: d.stack,
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: "Work", item: `${SITE}/work/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Work",
+          item: `${SITE}/work/`,
+        },
         { "@type": "ListItem", position: 3, name: d.title, item: pageUrl },
       ],
     },
@@ -85,128 +95,132 @@ const structured = {
   ogImage={heroMedia ? `/${heroMedia.image}` : undefined}
 >
   <JsonLd data={structured} />
-  <SiteNav />
-  <main id="main">
-    <article>
-      <header class="cs-head-band">
-        <div class="wrap cs-head">
-          <a href="/work" class="cs-back meta">
-            <span aria-hidden="true">←</span> Back to Work Index
-          </a>
+  <article>
+    <header class="cs-head-band section">
+      <div class="wrap cs-head">
+        <a href="/work" class="cs-back meta">
+          <span aria-hidden="true">←</span> Back to Work Index
+        </a>
 
-          <p class="eyebrow cs-eyebrow">
-            {d.client} <span aria-hidden="true">·</span>{" "}
-            <span class="cs-eyebrow-type">{d.projectType}</span>
-          </p>
+        <p class="eyebrow cs-eyebrow">
+          {d.client} <span aria-hidden="true">·</span>{" "}
+          <span class="cs-eyebrow-type">{d.projectType}</span>
+        </p>
 
-          <h1 id="page-title" class="font-display cs-h1">{d.title}</h1>
-          <p class="cs-lead">{d.description}</p>
+        <h1 id="page-title" class="font-display cs-h1">
+          {d.title}
+        </h1>
+        <p class="cs-lead">{d.description}</p>
 
-          {(d.repoUrl || d.liveUrl) && (
-            <div class="cs-links">
-              {d.repoUrl && (
-                <a
-                  class="btn btn-compact"
-                  href={d.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View GitHub Repo <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {d.liveUrl && (
-                <a
-                  class="btn btn-ghost btn-compact"
-                  href={d.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live Preview <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-          )}
-
-          <dl class="cs-specs">
-            <div>
-              <dt class="eyebrow">Role</dt>
-              <dd>{d.role}</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Year</dt>
-              <dd class="cs-num">{d.year}</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Engagement</dt>
-              <dd>{engagementLabel}</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Repository</dt>
-              <dd>
-                {d.repoUrl ? (
-                  <a href={d.repoUrl} target="_blank" rel="noopener noreferrer">
-                    {repoShort}
-                  </a>
-                ) : (
-                  repoShort
-                )}
-              </dd>
-            </div>
-          </dl>
-
-          <div class="cs-stage-wrap">
-            <CaseStudyStage
-              client:idle
-              image={heroMedia ? `/${heroMedia.image}` : undefined}
-              alt={heroMedia?.alt || `${d.client} — ${d.title}`}
-              client={d.client}
-              projectType={d.projectType}
-              year={d.year}
-              stack={d.stack.join(" · ")}
-            />
+        {(d.repoUrl || d.liveUrl) && (
+          <div class="cs-links">
+            {d.repoUrl && (
+              <a
+                class="btn btn-compact"
+                href={d.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View GitHub Repo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {d.liveUrl && (
+              <a
+                class="btn btn-ghost btn-compact"
+                href={d.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Preview <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
+        )}
+
+        <dl class="cs-specs">
+          <div>
+            <dt class="eyebrow">Role</dt>
+            <dd>{d.role}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Year</dt>
+            <dd class="cs-num">{d.year}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Engagement</dt>
+            <dd>{engagementLabel}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Repository</dt>
+            <dd>
+              {d.repoUrl ? (
+                <a href={d.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {repoShort}
+                </a>
+              ) : (
+                repoShort
+              )}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="cs-stage-wrap">
+          <CaseStudyStage
+            client:idle
+            image={heroMedia ? `/${heroMedia.image}` : undefined}
+            alt={heroMedia?.alt || `${d.client} — ${d.title}`}
+            client={d.client}
+            projectType={d.projectType}
+            year={d.year}
+            stack={d.stack.join(" · ")}
+          />
         </div>
-      </header>
+      </div>
+    </header>
 
-      <section class="section section-alabaster" aria-label="Case study narrative">
-        <div class="wrap cs-body-grid">
-          <aside class="cs-aside" aria-label="Project specifications">
-            <div class="cs-card">
-              {d.deliverables.length > 0 && (
-                <div class="cs-card-group">
-                  <p class="eyebrow">Key deliverables</p>
-                  <p class="cs-deliv-inline">{d.deliverables.join(" · ")}</p>
-                </div>
-              )}
-
-              {d.features.length > 0 && (
-                <div class="cs-card-group">
-                  <p class="eyebrow">Key features</p>
-                  <ul class="cs-features">
-                    {d.features.map((f: string) => (
-                      <li>{f}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
+    <section
+      class="section section-alabaster"
+      aria-label="Case study narrative"
+    >
+      <div class="wrap cs-body-grid">
+        <aside class="cs-aside" aria-label="Project specifications">
+          <div class="cs-card">
+            {d.deliverables.length > 0 && (
               <div class="cs-card-group">
-                <p class="eyebrow">Engineering stack</p>
-                <p class="cs-stack-line meta">{d.stack.join(" · ")}</p>
+                <p class="eyebrow">Key deliverables</p>
+                <p class="cs-deliv-inline">{d.deliverables.join(" · ")}</p>
               </div>
+            )}
+
+            {d.features.length > 0 && (
+              <div class="cs-card-group">
+                <p class="eyebrow">Key features</p>
+                <ul class="cs-features">
+                  {d.features.map((f: string) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div class="cs-card-group">
+              <p class="eyebrow">Engineering stack</p>
+              <p class="cs-stack-line meta">{d.stack.join(" · ")}</p>
             </div>
-          </aside>
-
-          <div class="cs-prose">
-            <Content />
           </div>
-        </div>
+        </aside>
 
-        {extraEvidence.length > 0 && (
-          <div class="wrap cs-extra">
-            <p class="eyebrow cs-extra-head">Additional visual evidence</p>
-            <div class="cs-extra-grid">
-              {extraEvidence.map((item: { image: string; alt: string; caption: string }) => (
+        <div class="cs-prose">
+          <Content />
+        </div>
+      </div>
+
+      {extraEvidence.length > 0 && (
+        <div class="wrap cs-extra">
+          <p class="eyebrow cs-extra-head">Additional visual evidence</p>
+          <div class="cs-extra-grid">
+            {extraEvidence.map(
+              (item: { image: string; alt: string; caption: string }) => (
                 <figure class="cs-fig">
                   <img
                     src={`/${item.image}`}
@@ -218,48 +232,47 @@ const structured = {
                   />
                   <figcaption class="meta">{item.caption}</figcaption>
                 </figure>
-              ))}
-            </div>
+              ),
+            )}
           </div>
-        )}
-
-        <div class="wrap">
-          <nav class="cs-prevnext" aria-label="More case studies">
-            {prev ? (
-              <a class="cs-pn meta" href={`/work/${slugOf(prev)}`} rel="prev">
-                <span aria-hidden="true">←</span> {prev.data.title}
-              </a>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <a
-                class="cs-pn cs-pn-right meta"
-                href={`/work/${slugOf(next)}`}
-                rel="next"
-              >
-                {next.data.title} <span aria-hidden="true">→</span>
-              </a>
-            ) : (
-              <span />
-            )}
-          </nav>
         </div>
-      </section>
-    </article>
-    <CTA />
-  </main>
-  <Footer />
+      )}
+
+      <div class="wrap">
+        <nav class="cs-prevnext" aria-label="More case studies">
+          {prev ? (
+            <a class="cs-pn meta" href={`/work/${slugOf(prev)}`} rel="prev">
+              <span aria-hidden="true">( PREV ) - </span> {prev.data.title}
+            </a>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <a
+              class="cs-pn cs-pn-right meta"
+              href={`/work/${slugOf(next)}`}
+              rel="next"
+            >
+              {next.data.title} <span aria-hidden="true">- ( NEXT )</span>
+            </a>
+          ) : (
+            <span />
+          )}
+        </nav>
+      </div>
+    </section>
+  </article>
+  <CTA />
 </BaseLayout>
 
 <style>
   .cs-head-band {
     background: var(--ground);
+    padding-top: var(--s-8);
+    padding-bottom: var(--s-12);
   }
 
   .cs-head {
-    padding-top: var(--s-8);
-    padding-bottom: var(--s-12);
     display: grid;
     gap: var(--s-4);
   }
@@ -316,12 +329,12 @@ const structured = {
   .cs-specs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-2);
+    gap: 2px;
     margin: var(--s-6) 0 0;
-    background: var(--surface-alabaster);
   }
 
   .cs-specs > div {
+    background: var(--surface-alabaster);
     padding: var(--s-4) var(--s-5);
     display: grid;
     gap: 0.3rem;
@@ -415,7 +428,7 @@ const structured = {
   .cs-extra-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-5);
+    gap: var(--s-4);
   }
 
   .cs-fig {
@@ -450,7 +463,7 @@ const structured = {
     text-decoration: none;
     color: var(--ink-secondary);
     font-size: 0.72rem;
-    max-width: 44ch;
+    max-width: 100%;
   }
 
   .cs-pn:hover {
@@ -475,10 +488,6 @@ const structured = {
     .cs-aside {
       position: sticky;
       top: 88px;
-    }
-
-    .cs-extra-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
@@ -506,7 +515,9 @@ const structured = {
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     background: var(--surface-obsidian-card);
     will-change: transform;
-    transition: inset 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
+    transition:
+      inset 360ms var(--ease-out),
+      box-shadow 360ms var(--ease-out);
   }
 
   .cs-plate.is-blueprint {
@@ -599,7 +610,8 @@ const structured = {
     color: rgba(255, 255, 255, 0.74);
     font-size: 0.64rem;
     cursor: pointer;
-    transition: background-color var(--dur-1) var(--ease-out),
+    transition:
+      background-color var(--dur-1) var(--ease-out),
       color var(--dur-1) var(--ease-out);
   }
 

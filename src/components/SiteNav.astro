@@ -22,7 +22,9 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
       <nav class="desk" aria-label="Primary">
         <ul>
           {links.map((l) => {
-            const active = current === l.href || (l.href !== "/" && current.startsWith(`${l.href}/`));
+            const active =
+              current === l.href ||
+              (l.href !== "/" && current.startsWith(`${l.href}/`));
             return (
               <li>
                 <a href={l.href} aria-current={active ? "page" : undefined}>
@@ -42,10 +44,14 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
           </a>
         </div>
       </nav>
-      <MobileMenu client:media="(max-width: 1023px)" />
+      <MobileMenu client:media="(max-width: 1199px)" />
     </div>
   </div>
-  <NavDrawer client:media="(max-width: 1023px)" links={links} current={current} />
+  <NavDrawer
+    client:media="(max-width: 1199px)"
+    links={links}
+    current={current}
+  />
 </header>
 
 <style>
@@ -63,6 +69,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
   .bar-surface {
     position: relative;
     z-index: 2;
+    padding-inline: var(--section-px);
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -106,7 +113,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
     display: none;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .desk {
       display: flex;
       align-items: center;
@@ -153,64 +160,16 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 <style is:global>
   /* Mobile Menu Toggle Button */
   .mmenu-btn {
+    all: unset;
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
     background: transparent;
-    border: 1px solid var(--line-strong);
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    padding: 0.5rem 0.9rem;
-    min-height: 40px;
     cursor: pointer;
-    transition: background-color 200ms var(--ease-out),
-      border-color 200ms var(--ease-out),
-      color 200ms var(--ease-out);
-  }
-
-  .mmenu-btn:hover,
-  .mmenu-btn.is-open {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
-
-  .mmenu-lines {
-    position: relative;
-    width: 14px;
-    height: 10px;
-    display: inline-block;
-  }
-
-  .mmenu-line {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 1.5px;
-    background: currentColor;
-    transform-origin: center;
-    transition: transform 280ms var(--ease-out), top 280ms var(--ease-out);
-  }
-
-  .mmenu-line-top {
-    top: 2px;
-  }
-
-  .mmenu-line-bot {
-    top: 7px;
-  }
-
-  .mmenu-btn.is-open .mmenu-line-top {
-    top: 4.5px;
-    transform: rotate(45deg);
-  }
-
-  .mmenu-btn.is-open .mmenu-line-bot {
-    top: 4.5px;
-    transform: rotate(-45deg);
   }
 
   /* NavDrawer — position: absolute behind .bar-surface inside <header>
@@ -254,14 +213,21 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
     overscroll-behavior: contain;
     background: var(--surface-obsidian);
     color: var(--ink-on-dark);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: var(--s-8) var(--gutter) var(--s-10);
+    padding-inline: var(--section-px);
+    padding-block: var(--s-8) var(--s-10);
     transform: translateY(-100%);
     opacity: 0.96;
     will-change: transform, opacity;
-    transition: transform 380ms var(--ease-out), opacity 260ms ease;
+    transition:
+      transform 380ms var(--ease-out),
+      opacity 260ms ease;
+  }
+
+  .nav-drawer-inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .nav-drawer.is-open {
@@ -280,7 +246,9 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
   .nav-drawer-item {
     opacity: 0;
     transform: translateY(14px);
-    transition: opacity 220ms ease, transform 320ms var(--ease-out);
+    transition:
+      opacity 220ms ease,
+      transform 320ms var(--ease-out);
     transition-delay: 0ms;
   }
 
@@ -297,7 +265,9 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
     padding: var(--s-4) 0;
     text-decoration: none;
     color: var(--ink-on-dark);
-    transition: color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    transition:
+      color 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
   }
 
   .nav-drawer-link-left {
@@ -346,7 +316,9 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
     padding-top: var(--s-8);
     opacity: 0;
     transform: translateY(12px);
-    transition: opacity 220ms ease, transform 320ms var(--ease-out);
+    transition:
+      opacity 220ms ease,
+      transform 320ms var(--ease-out);
   }
 
   .nav-drawer.is-open .nav-drawer-meta {
@@ -375,7 +347,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
     min-height: 48px;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .mmenu-btn,
     .nav-drawer-slot {
       display: none;

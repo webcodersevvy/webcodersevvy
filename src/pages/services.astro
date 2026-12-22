@@ -1,11 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
 import PageHeader from "../components/PageHeader.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ScopeEstimator from "../components/ScopeEstimator.tsx";
 import CTA from "../components/CTA.astro";
-import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { services } from "../data/services";
 
@@ -56,13 +54,11 @@ const structured = {
   canonicalPath="/services"
 >
   <JsonLd data={structured} />
-  <SiteNav />
-  <main id="main">
-    <PageHeader
-      eyebrow="Services — Scoped in writing"
-      title="What I can build for you."
-      lead="Six sharp offers for merchants, brands, and creative agencies. Every engagement is scoped in writing before work starts."
-    />
+  <PageHeader
+    eyebrow="Services — Scoped in writing"
+    title="What I can build for you."
+    lead="Six sharp offers for merchants, brands, and creative agencies. Every engagement is scoped in writing before work starts."
+  />
 
     <section class="section section-alabaster" aria-label="Service offerings">
       <div class="wrap svc-list">
@@ -126,15 +122,13 @@ const structured = {
       </div>
     </section>
 
-    <CTA />
-  </main>
-  <Footer />
+  <CTA />
 </BaseLayout>
 
 <style>
   .svc-list {
     display: grid;
-    gap: var(--s-5);
+    gap: var(--s-4);
   }
 
   .svc-card {
@@ -218,7 +212,7 @@ const structured = {
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-4);
+    gap: 2px;
   }
 
   .enga-card {
@@ -246,7 +240,7 @@ const structured = {
 
     .enga-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-5);
+      gap: 2px;
     }
   }
 </style>
@@ -559,7 +553,7 @@ const structured = {
     color: #fff;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 1200px) {
     .est {
       grid-template-columns: 1.12fr 0.88fr;
     }

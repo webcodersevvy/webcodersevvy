@@ -1,9 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ContactForm from "../components/ContactForm.tsx";
-import Footer from "../components/Footer.astro";
 ---
 
 <BaseLayout
@@ -11,13 +9,11 @@ import Footer from "../components/Footer.astro";
   description="Start a project with Sevvy — Shopify OS 2.0, headless commerce, Webflow, Framer, performance audits, and white-label NDA inquiries."
   canonicalPath="/contact"
 >
-  <SiteNav />
-  <main id="main">
-    <PageHeader
-      eyebrow="Contact — Direct inquiry"
-      title="Start a project."
-      lead="Tell me about your store, timeline, and goals. Every qualified inquiry gets a personal reply within one business day."
-    />
+  <PageHeader
+    eyebrow="Contact — Direct inquiry"
+    title="Start a project."
+    lead="Tell me about your store, timeline, and goals. Every qualified inquiry gets a personal reply within one business day."
+  />
 
     <section class="section section-alabaster" aria-label="Project inquiry form">
       <div class="wrap cgrid">
@@ -84,10 +80,8 @@ import Footer from "../components/Footer.astro";
             </ol>
           </div>
         </aside>
-      </div>
-    </section>
-  </main>
-  <Footer />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -250,7 +244,7 @@ import Footer from "../components/Footer.astro";
     gap: var(--s-4);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 810px) {
     .fgrid {
       grid-template-columns: 1fr 1fr;
     }

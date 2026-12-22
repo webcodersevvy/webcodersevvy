@@ -43,7 +43,7 @@ const rows = [
   .cap-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-4);
+    gap: 2px;
     margin: 0;
   }
 
@@ -90,13 +90,13 @@ const rows = [
     color: var(--ink-on-dark-muted);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 810px) {
     .cap-grid {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .cap-grid {
       grid-template-columns: repeat(3, 1fr);
     }

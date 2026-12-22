@@ -1,10 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
 import PageHeader from "../components/PageHeader.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import CTA from "../components/CTA.astro";
-import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
 
 const stages = [
@@ -113,77 +111,75 @@ const faqJsonLd = {
   canonicalPath="/process"
 >
   <JsonLd data={faqJsonLd} />
-  <SiteNav />
-  <main id="main">
-    <PageHeader
-      eyebrow="Process — Four stages, no theatre"
-      title="A calm way to ship."
-      lead="You always know what happens next, what I need from you, and exactly what ships at each milestone."
-    />
+  <PageHeader
+    eyebrow="Process — Four stages, no theatre"
+    title="A calm way to ship."
+    lead="You always know what happens next, what I need from you, and exactly what ships at each milestone."
+  />
 
-    <section class="section section-alabaster" aria-label="Delivery stages">
-      <div class="wrap stage-list">
-        {stages.map((s) => (
-          <article class="stage-card" aria-label={`Stage ${s.n}: ${s.title}`}>
-            <div class="stage-left">
-              <p class="eyebrow">Stage {s.n}</p>
-              <h2 class="stage-title">{s.title}</h2>
-              <p class="stage-desc">{s.desc}</p>
+  <section class="section section-alabaster" aria-label="Delivery stages">
+    <div class="wrap stage-list">
+      {stages.map((s) => (
+        <article class="stage-card" aria-label={`Stage ${s.n}: ${s.title}`}>
+          <div class="stage-left">
+            <p class="eyebrow">Stage {s.n}</p>
+            <h2 class="stage-title">{s.title}</h2>
+            <p class="stage-desc">{s.desc}</p>
+          </div>
+          <div class="stage-right">
+            <div class="stage-sub">
+              <p class="eyebrow stage-sub-h">What I need from you</p>
+              <ul>
+                {s.inputs.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
             </div>
-            <div class="stage-right">
-              <div class="stage-sub">
-                <p class="eyebrow stage-sub-h">What I need from you</p>
-                <ul>
-                  {s.inputs.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </div>
-              <div class="stage-sub">
-                <p class="eyebrow stage-sub-h">What you receive</p>
-                <ul>
-                  {s.outputs.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </div>
+            <div class="stage-sub">
+              <p class="eyebrow stage-sub-h">What you receive</p>
+              <ul>
+                {s.outputs.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
             </div>
-          </article>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="faq-h">
+    <div class="wrap">
+      <SectionHeading
+        index="FAQ"
+        label="Practical answers"
+        title="Common questions."
+        headingId="faq-h"
+      />
+      <div class="faq-list">
+        {faqs.map((f, idx) => (
+          <details class="qa" open={idx === 0}>
+            <summary>
+              <span>{f.q}</span>
+              <span class="qa-icon" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p class="qa-ans">{f.a}</p>
+          </details>
         ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section section-white" aria-labelledby="faq-h">
-      <div class="wrap">
-        <SectionHeading
-          index="FAQ"
-          label="Practical answers"
-          title="Common questions."
-          headingId="faq-h"
-        />
-        <div class="faq-list">
-          {faqs.map((f, idx) => (
-            <details class="qa" open={idx === 0}>
-              <summary>
-                <span>{f.q}</span>
-                <span class="qa-icon" aria-hidden="true">+</span>
-              </summary>
-              <p class="qa-ans">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <CTA />
-  </main>
-  <Footer />
+  <CTA bgColor="var(--surface-alabaster)" />
 </BaseLayout>
 
 <style>
   .stage-list {
     display: grid;
-    gap: var(--s-5);
+    gap: var(--s-4);
   }
 
   .stage-card {
@@ -220,7 +216,7 @@ const faqJsonLd = {
   .stage-right {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-3);
+    gap: 2px;
   }
 
   .stage-sub {
@@ -249,7 +245,7 @@ const faqJsonLd = {
   /* FAQ Accordion */
   .faq-list {
     display: grid;
-    gap: var(--s-2);
+    gap: 2px;
   }
 
   .qa {

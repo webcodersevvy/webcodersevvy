@@ -1,9 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
 import PageHeader from "../components/PageHeader.astro";
 import CTA from "../components/CTA.astro";
-import Footer from "../components/Footer.astro";
 
 const principles = [
   {
@@ -33,7 +31,10 @@ const facts = [
   { label: "Handle", value: "@webcodersevvy" },
   { label: "Based", value: "India (IST) · Remote Global" },
   { label: "Focus", value: "Shopify OS 2.0 · Headless · Frontend · Framer" },
-  { label: "Clients", value: "Independent Brands · Merchants · Creative Agencies" },
+  {
+    label: "Clients",
+    value: "Independent Brands · Merchants · Creative Agencies",
+  },
 ];
 ---
 
@@ -42,76 +43,77 @@ const facts = [
   description="Sewak Singh (Sevvy) — freelance web designer and developer working at the intersection of commerce, editorial typography, and sub-second frontend engineering."
   canonicalPath="/about"
 >
-  <SiteNav />
-  <main id="main">
-    <PageHeader
-      eyebrow='About — Sewak Singh ("Sevvy")'
-      title="Designer who ships code."
-      lead="Freelance web designer and developer working at the intersection of commerce, editorial typography, and sub-second frontend engineering."
-    />
+  <PageHeader
+    eyebrow='About — Sewak Singh ("Sevvy")'
+    title="Designer who ships code."
+    lead="Freelance web designer and developer working at the intersection of commerce, editorial typography, and sub-second frontend engineering."
+  />
 
-    <section class="section section-white about-top" aria-label="Biography and profile">
-      <div class="wrap about-grid">
-        <div class="portrait">
-          <img
-            src="/images/about-portrait.webp"
-            alt="Editorial studio portrait of Sewak Singh (Sevvy)"
-            width="840"
-            height="1050"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-        <div class="bio">
-          <p>
-            I’m Sewak Singh—known online as Sevvy—and I build commerce websites
-            that respect both the brand’s visual system and the browser’s main
-            thread. I started out obsessed with typographic grids and semantic
-            CSS, and moved naturally into Shopify theme architecture and headless
-            storefronts after seeing how many high-craft designs were slowed down
-            by heavy templates and stacked third-party scripts.
-          </p>
-          <p>
-            Today I work directly with product-led merchants and partner as a
-            white-label engineer for creative studios across the US, Europe, and
-            Australia. Week to week, you can expect calm async communication,
-            clean Git commits, live staging previews at every milestone, and
-            straightforward documentation so your team owns what ships.
-          </p>
-
-          <dl class="facts">
-            {facts.map((f) => (
-              <div class="fact-row">
-                <dt class="eyebrow">{f.label}</dt>
-                <dd class="meta">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+  <section
+    class="section section-white about-top"
+    aria-label="Biography and profile"
+  >
+    <div class="wrap about-grid">
+      <div class="portrait">
+        <img
+          src="/images/about-portrait.webp"
+          alt="Editorial studio portrait of Sewak Singh (Sevvy)"
+          width="840"
+          height="1050"
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
-    </section>
+      <div class="bio">
+        <p>
+          I’m Sewak Singh—known online as Sevvy—and I build commerce websites
+          that respect both the brand’s visual system and the browser’s main
+          thread. I started out obsessed with typographic grids and semantic
+          CSS, and moved naturally into Shopify theme architecture and headless
+          storefronts after seeing how many high-craft designs were slowed down
+          by heavy templates and stacked third-party scripts.
+        </p>
+        <p>
+          Today I work directly with product-led merchants and partner as a
+          white-label engineer for creative studios across the US, Europe, and
+          Australia. Week to week, you can expect calm async communication,
+          clean Git commits, live staging previews at every milestone, and
+          straightforward documentation so your team owns what ships.
+        </p>
 
-    <section class="section section-white" aria-labelledby="prin-h">
-      <div class="wrap">
-        <div class="prin-head">
-          <p class="eyebrow">Operating principles</p>
-          <h2 id="prin-h" class="display-section">How craft holds up in production.</h2>
-        </div>
-        <ol class="prin-grid">
-          {principles.map((p) => (
-            <li class="prin-card">
-              <p class="eyebrow">{p.n}</p>
-              <h3 class="card-title">{p.title}</h3>
-              <p class="prin-desc">{p.desc}</p>
-            </li>
+        <dl class="facts">
+          {facts.map((f) => (
+            <div class="fact-row">
+              <dt class="eyebrow">{f.label}</dt>
+              <dd class="meta">{f.value}</dd>
+            </div>
           ))}
-        </ol>
+        </dl>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <CTA />
-  </main>
-  <Footer />
+  <section class="section section-white" aria-labelledby="prin-h">
+    <div class="wrap">
+      <div class="prin-head">
+        <p class="eyebrow">Operating principles</p>
+        <h2 id="prin-h" class="display-section">
+          How craft holds up in production.
+        </h2>
+      </div>
+      <ol class="prin-grid">
+        {principles.map((p) => (
+          <li class="prin-card">
+            <p class="eyebrow">{p.n}</p>
+            <h3 class="card-title">{p.title}</h3>
+            <p class="prin-desc">{p.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CTA bgColor="var(--surface-alabaster)" />
 </BaseLayout>
 
 <style>
@@ -133,7 +135,7 @@ const facts = [
   .portrait {
     aspect-ratio: 4 / 5;
     width: 100%;
-    max-width: 440px;
+    max-width: 100%;
     background: var(--surface-tinted);
     overflow: hidden;
   }
@@ -143,6 +145,13 @@ const facts = [
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .bio {
+    width: 100%;
+    display: grid;
+    gap: var(--s-5);
+    min-width: 0;
   }
 
   .bio p {
@@ -187,7 +196,7 @@ const facts = [
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-4);
+    gap: 2px;
   }
 
   .prin-card {
@@ -206,18 +215,11 @@ const facts = [
     max-width: 50ch;
   }
 
-  @media (min-width: 560px) {
-    .fact-row {
-      grid-template-columns: 120px 1fr;
-      gap: var(--s-4);
-      align-items: baseline;
-    }
-  }
-
   @media (min-width: 810px) {
     .about-grid {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: var(--s-12);
+      align-items: center;
+      grid-template-columns: 0.8fr 1fr;
+      gap: var(--s-8);
     }
 
     .portrait {
@@ -230,6 +232,18 @@ const facts = [
 
     .prin-card {
       padding: var(--s-8);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .about-grid {
+      gap: var(--s-12);
+    }
+
+    .fact-row {
+      grid-template-columns: 120px 1fr;
+      gap: var(--s-4);
+      align-items: baseline;
     }
   }
 </style>

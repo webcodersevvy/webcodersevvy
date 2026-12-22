@@ -1,6 +1,11 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
-const workCount = (await getCollection("work", (e: CollectionEntry<"work">) => e.data.status === "published")).length;
+const workCount = (
+  await getCollection(
+    "work",
+    (e: CollectionEntry<"work">) => e.data.status === "published",
+  )
+).length;
 
 const nav = [
   { href: "/", label: "Home" },
@@ -37,7 +42,9 @@ const profiles = [
         <p class="meta fh">01 / Navigation</p>
         <ul>
           {nav.map((l) => (
-            <li><a href={l.href}>{l.label}</a></li>
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
           ))}
         </ul>
       </nav>
@@ -45,7 +52,9 @@ const profiles = [
         <p class="meta fh">02 / Disciplines</p>
         <ul>
           {disciplines.map((d) => (
-            <li><a href={d.href}>{d.label}</a></li>
+            <li>
+              <a href={d.href}>{d.label}</a>
+            </li>
           ))}
         </ul>
       </div>
@@ -54,7 +63,9 @@ const profiles = [
         <ul>
           {profiles.map((p) => (
             <li>
-              <a href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>
+              <a href={p.href} target="_blank" rel="noopener noreferrer">
+                {p.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -88,7 +99,8 @@ const profiles = [
   .foot {
     background: var(--surface-obsidian);
     color: var(--ink-on-dark);
-    padding-block: var(--s-16) var(--s-8);
+    padding-block: var(--footer-pt) var(--footer-pb);
+    padding-inline: var(--section-px);
   }
 
   .cols {
@@ -128,6 +140,10 @@ const profiles = [
   }
 
   .brand-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     margin-top: var(--s-12);
     padding-block: var(--s-8) var(--s-4);
     overflow: hidden;

@@ -1,13 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SiteNav from "../../components/SiteNav.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import WorkFilter, {
   type CategoryOption,
   type WorkListEntry,
 } from "../../components/WorkFilter.tsx";
 import CTA from "../../components/CTA.astro";
-import Footer from "../../components/Footer.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 type WorkEntry = CollectionEntry<"work">;
@@ -31,10 +29,13 @@ const CATEGORY_ORDER = [
 ];
 
 const items: WorkEntry[] = (
-  await getCollection("work", (entry: WorkEntry) => entry.data.status === "published")
+  await getCollection(
+    "work",
+    (entry: WorkEntry) => entry.data.status === "published",
+  )
 ).sort(
   (a: WorkEntry, b: WorkEntry) =>
-    Number(b.data.kind === "concept") - Number(a.data.kind === "concept")
+    Number(b.data.kind === "concept") - Number(a.data.kind === "concept"),
 );
 
 const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
@@ -59,9 +60,9 @@ for (const entry of entries) {
   counts.set(entry.category, (counts.get(entry.category) || 0) + 1);
 }
 
-const categories: CategoryOption[] = CATEGORY_ORDER.filter((label) => counts.has(label)).map(
-  (label) => ({ label, count: counts.get(label) || 0 })
-);
+const categories: CategoryOption[] = CATEGORY_ORDER.filter((label) =>
+  counts.has(label),
+).map((label) => ({ label, count: counts.get(label) || 0 }));
 for (const [label, count] of counts.entries()) {
   if (!CATEGORY_ORDER.includes(label)) categories.push({ label, count });
 }
@@ -72,55 +73,55 @@ for (const [label, count] of counts.entries()) {
   description="Selected Shopify OS 2.0, headless commerce, Framer, frontend architecture, and Core Web Vitals case studies by Sevvy (Sewak Singh)."
   canonicalPath="/work"
 >
-  <SiteNav />
-  <main id="main">
-    <PageHeader
-      eyebrow={`Work — Complete index (${entries.length} engagements)`}
-      title="Selected work."
-      lead="Representative client and concept engagements across Shopify OS 2.0, headless commerce, Framer, frontend architecture, and Core Web Vitals optimization."
-    />
-    <section class="section section-alabaster" aria-label="Case study index">
-      <div class="wrap">
-        <WorkFilter client:load entries={entries} categories={categories} />
-        <noscript>
-          <ul class="wf-grid">
-            {entries.map((p) => (
-              <li>
-                <a class="wf-card" href={`/work/${p.slug}`}>
-                  <div class="wf-media">
-                    {p.coverImage && (
-                      <img
-                        src={`/${p.coverImage}`}
-                        alt={p.coverAlt || p.title}
-                        width="1200"
-                        height="900"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
+  <PageHeader
+    eyebrow={`Work — Complete index (${entries.length} engagements)`}
+    title="Selected work."
+    lead="Representative client and concept engagements across Shopify OS 2.0, headless commerce, Framer, frontend architecture, and Core Web Vitals optimization."
+  />
+  <section class="section section-alabaster" aria-label="Case study index">
+    <div class="wrap">
+      <WorkFilter client:load entries={entries} categories={categories} />
+      <noscript>
+        <ul class="wf-grid">
+          {entries.map((p) => (
+            <li>
+              <a class="wf-card" href={`/work/${p.slug}`}>
+                <div class="wf-media">
+                  {p.coverImage && (
+                    <img
+                      src={`/${p.coverImage}`}
+                      alt={p.coverAlt || p.title}
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </div>
+                <div class="wf-body">
+                  <div class="wf-meta-row meta">
+                    <span class="wf-type">{p.type}</span>
+                    <span class="wf-year">{p.year}</span>
                   </div>
-                  <div class="wf-body">
-                    <div class="wf-meta-row meta">
-                      <span class="wf-type">{p.type}</span>
-                      <span class="wf-year">{p.year}</span>
-                    </div>
-                    <h2 class="wf-title">{p.title}</h2>
-                    <p class="wf-desc">{p.description}</p>
-                    <div class="wf-foot meta">
-                      <span class="wf-stack">{p.stack.slice(0, 4).join(" · ")}</span>
-                      <span class="wf-card-arr" aria-hidden="true">↗</span>
-                    </div>
+                  <h2 class="wf-title">{p.title}</h2>
+                  <p class="wf-desc">{p.description}</p>
+                  <div class="wf-foot meta">
+                    <span class="wf-stack">
+                      {p.stack.slice(0, 4).join(" · ")}
+                    </span>
+                    <span class="wf-card-arr" aria-hidden="true">
+                      ↗
+                    </span>
                   </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </noscript>
-      </div>
-    </section>
-    <CTA />
-  </main>
-  <Footer />
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </noscript>
+    </div>
+  </section>
+  <CTA />
 </BaseLayout>
 
 <style is:global>
@@ -145,7 +146,10 @@ for (const [label, count] of counts.entries()) {
   .wf-views {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: var(--s-2);
+    gap: 2px;
+    padding: 2px;
+    background-color: var(--surface-alabaster);
+    border: 1px solid var(--line);
   }
 
   .wf-view-btn,
@@ -165,7 +169,8 @@ for (const [label, count] of counts.entries()) {
     text-transform: uppercase;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color var(--dur-1) var(--ease-out),
+    transition:
+      background-color var(--dur-1) var(--ease-out),
       border-color var(--dur-1) var(--ease-out),
       color var(--dur-1) var(--ease-out);
   }
@@ -244,9 +249,18 @@ for (const [label, count] of counts.entries()) {
   }
 
   .wf-pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: center;
+    justify-items: center;
+    gap: 2px;
+  }
+
+  .wf-pill {
+    width: 100%;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
+    justify-content: center;
+    text-align: center;
   }
 
   /* 3-Column Card Grid */
@@ -256,7 +270,7 @@ for (const [label, count] of counts.entries()) {
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-5);
+    gap: var(--s-4);
   }
 
   .wf-grid > li {
@@ -388,12 +402,12 @@ for (const [label, count] of counts.entries()) {
     list-style: none;
     margin: 0;
     padding: 0;
-    background: var(--ground);
     display: grid;
     gap: 2px;
   }
 
   .wf-row {
+    background: var(--ground);
     display: grid;
     grid-template-columns: 2.2rem 1fr auto;
     align-items: center;
@@ -470,22 +484,11 @@ for (const [label, count] of counts.entries()) {
     max-width: 44ch;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 810px) {
     .wf-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .wf-search-row {
-      flex-direction: row;
-      align-items: center;
-    }
-
-    .wf-search {
-      min-width: 260px;
-    }
-  }
-
-  @media (min-width: 810px) {
     .wf-top {
       flex-direction: row;
       align-items: center;
@@ -494,6 +497,16 @@ for (const [label, count] of counts.entries()) {
 
     .wf-search-row {
       flex: 0 1 420px;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .wf-search {
+      min-width: 240px;
+    }
+
+    .wf-pills {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .wf-row {
@@ -507,10 +520,14 @@ for (const [label, count] of counts.entries()) {
     }
   }
 
-  @media (min-width: 1120px) {
+  @media (min-width: 1200px) {
+    .wf-pills {
+      grid-template-columns: repeat(7, 1fr);
+    }
+
     .wf-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-6);
+      gap: var(--s-4);
     }
   }
 </style>

@@ -3,17 +3,20 @@ import SectionHeading from "./SectionHeading.astro";
 
 const items = [
   {
-    quote: "Sevvy rebuilt our entire OS 2.0 storefront from a sluggish template into something genuinely editorial. Our merchandising team can launch seasonal lookbooks in minutes without touching code.",
+    quote:
+      "Sevvy rebuilt our entire OS 2.0 storefront from a sluggish template into something genuinely editorial. Our merchandising team can launch seasonal lookbooks in minutes without touching code.",
     name: "Elena Vance",
     role: "Founder, Vespera Atelier",
   },
   {
-    quote: "Rarely do you find a developer who catches 2px type spacing issues and trims 400KB of unused JavaScript in the same pull request. Staged previews were spotless every Friday.",
+    quote:
+      "Rarely do you find a developer who catches 2px type spacing issues and trims 400KB of unused JavaScript in the same pull request. Staged previews were spotless every Friday.",
     name: "Marcus Lindqvist",
     role: "Creative Director, Formwork Digital",
   },
   {
-    quote: "Our headless migration stayed on schedule down to the day. Mobile product pages feel instant, and Sevvy's handoff documentation made onboarding our internal team effortless.",
+    quote:
+      "Our headless migration stayed on schedule down to the day. Mobile product pages feel instant, and Sevvy's handoff documentation made onboarding our internal team effortless.",
     name: "Dr. Hana Sato",
     role: "Co-founder, Kōra Botanicals",
   },
@@ -52,7 +55,7 @@ const items = [
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-4);
+    gap: 2px;
   }
 
   .tcard {
@@ -99,7 +102,7 @@ const items = [
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .tgrid {
       grid-template-columns: repeat(3, 1fr);
     }

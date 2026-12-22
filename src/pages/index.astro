@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
 import Hero from "../components/Hero.astro";
 import WorkIndex from "../components/WorkIndex.astro";
 import ServicesList from "../components/ServicesList.astro";
@@ -9,7 +8,6 @@ import ProcessSteps from "../components/ProcessSteps.astro";
 import AboutTeaser from "../components/AboutTeaser.astro";
 import Testimonials from "../components/Testimonials.astro";
 import CTA from "../components/CTA.astro";
-import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
 
 const SITE = "https://webcodersevvy.vercel.app";
@@ -81,16 +79,12 @@ const graph = {
   canonicalPath="/"
 >
   <JsonLd data={graph} />
-  <SiteNav />
-  <main id="main">
-    <Hero />
-    <WorkIndex />
-    <ServicesList />
-    <Capabilities />
-    <ProcessSteps />
-    <AboutTeaser />
-    <Testimonials />
-    <CTA />
-  </main>
-  <Footer />
+  <Hero />
+  <WorkIndex />
+  <ServicesList />
+  <Capabilities />
+  <ProcessSteps />
+  <AboutTeaser />
+  <Testimonials />
+  <CTA bgColor="var(--surface-alabaster)" />
 </BaseLayout>

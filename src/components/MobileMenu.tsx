@@ -21,10 +21,6 @@ export default function MobileMenu() {
       aria-controls="mobile-nav"
       aria-label={open() ? "Close navigation menu" : "Open navigation menu"}
     >
-      <span class="mmenu-lines" aria-hidden="true">
-        <span class="mmenu-line mmenu-line-top" />
-        <span class="mmenu-line mmenu-line-bot" />
-      </span>
       <span class="mmenu-text">{open() ? "Close" : "Menu"}</span>
     </button>
   );

@@ -37,10 +37,10 @@ const facts = [
           typography with sub-second engineering.
         </p>
         <p class="body">
-          Over the past several years I’ve partnered with independent D2C brands,
-          founders, and creative agencies to design and ship custom Shopify OS 2.0
-          themes, headless Storefront API builds, and focused Core Web Vitals
-          overhauls — without app bloat or brittle handoffs.
+          Over the past several years I’ve partnered with independent D2C
+          brands, founders, and creative agencies to design and ship custom
+          Shopify OS 2.0 themes, headless Storefront API builds, and focused
+          Core Web Vitals overhauls — without app bloat or brittle handoffs.
         </p>
 
         <dl class="facts">
@@ -79,7 +79,7 @@ const facts = [
     background: var(--surface-tinted);
     overflow: hidden;
     width: 100%;
-    max-width: 460px;
+    max-width: 100%;
   }
 
   .portrait img {
@@ -90,6 +90,7 @@ const facts = [
   }
 
   .bio {
+    width: 100%;
     display: grid;
     gap: var(--s-5);
     min-width: 0;
@@ -132,22 +133,36 @@ const facts = [
     padding-top: var(--s-2);
   }
 
-  @media (min-width: 560px) {
-    .frow {
-      grid-template-columns: 120px 1fr;
+  @media (min-width: 810px) {
+    .agrid {
+      align-items: center;
+      grid-template-columns: 0.8fr 1fr;
+      gap: var(--s-8);
+    }
+
+    .portrait {
+      max-width: none;
+    }
+
+    /* .frow {
+      grid-template-columns: 80px 1fr;
       align-items: baseline;
       gap: var(--s-4);
-    }
+    } */
   }
-
-  @media (min-width: 900px) {
+  @media (min-width: 1200px) {
     .agrid {
-      grid-template-columns: 380px 1fr;
       gap: var(--s-12);
     }
 
     .portrait {
       max-width: none;
+    }
+
+    .frow {
+      grid-template-columns: 80px 1fr;
+      align-items: baseline;
+      gap: var(--s-4);
     }
   }
 </style>

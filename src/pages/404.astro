@@ -1,7 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
-import Footer from "../components/Footer.astro";
 ---
 
 <BaseLayout
@@ -10,8 +8,7 @@ import Footer from "../components/Footer.astro";
   canonicalPath="/404"
   noindex
 >
-  <SiteNav />
-  <main id="main" class="err-band">
+  <div class="err-band section">
     <div class="wrap err">
       <p class="eyebrow">ERR // 404 — Route unresolved</p>
       <h1 id="page-title" class="font-display err-h">404 — Page not found.</h1>
@@ -24,8 +21,7 @@ import Footer from "../components/Footer.astro";
         <a href="/work" class="btn btn-ghost">View work index</a>
       </div>
     </div>
-  </main>
-  <Footer />
+  </div>
 </BaseLayout>
 
 <style>

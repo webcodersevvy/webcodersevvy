@@ -2,10 +2,26 @@
 import SectionHeading from "./SectionHeading.astro";
 
 const steps = [
-  { n: "01", title: "Discover", desc: "Goals, constraints, stack, and success criteria — fixed in writing before design begins." },
-  { n: "02", title: "Design", desc: "Typography-led layouts, design tokens, and clickable prototypes. Structure reviewed before polish." },
-  { n: "03", title: "Build", desc: "Accessible, typed, performant implementation with weekly live staging previews and thorough QA." },
-  { n: "04", title: "Launch & Measure", desc: "Release checklist, analytics hooks, Loom handoff docs — and clean post-launch CWV verification." },
+  {
+    n: "01",
+    title: "Discover",
+    desc: "Goals, constraints, stack, and success criteria — fixed in writing before design begins.",
+  },
+  {
+    n: "02",
+    title: "Design",
+    desc: "Typography-led layouts, design tokens, and clickable prototypes. Structure reviewed before polish.",
+  },
+  {
+    n: "03",
+    title: "Build",
+    desc: "Accessible, typed, performant implementation with weekly live staging previews and thorough QA.",
+  },
+  {
+    n: "04",
+    title: "Launch & Measure",
+    desc: "Release checklist, analytics hooks, Loom handoff docs — and clean post-launch CWV verification.",
+  },
 ];
 ---
 
@@ -44,7 +60,7 @@ const steps = [
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-4);
+    gap: 2px;
   }
 
   .step {
@@ -67,13 +83,13 @@ const steps = [
     margin-top: var(--s-10);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 810px) {
     .steps {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .steps {
       grid-template-columns: repeat(4, 1fr);
     }

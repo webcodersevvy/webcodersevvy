@@ -34,7 +34,7 @@
   --accent-strong: var(--accent-aa);
 
   /* Fluid Type Scale (mobile-first, tuned to Framer breakpoints 390 / 810 / 1200) */
-  --h-display: clamp(2.35rem, 4.6vw, 3.6rem);
+  --h-display: clamp(2rem, 2.5vw, 3.6rem);
   --h-1: clamp(2.25rem, 4.4vw, 3.45rem);
   --h-2: clamp(1.85rem, 3.4vw, 3rem);
   --h-3: clamp(1.25rem, 1.8vw, 1.55rem);
@@ -60,7 +60,10 @@
   /* Layout (Framer: Phone 48/16, Tablet 64/32, Desktop 80/48, max 1344px) */
   --grid-max: 1344px;
   --gutter: 1rem;
+  --section-px: 1rem;
   --section-py: 3rem;
+  --footer-pt: 3rem;
+  --footer-pb: 1rem;
   --rule: 1px solid var(--line);
   --rule-strong: 1px solid var(--line-strong);
   --rule-dark: 1px solid var(--line-on-dark);
@@ -79,13 +82,19 @@
 @media (min-width: 810px) {
   :root {
     --gutter: 2rem;
+    --section-px: 2rem;
     --section-py: 4rem;
+    --footer-pt: 4rem;
+    --footer-pb: 2rem;
   }
 }
 
 @media (min-width: 1200px) {
   :root {
     --gutter: 3rem;
+    --section-px: 3rem;
     --section-py: 5rem;
+    --footer-pt: 5rem;
+    --footer-pb: 3rem;
   }
 }

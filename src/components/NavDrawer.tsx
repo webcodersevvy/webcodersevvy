@@ -68,7 +68,7 @@ export default function NavDrawer(props: NavDrawerProps) {
     };
 
     // Close automatically when viewport grows to desktop nav
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1200px)");
     const onResize = () => {
       if (mq.matches && isMenuOpen.get()) {
         closeMenu();
@@ -132,44 +132,43 @@ export default function NavDrawer(props: NavDrawerProps) {
         class={["nav-drawer", { "is-open": open() }]}
         aria-label="Mobile navigation"
       >
-        <ul class="nav-drawer-list">
-          {props.links.map((l, idx) => (
-            <li
-              class="nav-drawer-item"
-              style={{ "--stagger": `${idx * 45 + 90}ms` }}
-            >
-              <a
-                href={l.href}
-                class="nav-drawer-link"
-                onClick={closeMenu}
-                aria-current={isActive(l.href) ? "page" : undefined}
+        <div class="wrap nav-drawer-inner">
+          <ul class="nav-drawer-list">
+            {props.links.map((l, idx) => (
+              <li
+                class="nav-drawer-item"
+                style={{ "--stagger": `${idx * 45 + 90}ms` }}
               >
-                <span class="nav-drawer-link-left">
-                  <span class="nav-drawer-idx meta" aria-hidden="true">
-                    {String(idx + 1).padStart(2, "0")}
+                <a
+                  href={l.href}
+                  class="nav-drawer-link"
+                  onClick={closeMenu}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                >
+                  <span class="nav-drawer-link-left">
+                    <span class="nav-drawer-label">{l.label}</span>
                   </span>
-                  <span class="nav-drawer-label">{l.label}</span>
-                </span>
-                <span class="nav-drawer-arr" aria-hidden="true">
-                  →
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+                  <span class="nav-drawer-arr" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <div class="nav-drawer-meta">
-          <div class="nav-drawer-status">
-            <span class="nav-drawer-dot" aria-hidden="true" />
-            <span class="meta">India (IST) · Remote Global · Q1/Q2 2027</span>
+          <div class="nav-drawer-meta">
+            <div class="nav-drawer-status">
+              <span class="nav-drawer-dot" aria-hidden="true" />
+              <span class="meta">India (IST) · Remote Global · Q1/Q2 2027</span>
+            </div>
+            <a
+              class="btn btn-red nav-drawer-cta"
+              href="/contact"
+              onClick={closeMenu}
+            >
+              Start a project <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <a
-            class="btn btn-red nav-drawer-cta"
-            href="/contact"
-            onClick={closeMenu}
-          >
-            Start a project <span aria-hidden="true">→</span>
-          </a>
         </div>
       </nav>
     </div>

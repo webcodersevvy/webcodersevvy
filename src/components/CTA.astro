@@ -1,9 +1,19 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
-const workCount = (await getCollection("work", (e: CollectionEntry<"work">) => e.data.status === "published")).length;
+const workCount = (
+  await getCollection(
+    "work",
+    (e: CollectionEntry<"work">) => e.data.status === "published",
+  )
+).length;
+interface Props {
+  bgColor?: string;
+}
+
+const { bgColor = "var(--ground)" } = Astro.props;
 ---
 
-<section class="cta-band" aria-labelledby="cta-heading">
+<section class="cta-band section" aria-labelledby="cta-heading">
   <div class="wrap cta-grid">
     <div class="cta-left">
       <p class="eyebrow cta-eye">
@@ -21,11 +31,16 @@ const workCount = (await getCollection("work", (e: CollectionEntry<"work">) => e
     <div class="cta-card">
       <p class="meta clock-line">
         <span class="sq" aria-hidden="true"></span>
-        INDIA (IST) <span class="tnum" data-studio-clock>14:30:00</span> · REMOTE
+        INDIA (IST){" "}
+        <span class="tnum" data-studio-clock>
+          14:30:00
+        </span>{" "}
+        · REMOTE
       </p>
       <p class="cta-brief">
         Custom Shopify OS 2.0 themes, headless Storefront API builds, Framer
-        systems, and NDA white-label engineering for founders and creative studios.
+        systems, and NDA white-label engineering for founders and creative
+        studios.
       </p>
       <div class="cta-actions">
         <a class="btn btn-red" href="/contact">
@@ -39,9 +54,9 @@ const workCount = (await getCollection("work", (e: CollectionEntry<"work">) => e
   </div>
 </section>
 
-<style>
+<style define:vars={{ bgColor }}>
   .cta-band {
-    background: var(--surface-alabaster);
+    background-color: var(--bgColor);
     color: var(--ink);
     padding-block: var(--section-py);
   }

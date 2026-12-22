@@ -3,10 +3,16 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import SectionHeading from "./SectionHeading.astro";
 
 type WorkEntry = CollectionEntry<"work">;
-const all: WorkEntry[] = await getCollection("work", (e: WorkEntry) => e.data.status === "published");
+const all: WorkEntry[] = await getCollection(
+  "work",
+  (e: WorkEntry) => e.data.status === "published",
+);
 const featured: WorkEntry[] = all
   .filter((e: WorkEntry) => e.data.featured)
-  .sort((a: WorkEntry, b: WorkEntry) => Number(b.data.kind === "concept") - Number(a.data.kind === "concept"))
+  .sort(
+    (a: WorkEntry, b: WorkEntry) =>
+      Number(b.data.kind === "concept") - Number(a.data.kind === "concept"),
+  )
   .slice(0, 4);
 
 const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
@@ -48,8 +54,12 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
                 <h3 class="card-title wtitle">{p.data.title}</h3>
                 <p class="wdesc">{p.data.description}</p>
                 <div class="wfoot">
-                  <span class="meta wstack">{p.data.stack.slice(0, 4).join(" · ")}</span>
-                  <span class="warr" aria-hidden="true">↗</span>
+                  <span class="meta wstack">
+                    {p.data.stack.slice(0, 4).join(" · ")}
+                  </span>
+                  <span class="warr" aria-hidden="true">
+                    ↗
+                  </span>
                 </div>
               </div>
             </a>
@@ -70,7 +80,7 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
   .work-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-6);
+    gap: var(--s-4);
   }
 
   .wcard {
@@ -114,7 +124,7 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
   }
 
   .wbody {
-    padding: var(--s-6);
+    padding: var(--s-5);
     display: flex;
     flex-direction: column;
     gap: var(--s-3);
