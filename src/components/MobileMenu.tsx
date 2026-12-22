@@ -11,14 +11,16 @@ export default function MobileMenu(props: { links: Link[]; current: string }) {
   const open = useStore(isMenuOpen);
   let btn!: HTMLButtonElement;
   let panel: HTMLElement | undefined;
-  const all = () => [...props.links, { href: "/contact", label: "Start a project" }];
 
-  // Move focus into the panel on open; return it to the toggle on close.
   createEffect(() => {
     if (open()) {
+      document.body.style.overflow = "hidden";
       panel?.querySelector("a")?.focus();
-    } else if (panel && document.activeElement && panel.contains(document.activeElement)) {
-      btn?.focus();
+    } else {
+      document.body.style.overflow = "";
+      if (panel && document.activeElement && panel.contains(document.activeElement)) {
+        btn?.focus();
+      }
     }
   });
 
@@ -29,7 +31,7 @@ export default function MobileMenu(props: { links: Link[]; current: string }) {
       return;
     }
     if (e.key !== "Tab" || !panel) return;
-    const items = Array.from(panel.querySelectorAll("a"));
+    const items = Array.from(panel.querySelectorAll("a, button"));
     if (items.length === 0) return;
     const first = items[0] as HTMLElement;
     const last = items[items.length - 1] as HTMLElement;
@@ -58,11 +60,11 @@ export default function MobileMenu(props: { links: Link[]; current: string }) {
         <nav
           id="mobile-nav"
           class="mmenu-panel"
-          aria-label="Mobile"
+          aria-label="Mobile navigation"
           ref={(el) => (panel = el)}
         >
           <ul>
-            {all().map((l) => (
+            {props.links.map((l) => (
               <li>
                 <a
                   href={l.href}
@@ -74,6 +76,14 @@ export default function MobileMenu(props: { links: Link[]; current: string }) {
               </li>
             ))}
           </ul>
+          <div class="mmenu-meta">
+            <p class="meta" style={{ color: "var(--ink-on-dark-muted)", margin: 0 }}>
+              India (IST) · Remote Global · Q1/Q2 2027
+            </p>
+            <a class="btn btn-red" href="/contact" onClick={closeMenu}>
+              Start a project <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </nav>
       )}
     </div>

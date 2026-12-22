@@ -1,4 +1,4 @@
-import { createSignal, For } from "solid-js";
+import { createSignal, For, onMount } from "solid-js";
 import { actions, isInputError } from "astro:actions";
 import type { Inquiry } from "../lib/validation";
 
@@ -71,6 +71,36 @@ export default function ContactForm() {
   const [sentName, setSentName] = createSignal("");
   const [sent, setSent] = createSignal(false);
   const [mailto, setMailto] = createSignal("");
+
+  // Pre-fill fields when arriving from the interactive Scope Estimator
+  onMount(() => {
+    const params = new URLSearchParams(window.location.search);
+    const track = params.get("track");
+    const budget = params.get("budget");
+    const agency = params.get("agency");
+    const tier = params.get("tier");
+    const estimate = params.get("estimate");
+    const addons = params.get("addons");
+
+    const next: Partial<Fields> = {};
+    if (track && projectTypes.includes(track)) next.projectType = track;
+    if (budget && budgets.includes(budget)) next.budget = budget;
+    if (agency === "1" || agency === "true") next.whiteLabel = true;
+
+    if (tier || estimate || addons) {
+      const parts: string[] = [];
+      if (track) parts.push(`Track: ${track}`);
+      if (tier) parts.push(`Scope depth: ${tier}`);
+      if (estimate) parts.push(`Estimator range: ${estimate}`);
+      if (addons) parts.push(`Optional modules: ${addons}`);
+      parts.push("", "Project goals & target launch window:");
+      next.message = parts.join("\n");
+    }
+
+    if (Object.keys(next).length > 0) {
+      setValues((prev) => ({ ...prev, ...next }));
+    }
+  });
 
   const set = (k: keyof Fields) => (e: Event) => {
     const t = e.currentTarget as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -231,6 +261,7 @@ export default function ContactForm() {
                 name="name"
                 type="text"
                 autocomplete="name"
+                placeholder="Jane Smith"
                 value={values().name}
                 onInput={set("name")}
                 aria-invalid={Boolean(err("name"))}
@@ -249,6 +280,7 @@ export default function ContactForm() {
                 name="email"
                 type="email"
                 autocomplete="email"
+                placeholder="you@brand.com"
                 value={values().email}
                 onInput={set("email")}
                 aria-invalid={Boolean(err("email"))}
@@ -294,6 +326,7 @@ export default function ContactForm() {
               id="f-message"
               name="message"
               rows="6"
+              placeholder="What are you selling, what does success look like, and what is your target launch window?"
               value={values().message}
               onInput={set("message")}
               aria-invalid={Boolean(err("message"))}
@@ -322,7 +355,7 @@ export default function ContactForm() {
             <label for="f-whiteLabel">This is a white-label / agency inquiry</label>
           </div>
 
-          <button class="btn" type="submit" disabled={submitting()} aria-busy={submitting()}>
+          <button class="btn form-submit" type="submit" disabled={submitting()} aria-busy={submitting()}>
             {submitting() ? "Sending inquiry…" : "Send inquiry"}{" "}
             <span aria-hidden="true">→</span>
           </button>

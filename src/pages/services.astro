@@ -2,161 +2,219 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteNav from "../components/SiteNav.astro";
 import PageHeader from "../components/PageHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ScopeEstimator from "../components/ScopeEstimator.tsx";
 import CTA from "../components/CTA.astro";
 import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
 import { services } from "../data/services";
 
 const engagements = [
   {
+    n: "01",
     title: "Fixed-scope project",
-    desc: "Defined deliverables, timeline, and price in writing. Best for rebuilds, launches, and audits.",
+    desc: "Defined deliverables, timeline, and price in writing before kickoff. Ideal for rebuilds, flagship launches, and CWV audits.",
   },
   {
+    n: "02",
     title: "Iterative partnership",
-    desc: "Staged roadmap for stores that evolve — design, build, and optimization in cycles.",
+    desc: "Staged roadmap for growing storefronts — continuous design, section builds, and conversion optimization in focused cycles.",
   },
   {
+    n: "03",
     title: "White-label capacity",
-    desc: "Senior build capacity inside your agency's process, under NDA when needed.",
+    desc: "Senior Shopify & frontend build capacity inside your agency’s workflow, under partner NDA with clean client-ready handoffs.",
   },
 ];
+
+const SITE = "https://webcodersevvy.vercel.app";
+const structured = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "webcodersevvy Services",
+  itemListElement: services.map((s, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    item: {
+      "@type": "Service",
+      name: s.title,
+      description: s.desc,
+      url: `${SITE}/services/#svc-${s.slug}`,
+      provider: {
+        "@type": "Person",
+        name: "Sewak Singh",
+        alternateName: "Sevvy",
+      },
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="Services — webcodersevvy"
-  description="Shopify theme development, headless commerce, Webflow, Framer, frontend development, performance optimization, and white-label builds by Sevvy."
+  description="Shopify OS 2.0 theme development, headless commerce, Webflow, Framer, frontend systems, performance optimization, and white-label NDA builds by Sevvy."
   canonicalPath="/services"
 >
+  <JsonLd data={structured} />
   <SiteNav />
   <main id="main">
     <PageHeader
-      eyebrow="Services"
-      title="What I can build for you"
-      lead="Six sharp offers for merchants, brands, and agencies. Every engagement is scoped in writing before work starts."
+      eyebrow="Services — Scoped in writing"
+      title="What I can build for you."
+      lead="Six sharp offers for merchants, brands, and creative agencies. Every engagement is scoped in writing before work starts."
     />
-    <div class="wrap">
-      {services.map((s) => (
-        <section class="svc rule-top" aria-labelledby={`svc-${s.slug}`}>
-          <p class="meta n" aria-hidden="true">
-            {s.index}
-          </p>
-          <h2 id={`svc-${s.slug}`} class="t">
-            {s.title}
-          </h2>
-          <p class="d">{s.desc}</p>
-          <div class="cols">
-            <div>
-              <p class="meta h">Deliverables</p>
-              <ul>
-                {s.deliverables.map((x) => (
-                  <li>{x}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p class="meta h">Best for</p>
-              <p class="best">{s.bestFor}</p>
-              <p class="tags">
-                {s.tags.map((t) => (
-                  <span class="tag">{t}</span>
-                ))}
-              </p>
-            </div>
-          </div>
-        </section>
-      ))}
 
-      <section class="enga" aria-labelledby="enga-h">
-        <h2 id="enga-h" class="et">
-          Ways to engage
-        </h2>
-        <ul>
+    <section class="section section-alabaster" aria-label="Service offerings">
+      <div class="wrap svc-list">
+        {services.map((s) => (
+          <article class="svc-card" id={`svc-${s.slug}`}>
+            <div class="svc-left">
+              <p class="eyebrow svc-idx">{s.index}</p>
+              <h2 class="svc-title">{s.title}</h2>
+              <p class="svc-desc">{s.desc}</p>
+              <p class="svc-tags meta">{s.tags.join(" · ")}</p>
+            </div>
+            <div class="svc-right">
+              <div class="svc-box-group">
+                <p class="eyebrow">Deliverables</p>
+                <ul class="svc-deliv">
+                  {s.deliverables.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="svc-box-group">
+                <p class="eyebrow">Best for</p>
+                <p class="svc-best">{s.bestFor}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-white" aria-labelledby="estimator-h">
+      <div class="wrap">
+        <SectionHeading
+          index="EST"
+          label="Interactive calculator · Transparent pricing"
+          title="Estimate your scope & timeline."
+          headingId="estimator-h"
+          blurb="Configure your primary track, complexity tier, and optional engineering modules for an immediate ballpark before we write a fixed-price brief."
+        />
+        <ScopeEstimator client:visible />
+      </div>
+    </section>
+
+    <section class="section section-alabaster" aria-labelledby="enga-h">
+      <div class="wrap">
+        <SectionHeading
+          index="MOD"
+          label="Engagement models"
+          title="Ways to work together."
+          headingId="enga-h"
+        />
+        <ul class="enga-grid">
           {engagements.map((e) => (
-            <li>
-              <h3>{e.title}</h3>
-              <p>{e.desc}</p>
+            <li class="enga-card">
+              <p class="eyebrow">{e.n}</p>
+              <h3 class="card-title">{e.title}</h3>
+              <p class="enga-desc">{e.desc}</p>
             </li>
           ))}
         </ul>
-      </section>
-    </div>
+      </div>
+    </section>
+
     <CTA />
   </main>
   <Footer />
 </BaseLayout>
 
 <style>
-  .svc {
-    padding: var(--s-8) 0;
+  .svc-list {
+    display: grid;
+    gap: var(--s-5);
   }
 
-  .n {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-2);
-  }
-
-  .t {
-    font-family: var(--font-display);
-    font-size: var(--h-2);
-    line-height: 0.98;
-    text-transform: uppercase;
-    font-weight: 400;
-    margin: 0 0 var(--s-3);
-    max-width: 20ch;
-  }
-
-  .d {
-    font-size: var(--lead);
-    color: var(--ink-60);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  .cols {
+  .svc-card {
+    background: var(--ground);
+    border: var(--rule);
+    padding: var(--s-6);
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--s-6);
-    margin-top: var(--s-6);
   }
 
-  .h {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-3);
+  .svc-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
   }
 
-  .cols ul {
+  .svc-idx {
+    font-size: 0.7rem;
+  }
+
+  .svc-title {
     margin: 0;
-    padding-left: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .svc-desc {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 50ch;
+  }
+
+  .svc-tags {
+    margin: auto 0 0;
+    padding-top: var(--s-3);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+
+  .svc-right {
+    background: var(--surface-alabaster);
+    border: var(--rule);
+    padding: var(--s-5);
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .svc-box-group {
     display: grid;
     gap: var(--s-2);
-    max-width: 56ch;
   }
 
-  .best {
-    max-width: 52ch;
+  .svc-box-group .eyebrow {
+    font-size: 0.68rem;
+  }
+
+  .svc-deliv {
     margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink);
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
-    margin: var(--s-4) 0 0;
+  .svc-best {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
   }
 
-  .enga {
-    padding: var(--s-12) 0 var(--s-16);
-  }
-
-  .et {
-    font-family: var(--font-display);
-    font-size: var(--h-2);
-    text-transform: uppercase;
-    font-weight: 400;
-    margin: 0 0 var(--s-6);
-  }
-
-  .enga ul {
+  .enga-grid {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -165,31 +223,364 @@ const engagements = [
     gap: var(--s-4);
   }
 
-  .enga li {
+  .enga-card {
+    background: var(--ground);
     border: var(--rule);
     padding: var(--s-6);
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
   }
 
-  .enga h3 {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    text-transform: uppercase;
-    font-weight: 400;
-    margin: 0 0 var(--s-2);
-  }
-
-  .enga p {
+  .enga-desc {
     margin: 0;
-    color: var(--ink-60);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
   }
 
-  @media (min-width: 768px) {
-    .cols {
-      grid-template-columns: 1.2fr 1fr;
+  @media (min-width: 810px) {
+    .svc-card {
+      grid-template-columns: 1.15fr 1fr;
+      padding: var(--s-8);
+      gap: var(--s-8);
+      align-items: stretch;
     }
 
-    .enga ul {
-      grid-template-columns: repeat(3, 1fr);
+    .enga-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-5);
+    }
+  }
+</style>
+
+<style is:global>
+  .est {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: var(--rule-strong);
+    border-top: 2px solid var(--ink);
+    background: var(--ground);
+  }
+
+  .est-left {
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-6);
+  }
+
+  .est-group {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .est-step {
+    margin: 0;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .est-tracks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+
+  .est-track {
+    text-align: left;
+    padding: var(--s-3) var(--s-4);
+    border: var(--rule);
+    background: var(--surface-alabaster);
+    color: var(--ink);
+    cursor: pointer;
+    display: grid;
+    gap: 0.25rem;
+    transition: background-color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out),
+      color var(--dur-1) var(--ease-out);
+  }
+
+  .est-track:hover {
+    border-color: var(--ink);
+  }
+
+  .est-track.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .est-track-idx {
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+  }
+
+  .est-track.on .est-track-idx {
+    color: var(--accent);
+  }
+
+  .est-track-label {
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  .est-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+
+  .est-tier {
+    min-height: 40px;
+    padding: 0 0.5rem;
+    border: var(--rule);
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out),
+      color var(--dur-1) var(--ease-out);
+  }
+
+  .est-tier:hover {
+    border-color: var(--ink);
+  }
+
+  .est-tier.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .est-desc {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+
+  .est-addons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .est-addon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 36px;
+    padding: 0 0.85rem;
+    border: var(--rule-strong);
+    background: var(--ground);
+    color: var(--ink-secondary);
+    font-size: 0.68rem;
+    cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out),
+      color var(--dur-1) var(--ease-out);
+  }
+
+  .est-addon:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .est-addon.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .est-addon-dot {
+    width: 6px;
+    height: 6px;
+    background: rgba(10, 10, 10, 0.24);
+    flex-shrink: 0;
+  }
+
+  .est-addon.on .est-addon-dot {
+    background: var(--accent);
+  }
+
+  .est-agency {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-top: var(--s-4);
+    border-top: var(--rule);
+  }
+
+  .est-agency-copy {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .est-agency-title {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .est-agency-sub {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .est-toggle {
+    width: 46px;
+    height: 26px;
+    padding: 3px;
+    border: 1px solid var(--ink);
+    background: var(--surface-alabaster);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+  }
+
+  .est-toggle.on {
+    background: var(--ink);
+    justify-content: flex-end;
+  }
+
+  .est-knob {
+    width: 18px;
+    height: 18px;
+    background: var(--ink);
+    display: block;
+  }
+
+  .est-toggle.on .est-knob {
+    background: var(--accent);
+  }
+
+  /* Obsidian Telemetry Panel */
+  .est-right {
+    background: var(--surface-obsidian);
+    color: var(--ink-on-dark);
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-8);
+  }
+
+  .est-out {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .est-out-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: 0.7rem;
+  }
+
+  .est-out-code {
+    color: var(--accent);
+  }
+
+  .est-out-mode {
+    color: var(--ink-on-dark-muted);
+  }
+
+  .est-price-block {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .est-out-label {
+    font-size: 0.65rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .est-price {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .est-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+    padding: var(--s-4) 0;
+    border-top: var(--rule-dark);
+    border-bottom: var(--rule-dark);
+  }
+
+  .est-metric {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .est-metric-val {
+    color: #fff;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .est-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .est-included {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .est-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .est-tag {
+    font-size: 0.63rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e5e5e5;
+  }
+
+  .est-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--s-4) var(--s-5);
+    background: var(--accent-aa);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.09em;
+    transition: background-color var(--dur-1) var(--ease-out);
+  }
+
+  .est-cta:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  @media (min-width: 900px) {
+    .est {
+      grid-template-columns: 1.12fr 0.88fr;
+    }
+
+    .est-left,
+    .est-right {
+      padding: var(--s-8);
     }
   }
 </style>

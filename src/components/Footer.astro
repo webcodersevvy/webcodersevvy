@@ -1,12 +1,26 @@
 ---
+import { getCollection, type CollectionEntry } from "astro:content";
+const workCount = (await getCollection("work", (e: CollectionEntry<"work">) => e.data.status === "published")).length;
+
 const nav = [
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/process", label: "Process" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/work", label: `Work (${workCount})` },
+  { href: "/services", label: "Services & Scope" },
+  { href: "/process", label: "Process & FAQs" },
+  { href: "/about", label: "About Sevvy" },
+  { href: "/contact", label: "Start a Project" },
 ];
-const workProfiles = [
+
+const disciplines = [
+  { href: "/services", label: "Shopify Themes" },
+  { href: "/services", label: "Headless Commerce" },
+  { href: "/services", label: "Framer & Webflow" },
+  { href: "/services", label: "Frontend Dev" },
+  { href: "/services", label: "Store Audits" },
+  { href: "/services", label: "White-label" },
+];
+
+const profiles = [
   { href: "https://github.com/webcodersevvy/", label: "GitHub" },
   { href: "https://www.linkedin.com/in/webcodersevvy/", label: "LinkedIn" },
   { href: "https://contra.com/webcodersevvy/", label: "Contra" },
@@ -16,144 +30,154 @@ const workProfiles = [
 ];
 ---
 
-<footer class="foot rule-top">
+<footer class="foot">
   <div class="wrap">
-    <p class="word font-display" aria-label="webcodersevvy">
-      webcodersevvy<span class="dot" aria-hidden="true"></span>
-    </p>
     <div class="cols">
-      <nav aria-label="Footer">
-        <p class="meta h">Sitemap</p>
+      <nav aria-label="Footer navigation">
+        <p class="meta fh">01 / Navigation</p>
         <ul>
           {nav.map((l) => (
-            <li>
-              <a href={l.href} class="meta links">
-                {l.label}
-              </a>
-            </li>
+            <li><a href={l.href}>{l.label}</a></li>
           ))}
         </ul>
       </nav>
       <div>
-        <p class="meta h">Elsewhere</p>
+        <p class="meta fh">02 / Disciplines</p>
         <ul>
-          {workProfiles.map((l) => (
+          {disciplines.map((d) => (
+            <li><a href={d.href}>{d.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="meta fh">03 / Elsewhere</p>
+        <ul>
+          {profiles.map((p) => (
             <li>
-              <a
-                href={l.href}
-                class="meta links"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {l.label}
-              </a>
+              <a href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>
             </li>
           ))}
         </ul>
       </div>
       <div>
-        <p class="meta h">Contact</p>
-        <ul>
-          <li>
-            <span class="meta">India (IST) · Remote Global</span>
-          </li>
-          <li>
-            <span class="meta">Available — Open for Q1/Q2 projects</span>
-          </li>
-          <li>
-            <a href="mailto:webcodersevvy@gmail.com" class="meta links">
-              webcodersevvy@gmail.com
-            </a>
-          </li>
+        <p class="meta fh">04 / Studio Spec</p>
+        <ul class="spec-list">
+          <li class="bright">Sewak Singh — “Sevvy”</li>
+          <li>India (IST) · Remote Global</li>
+          <li>Markets: US · EU · AU</li>
+          <li>Replies within 1 business day</li>
+          <li>WCAG 2.2 AA · Sub-Second CWV</li>
         </ul>
       </div>
     </div>
+
+    <div class="brand-row">
+      <p class="big-word" aria-label="webcodersevvy">
+        webcodersevvy<span class="sq" aria-hidden="true"></span>
+      </p>
+    </div>
+
     <div class="legal">
-      <p class="meta">© 2026 webcodersevvy — Sewak Singh</p>
-      <a class="meta top" href="#main">
-        Back to top <span aria-hidden="true">↑</span>
-      </a>
+      <p class="meta">© 2026 webcodersevvy — Sewak Singh.</p>
+      <p class="meta stamp">Engineered for speed · WCAG 2.2 AA</p>
     </div>
   </div>
 </footer>
 
 <style>
   .foot {
-    padding-block: var(--s-12) var(--s-8);
-  }
-
-  .word {
-    font-size: clamp(2.5rem, 9vw, 7.5rem);
-    text-transform: lowercase;
-    margin: 0 0 var(--s-8);
-    line-height: 0.95;
-  }
-
-  .dot {
-    display: inline-block;
-    width: 0.12em;
-    height: 0.12em;
-    min-width: 8px;
-    min-height: 8px;
-    background: var(--accent);
-    margin-left: 0.06em;
+    background: var(--surface-obsidian);
+    color: var(--ink-on-dark);
+    padding-block: var(--s-16) var(--s-8);
   }
 
   .cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--s-8);
+    gap: var(--s-8) var(--s-6);
   }
 
-  .h {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-3);
+  .fh {
+    color: #ff4d4d;
+    margin: 0 0 var(--s-4);
   }
 
-  .links {
-    color: var(--ink-60);
-    text-decoration: none;
-  }
   .cols ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--s-2);
+    gap: 0.6rem;
   }
 
-  .cols nav a {
+  .cols li,
+  .cols a {
+    font-size: 0.92rem;
+    color: var(--ink-on-dark-muted);
     text-decoration: none;
+    transition: color var(--dur-1) var(--ease-out);
+  }
+
+  .cols a:hover {
+    color: #fff;
+  }
+
+  .spec-list .bright {
+    color: #fff;
     font-weight: 500;
   }
 
-  .cols span {
-    color: var(--ink-60);
+  .brand-row {
+    margin-top: var(--s-12);
+    padding-block: var(--s-8) var(--s-4);
+    border-top: var(--rule-dark);
+    overflow: hidden;
+  }
+
+  .big-word {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 11.4vw, 10.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: lowercase;
+    margin: 0;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+    gap: 0.08em;
+    white-space: nowrap;
+  }
+
+  .sq {
+    display: inline-block;
+    width: 0.14em;
+    height: 0.14em;
+    min-width: 7px;
+    min-height: 7px;
+    background: var(--accent);
+    flex-shrink: 0;
   }
 
   .legal {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-2) var(--s-6);
     align-items: center;
     justify-content: space-between;
-    margin-top: var(--s-12);
+    gap: var(--s-3) var(--s-6);
     padding-top: var(--s-4);
-    border-top: var(--rule);
+    border-top: var(--rule-dark);
   }
 
   .legal p {
     margin: 0;
-    color: var(--ink-60);
+    color: var(--ink-on-dark-muted);
   }
 
-  .top {
-    text-decoration: none;
-  }
-
-  @media (min-width: 900px) {
+  @media (min-width: 810px) {
     .cols {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s-8);
     }
   }
 </style>

@@ -2,37 +2,71 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteNav from "../components/SiteNav.astro";
 import PageHeader from "../components/PageHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
 import CTA from "../components/CTA.astro";
 import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
 
 const stages = [
   {
     n: "01",
     title: "Discover",
     desc: "A working session and a written brief: goals, constraints, stack, content, and what success looks like.",
-    inputs: ["Your goals and constraints", "Access to store, analytics, brand assets", "One decision-maker on your side"],
-    outputs: ["Written scope with fixed price", "Sitemap and content inventory", "Timeline with milestones"],
+    inputs: [
+      "Your goals and constraints",
+      "Access to store, analytics, brand assets",
+      "One primary decision-maker on your side",
+    ],
+    outputs: [
+      "Written scope with fixed price",
+      "Sitemap and content inventory",
+      "Timeline with clear milestones",
+    ],
   },
   {
     n: "02",
     title: "Design",
     desc: "Typography-led layouts and design tokens first, then pages. You review structure before surface polish.",
-    inputs: ["Brand assets and content drafts", "Feedback within agreed rounds", "Real copy where possible"],
-    outputs: ["Layout system and type scale", "Key page designs", "Clickable prototype for review"],
+    inputs: [
+      "Brand assets and content drafts",
+      "Consolidated feedback within rounds",
+      "Real copy and product imagery where possible",
+    ],
+    outputs: [
+      "Layout system and responsive type scale",
+      "Key page designs across desktop & mobile",
+      "Clickable prototype for structured review",
+    ],
   },
   {
     n: "03",
     title: "Build",
-    desc: "Accessible, typed, performant implementation with staged previews you can click through.",
-    inputs: ["Final content and imagery", "App and integration credentials", "Staging feedback"],
-    outputs: ["Working build on staging", "QA checklist incl. keyboard + mobile", "Performance checkpoint"],
+    desc: "Accessible, typed, performant implementation with weekly live staging previews you can click through.",
+    inputs: [
+      "Final content and high-DPI imagery",
+      "App and integration credentials",
+      "Staging QA feedback",
+    ],
+    outputs: [
+      "Working build on staging",
+      "Keyboard, mobile & WCAG 2.2 AA QA pass",
+      "Core Web Vitals performance checkpoint",
+    ],
   },
   {
     n: "04",
     title: "Launch & Measure",
     desc: "Release checklist, analytics hooks, and handoff docs so your team can ship updates confidently.",
-    inputs: ["Launch window and DNS access", "Success metrics to track", "Support contact"],
-    outputs: ["Launch checklist sign-off", "Handoff docs + editor guide", "Post-launch CWV & QA verification"],
+    inputs: [
+      "Launch window and DNS/theme access",
+      "Success metrics to track",
+      "Post-launch support contact",
+    ],
+    outputs: [
+      "Launch checklist sign-off",
+      "Recorded Loom & written editor guide",
+      "14-day warranty & post-launch CWV check",
+    ],
   },
 ];
 
@@ -58,140 +92,228 @@ const faqs = [
     a: "Every project includes a 14-day post-launch warranty window to resolve any edge-case bugs, plus recorded Loom walkthroughs and written editor documentation. Ongoing iteration or retainer support is available if needed.",
   },
 ];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="Process — webcodersevvy"
-  description="How Sevvy works: Discover, Design, Build, Launch and Measure. Scoped in writing, staged previews, documented handoff."
+  description="How Sevvy works: Discover, Design, Build, Launch and Measure. Scoped in writing, staged previews, documented handoff, and common FAQs."
   canonicalPath="/process"
 >
+  <JsonLd data={faqJsonLd} />
   <SiteNav />
   <main id="main">
     <PageHeader
-      eyebrow="Process"
-      title="A calm way to ship"
-      lead="Four stages, no theatre. You always know what happens next, what I need from you, and what you get."
+      eyebrow="Process — Four stages, no theatre"
+      title="A calm way to ship."
+      lead="You always know what happens next, what I need from you, and exactly what ships at each milestone."
     />
-    <div class="wrap">
-      {stages.map((s) => (
-        <section class="stage rule-top" aria-label={`Stage ${s.n}: ${s.title}`}>
-          <p class="meta n" aria-hidden="true">{s.n}</p>
-          <h2 class="t">{s.title}</h2>
-          <p class="d">{s.desc}</p>
-          <div class="io">
-            <div>
-              <p class="meta h">What I need</p>
-              <ul>{s.inputs.map((x) => <li>{x}</li>)}</ul>
-            </div>
-            <div>
-              <p class="meta h">What you get</p>
-              <ul>{s.outputs.map((x) => <li>{x}</li>)}</ul>
-            </div>
-          </div>
-        </section>
-      ))}
 
-      <section class="faq" aria-labelledby="faq-h">
-        <h2 id="faq-h" class="ft">Questions, answered</h2>
-        {faqs.map((f) => (
-          <details class="qa">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
+    <section class="section section-alabaster" aria-label="Delivery stages">
+      <div class="wrap stage-list">
+        {stages.map((s) => (
+          <article class="stage-card" aria-label={`Stage ${s.n}: ${s.title}`}>
+            <div class="stage-left">
+              <p class="eyebrow">Stage {s.n}</p>
+              <h2 class="stage-title">{s.title}</h2>
+              <p class="stage-desc">{s.desc}</p>
+            </div>
+            <div class="stage-right">
+              <div class="stage-sub">
+                <p class="eyebrow stage-sub-h">What I need from you</p>
+                <ul>
+                  {s.inputs.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="stage-sub">
+                <p class="eyebrow stage-sub-h">What you receive</p>
+                <ul>
+                  {s.outputs.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
         ))}
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <section class="section section-white" aria-labelledby="faq-h">
+      <div class="wrap">
+        <SectionHeading
+          index="FAQ"
+          label="Practical answers"
+          title="Common questions."
+          headingId="faq-h"
+        />
+        <div class="faq-list">
+          {faqs.map((f, idx) => (
+            <details class="qa" open={idx === 0}>
+              <summary>
+                <span>{f.q}</span>
+                <span class="qa-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="qa-ans">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <CTA />
   </main>
   <Footer />
 </BaseLayout>
 
 <style>
-  .stage {
-    padding: var(--s-8) 0;
+  .stage-list {
+    display: grid;
+    gap: var(--s-5);
   }
 
-  .n {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-2);
-  }
-
-  .t {
-    font-family: var(--font-display);
-    font-size: var(--h-2);
-    text-transform: uppercase;
-    font-weight: 400;
-    line-height: 0.98;
-    margin: 0 0 var(--s-3);
-  }
-
-  .d {
-    font-size: var(--lead);
-    color: var(--ink-60);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  .io {
+  .stage-card {
+    background: var(--ground);
+    border: var(--rule);
+    padding: var(--s-6);
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--s-6);
-    margin-top: var(--s-6);
   }
 
-  .h {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-3);
-  }
-
-  .io ul {
-    margin: 0;
-    padding-left: 1.25rem;
+  .stage-left {
     display: grid;
     gap: var(--s-2);
-    max-width: 52ch;
+    align-content: start;
   }
 
-  .faq {
-    padding: var(--s-12) 0 var(--s-16);
-  }
-
-  .ft {
+  .stage-title {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: var(--h-2);
-    text-transform: uppercase;
-    font-weight: 400;
-    margin: 0 0 var(--s-6);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .stage-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 44ch;
+  }
+
+  .stage-right {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-3);
+  }
+
+  .stage-sub {
+    background: var(--surface-alabaster);
+    border: var(--rule);
+    padding: var(--s-5);
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+  }
+
+  .stage-sub-h {
+    font-size: 0.68rem;
+    color: var(--ink);
+  }
+
+  .stage-sub ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  /* FAQ Accordion */
+  .faq-list {
+    border-top: var(--rule);
   }
 
   .qa {
-    border-top: var(--rule);
-    padding: var(--s-4) 0;
-  }
-
-  .qa:last-of-type {
+    background: var(--surface-alabaster);
     border-bottom: var(--rule);
+    border-left: var(--rule);
+    border-right: var(--rule);
   }
 
   .qa summary {
-    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-5) var(--s-6);
+    font-weight: 500;
+    font-size: 1rem;
     cursor: pointer;
-    list-style-position: outside;
+    color: var(--ink);
+    transition: background-color var(--dur-1) var(--ease-out);
+  }
+
+  .qa summary::-webkit-details-marker {
+    display: none;
   }
 
   .qa summary:hover {
-    color: var(--accent-strong);
+    background: var(--surface-tinted);
   }
 
-  .qa p {
-    margin: var(--s-3) 0 0;
-    color: var(--ink-60);
-    max-width: 64ch;
+  .qa-icon {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--accent-aa);
+    transition: transform var(--dur-2) var(--ease-out);
+    flex-shrink: 0;
   }
 
-  @media (min-width: 768px) {
-    .io {
-      grid-template-columns: 1fr 1fr;
+  .qa[open] .qa-icon {
+    transform: rotate(45deg);
+  }
+
+  .qa-ans {
+    margin: 0;
+    padding: 0 var(--s-6) var(--s-5);
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    max-width: 72ch;
+  }
+
+  @media (min-width: 810px) {
+    .stage-card {
+      grid-template-columns: 0.9fr 1.1fr;
+      padding: var(--s-8);
+      gap: var(--s-8);
+      align-items: start;
+    }
+
+    .stage-right {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

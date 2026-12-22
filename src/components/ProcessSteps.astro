@@ -2,32 +2,38 @@
 import SectionHeading from "./SectionHeading.astro";
 
 const steps = [
-  { n: "01", title: "Discover", desc: "Goals, constraints, stack, and success criteria — fixed in writing before design starts." },
-  { n: "02", title: "Design", desc: "Typography-led layouts, tokens, and prototypes. You review structure before polish." },
-  { n: "03", title: "Build", desc: "Accessible, typed, performant implementation with staged previews and QA." },
-  { n: "04", title: "Launch & Measure", desc: "Release checklist, analytics hooks, handoff docs — and clean post-launch verification." },
+  { n: "01", title: "Discover", desc: "Goals, constraints, stack, and success criteria — fixed in writing before design begins." },
+  { n: "02", title: "Design", desc: "Typography-led layouts, design tokens, and clickable prototypes. Structure reviewed before polish." },
+  { n: "03", title: "Build", desc: "Accessible, typed, performant implementation with weekly live staging previews and thorough QA." },
+  { n: "04", title: "Launch & Measure", desc: "Release checklist, analytics hooks, Loom handoff docs — and clean post-launch CWV verification." },
 ];
 ---
 
-<section class="section rule-top" aria-labelledby="process-heading">
+<section class="section section-white" aria-labelledby="process-heading">
   <div class="wrap">
     <SectionHeading
       index="04"
       label="Process"
-      title="A calm way to ship"
+      title="A calm way to ship."
       headingId="process-heading"
-      blurb="Four stages, no theatre. You always know what happens next and what it costs."
+      blurb="Four stages, zero theatre. You always know what happens next, what I need from you, and what it costs."
     />
+
     <ol class="steps" data-reveal-group>
       {steps.map((s) => (
         <li class="step">
-          <p class="n meta" aria-hidden="true">{s.n}</p>
-          <h3 class="t">{s.title}</h3>
-          <p class="d">{s.desc}</p>
+          <p class="eyebrow">Stage {s.n}</p>
+          <h3 class="card-title">{s.title}</h3>
+          <p class="sdesc">{s.desc}</p>
         </li>
       ))}
     </ol>
-    <p class="more"><a class="btn btn-ghost" href="/process">How I work <span aria-hidden="true">→</span></a></p>
+
+    <div class="more">
+      <a class="btn btn-ghost" href="/process">
+        How I work &amp; FAQs <span aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -38,44 +44,38 @@ const steps = [
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-8);
+    gap: var(--s-4);
   }
 
   .step {
+    background: var(--surface-alabaster);
+    border: var(--rule);
     border-top: 2px solid var(--ink);
-    padding-top: var(--s-4);
+    padding: var(--s-6);
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    min-width: 0;
   }
 
-  .n {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-2);
-  }
-
-  .t {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    text-transform: uppercase;
-    line-height: 1;
-    margin: 0 0 var(--s-2);
-    font-weight: 400;
-  }
-
-  .d {
+  .sdesc {
     margin: 0;
-    color: var(--ink-60);
+    color: var(--ink-secondary);
+    font-size: var(--body-sm);
+    line-height: 1.58;
   }
 
   .more {
-    margin: var(--s-8) 0 0;
+    margin-top: var(--s-10);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .steps {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 1024px) {
     .steps {
       grid-template-columns: repeat(4, 1fr);
     }

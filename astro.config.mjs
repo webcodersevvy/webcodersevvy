@@ -1,11 +1,8 @@
 import { defineConfig, fontProviders } from "astro/config";
 import solid from "@astrojs/solid-js";
 import sitemap from "@astrojs/sitemap";
-
 import vercel from "@astrojs/vercel";
 
-// Canonical URL = Vercel deployment. Replace with custom domain when purchased.
-// NOTE: Vercel subdomains use .vercel.app (not .vercel.com).
 const SITE = "https://webcodersevvy.vercel.app";
 
 export default defineConfig({
@@ -13,18 +10,36 @@ export default defineConfig({
   output: "static",
   integrations: [solid(), sitemap()],
 
-  // Display type: Melodrama (Fontshare, OFL) via Astro's Fonts API.
-  // Downloaded at build, self-hosted from _astro/fonts — no third-party
-  // requests, automatic fallbacks + font-display: swap. Only weights in use.
+  // Self-hosted Google Fonts via Astro's native Fonts API:
+  // downloaded at build, served from /_astro/fonts with zero third-party runtime
+  // requests, metric-matched fallbacks, and font-display: swap.
   fonts: [
     {
-      provider: fontProviders.fontshare(),
-      name: "Melodrama",
+      provider: fontProviders.google(),
+      name: "Bricolage Grotesque",
       cssVariable: "--font-display",
+      weights: [500],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["system-ui", "-apple-system", "sans-serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Geist",
+      cssVariable: "--font-body",
+      weights: [400, 500],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Geist Mono",
+      cssVariable: "--font-mono",
       weights: [400],
       styles: ["normal"],
       subsets: ["latin"],
-      fallbacks: ["Georgia", "serif"],
+      fallbacks: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
     },
   ],
 

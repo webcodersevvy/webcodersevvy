@@ -12,40 +12,75 @@ import CTA from "../components/CTA.astro";
 import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
 
-// Deployment canonical — replace with custom domain when purchased.
-const org = {
+const SITE = "https://webcodersevvy.vercel.app";
+
+const graph = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "webcodersevvy",
-  description:
-    "Freelance web design and development specializing in Shopify, headless commerce, Webflow, Framer, and performance optimization.",
-  url: "https://webcodersevvy.vercel.app/",
-  founder: {
-    "@type": "Person",
-    name: "Sewak Singh",
-    alternateName: "Sevvy",
-    jobTitle: "Freelance Web Designer & Developer",
-  },
-  knowsAbout: [
-    "Shopify",
-    "Shopify Theme Development",
-    "Headless Commerce",
-    "Storefront APIs",
-    "Webflow",
-    "Framer",
-    "Frontend Development",
-    "Interaction Design",
-    "Performance Optimization",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "webcodersevvy",
+      description:
+        "Independent web design & engineering studio by Sewak Singh (Sevvy) — Shopify OS 2.0 themes, headless commerce, Framer, and Core Web Vitals optimization.",
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE}/#person`,
+      name: "Sewak Singh",
+      alternateName: ["Sevvy", "webcodersevvy"],
+      jobTitle: "Freelance Web Designer & Developer",
+      url: `${SITE}/`,
+      email: "mailto:webcodersevvy@gmail.com",
+      image: `${SITE}/images/about-portrait.webp`,
+      sameAs: [
+        "https://github.com/webcodersevvy",
+        "https://www.linkedin.com/in/webcodersevvy/",
+        "https://contra.com/webcodersevvy/",
+        "https://www.behance.net/webcodersevvy/",
+        "https://instagram.com/webcodersevvy/",
+        "https://x.com/webcodersevvy",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE}/#service`,
+      name: "webcodersevvy",
+      description:
+        "Freelance web design and development specializing in Shopify OS 2.0 themes, headless commerce, Webflow, Framer, and Core Web Vitals optimization.",
+      url: `${SITE}/`,
+      founder: { "@id": `${SITE}/#person` },
+      email: "mailto:webcodersevvy@gmail.com",
+      areaServed: "Worldwide",
+      priceRange: "$$–$$$",
+      knowsAbout: [
+        "Shopify OS 2.0",
+        "Shopify Theme Development",
+        "Liquid",
+        "Headless Commerce",
+        "Storefront GraphQL API",
+        "Astro",
+        "Solid.js",
+        "Framer",
+        "Webflow",
+        "Frontend Architecture",
+        "Core Web Vitals",
+        "Performance Optimization",
+        "WCAG 2.2 AA Accessibility",
+      ],
+    },
   ],
 };
 ---
 
 <BaseLayout
-  title="webcodersevvy — Sevvy · Shopify & Headless Commerce Designer-Developer"
-  description="Sevvy (Sewak Singh) — freelance web designer and developer specializing in Shopify theme development, headless commerce, Webflow, Framer, and performance optimization."
+  title="webcodersevvy — Sevvy · Shopify & Headless Commerce Studio"
+  description="Sewak Singh (Sevvy) — freelance web designer and developer building Shopify OS 2.0 themes, headless storefronts, Framer systems, and sub-second frontend architecture."
   canonicalPath="/"
 >
-  <JsonLd data={org} />
+  <JsonLd data={graph} />
   <SiteNav />
   <main id="main">
     <Hero />

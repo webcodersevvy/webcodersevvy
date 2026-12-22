@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteNav from "../../components/SiteNav.astro";
+import CaseStudyStage from "../../components/CaseStudyStage.tsx";
 import CTA from "../../components/CTA.astro";
 import Footer from "../../components/Footer.astro";
 import JsonLd from "../../components/JsonLd.astro";
@@ -9,7 +10,10 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 type WorkEntry = CollectionEntry<"work">;
 
 export async function getStaticPaths() {
-  const items: WorkEntry[] = await getCollection("work", (entry: WorkEntry) => entry.data.status === "published");
+  const items: WorkEntry[] = await getCollection(
+    "work",
+    (entry: WorkEntry) => entry.data.status === "published"
+  );
   return items.map((entry: WorkEntry) => ({
     params: { slug: entry.id.replace(/\.mdx?$/, "") },
     props: { entry },
@@ -18,144 +22,230 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: WorkEntry };
 const { Content } = await render(entry);
-const slug = (entry as WorkEntry).id.replace(/\.mdx?$/, "");
+const slug = entry.id.replace(/\.mdx?$/, "");
 const d = entry.data;
 
-const all: WorkEntry[] = (await getCollection("work", (e: WorkEntry) => e.data.status === "published"))
-  .sort((a: WorkEntry, b: WorkEntry) => Number(b.data.kind === "concept") - Number(a.data.kind === "concept"));
+const all: WorkEntry[] = (
+  await getCollection("work", (e: WorkEntry) => e.data.status === "published")
+).sort(
+  (a: WorkEntry, b: WorkEntry) =>
+    Number(b.data.kind === "concept") - Number(a.data.kind === "concept")
+);
 const at = all.findIndex((e) => e.id === entry.id);
 const prev = at > 0 ? all[at - 1] : undefined;
 const next = at >= 0 && at < all.length - 1 ? all[at + 1] : undefined;
 const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
 
-// Deployment canonical — replace with custom domain when purchased.
+const engagementLabel =
+  d.kind === "concept"
+    ? "Concept · Open Source"
+    : d.projectType === "White-label Development"
+      ? "Agency Partner · NDA"
+      : "Client Engagement";
+
+const repoShort = d.repoUrl
+  ? `GitHub: ${d.repoUrl.replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\/$/, "").replace("/", " / ")}`
+  : "Private / Client NDA";
+
+const heroMedia = d.evidence[0];
+const extraEvidence = d.evidence.slice(1);
+
 const SITE = "https://webcodersevvy.vercel.app";
 const pageUrl = `${SITE}/work/${slug}/`;
-const structured = [
-  {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: d.title,
-    description: d.description,
-    url: pageUrl,
-    ...(d.repoUrl ? { codeRepository: d.repoUrl } : {}),
-    datePublished: d.year,
-    author: { "@type": "Person", name: "Sewak Singh", alternateName: "Sevvy" },
-    about: d.stack,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-      { "@type": "ListItem", position: 2, name: "Work", item: `${SITE}/work/` },
-      { "@type": "ListItem", position: 3, name: d.title, item: pageUrl },
-    ],
-  },
-];
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      name: d.title,
+      description: d.description,
+      url: pageUrl,
+      ...(heroMedia ? { image: `${SITE}/${heroMedia.image}` } : {}),
+      ...(d.repoUrl ? { codeRepository: d.repoUrl } : {}),
+      datePublished: d.year,
+      author: { "@type": "Person", name: "Sewak Singh", alternateName: "Sevvy" },
+      about: d.stack,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Work", item: `${SITE}/work/` },
+        { "@type": "ListItem", position: 3, name: d.title, item: pageUrl },
+      ],
+    },
+  ],
+};
 ---
 
-<BaseLayout title={`${d.title} — webcodersevvy`} description={d.description} canonicalPath={`/work/${slug}`}>
+<BaseLayout
+  title={`${d.title} — webcodersevvy`}
+  description={d.description}
+  canonicalPath={`/work/${slug}`}
+  ogImage={heroMedia ? `/${heroMedia.image}` : undefined}
+>
   <JsonLd data={structured} />
   <SiteNav />
   <main id="main">
     <article>
-      <div class="wrap chead">
-        <nav class="meta crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true"> / </span>
-          <a href="/work">Work</a><span aria-hidden="true"> / </span>
-          <span aria-current="page">{d.title}</span>
-        </nav>
-        <p class="meta eyebrow">
-          {d.client} — {d.projectType}
-          {d.kind === "concept" && " — Concept Project"} — {d.year}
-        </p>
-        <h1 id="page-title" class="font-display h">{d.title}</h1>
-        <p class="lead">{d.description}</p>
-        {(d.repoUrl || d.liveUrl) && (
-          <div class="links-row">
-            {d.repoUrl && (
-              <a class="btn" href={d.repoUrl} target="_blank" rel="noopener noreferrer">
-                View GitHub Repo <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {d.liveUrl && (
-              <a class="btn btn-ghost" href={d.liveUrl} target="_blank" rel="noopener noreferrer">
-                Live Preview <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
-        )}
-        <dl class="meta-grid">
-          <div><dt class="meta">Client / Brand</dt><dd>{d.client}</dd></div>
-          <div><dt class="meta">Type</dt><dd>{d.kind === "concept" ? `${d.projectType} (Concept)` : d.projectType}</dd></div>
-          <div><dt class="meta">Role</dt><dd>{d.role}</dd></div>
-          <div><dt class="meta">Year</dt><dd>{d.year}</dd></div>
-          <div><dt class="meta">Services</dt><dd>{d.services.join(" · ")}</dd></div>
-          <div><dt class="meta">Stack</dt><dd class="tags">{d.stack.map((t: string) => <span class="tag">{t}</span>)}</dd></div>
-        </dl>
-        {(d.features.length > 0 || d.deliverables.length > 0) && (
-          <div class="spec-lists">
-            {d.features.length > 0 && (
-              <div class="deliv">
-                <p class="meta">Key features</p>
-                <ul>
-                  {d.features.map((f: string) => <li>{f}</li>)}
-                </ul>
-              </div>
-            )}
-            {d.deliverables.length > 0 && (
-              <div class="deliv">
-                <p class="meta">Deliverables</p>
-                <ul>
-                  {d.deliverables.map((x: string) => <li>{x}</li>)}
-                </ul>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      <header class="cs-head-band">
+        <div class="wrap cs-head">
+          <a href="/work" class="cs-back meta">
+            <span aria-hidden="true">←</span> Back to Work Index
+          </a>
 
-      <div class="wrap prose">
-        <Content />
-      </div>
+          <p class="eyebrow cs-eyebrow">
+            {d.client} <span aria-hidden="true">·</span>{" "}
+            <span class="cs-eyebrow-type">{d.projectType}</span>
+          </p>
 
-      <div class="wrap evidence">
-        <h2 class="meta ehead">Visual evidence</h2>
-        {d.evidence.map((item: { image: string; alt: string; caption: string }) => (
-          <figure class="ev">
-            <img
-              src={`/${item.image}`}
-              alt={item.alt}
-              width="1600"
-              height="900"
-              loading="lazy"
-              decoding="async"
+          <h1 id="page-title" class="font-display cs-h1">{d.title}</h1>
+          <p class="cs-lead">{d.description}</p>
+
+          {(d.repoUrl || d.liveUrl) && (
+            <div class="cs-links">
+              {d.repoUrl && (
+                <a
+                  class="btn btn-compact"
+                  href={d.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View GitHub Repo <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {d.liveUrl && (
+                <a
+                  class="btn btn-ghost btn-compact"
+                  href={d.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Preview <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+
+          <dl class="cs-specs">
+            <div>
+              <dt class="eyebrow">Role</dt>
+              <dd>{d.role}</dd>
+            </div>
+            <div>
+              <dt class="eyebrow">Year</dt>
+              <dd class="cs-num">{d.year}</dd>
+            </div>
+            <div>
+              <dt class="eyebrow">Engagement</dt>
+              <dd>{engagementLabel}</dd>
+            </div>
+            <div>
+              <dt class="eyebrow">Repository</dt>
+              <dd>
+                {d.repoUrl ? (
+                  <a href={d.repoUrl} target="_blank" rel="noopener noreferrer">
+                    {repoShort}
+                  </a>
+                ) : (
+                  repoShort
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="cs-stage-wrap">
+            <CaseStudyStage
+              client:idle
+              image={heroMedia ? `/${heroMedia.image}` : undefined}
+              alt={heroMedia?.alt || `${d.client} — ${d.title}`}
+              client={d.client}
+              projectType={d.projectType}
+              year={d.year}
+              stack={d.stack.join(" · ")}
             />
-            <figcaption class="meta">{item.caption}</figcaption>
-          </figure>
-        ))}
-        {d.evidence.length === 0 && (
-          <div class="ebox" role="img" aria-label="Visual evidence preview unavailable">
-            <span class="meta">Visual evidence preview unavailable</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="section section-alabaster" aria-label="Case study narrative">
+        <div class="wrap cs-body-grid">
+          <aside class="cs-aside" aria-label="Project specifications">
+            <div class="cs-card">
+              {d.deliverables.length > 0 && (
+                <div class="cs-card-group">
+                  <p class="eyebrow">Key deliverables</p>
+                  <p class="cs-deliv-inline">{d.deliverables.join(" · ")}</p>
+                </div>
+              )}
+
+              {d.features.length > 0 && (
+                <div class="cs-card-group">
+                  <p class="eyebrow">Key features</p>
+                  <ul class="cs-features">
+                    {d.features.map((f: string) => (
+                      <li>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div class="cs-card-group">
+                <p class="eyebrow">Engineering stack</p>
+                <p class="cs-stack-line meta">{d.stack.join(" · ")}</p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cs-prose">
+            <Content />
+          </div>
+        </div>
+
+        {extraEvidence.length > 0 && (
+          <div class="wrap cs-extra">
+            <p class="eyebrow cs-extra-head">Additional visual evidence</p>
+            <div class="cs-extra-grid">
+              {extraEvidence.map((item: { image: string; alt: string; caption: string }) => (
+                <figure class="cs-fig">
+                  <img
+                    src={`/${item.image}`}
+                    alt={item.alt}
+                    width="1600"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="meta">{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         )}
-      </div>
 
-      <nav class="wrap prevnext" aria-label="More work">
-        {prev ? (
-          <a class="pn" href={`/work/${slugOf(prev)}`} rel="prev">
-            <span class="meta">← Previous</span>
-            <span class="pnt">{prev.data.title}</span>
-          </a>
-        ) : <span />}
-        {next ? (
-          <a class="pn right" href={`/work/${slugOf(next)}`} rel="next">
-            <span class="meta">Next →</span>
-            <span class="pnt">{next.data.title}</span>
-          </a>
-        ) : <span />}
-      </nav>
+        <div class="wrap">
+          <nav class="cs-prevnext" aria-label="More case studies">
+            {prev ? (
+              <a class="cs-pn meta" href={`/work/${slugOf(prev)}`} rel="prev">
+                <span aria-hidden="true">←</span> {prev.data.title}
+              </a>
+            ) : (
+              <span />
+            )}
+            {next ? (
+              <a
+                class="cs-pn cs-pn-right meta"
+                href={`/work/${slugOf(next)}`}
+                rel="next"
+              >
+                {next.data.title} <span aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        </div>
+      </section>
     </article>
     <CTA />
   </main>
@@ -163,221 +253,444 @@ const structured = [
 </BaseLayout>
 
 <style>
-  .chead {
-    padding-top: var(--s-12);
-    padding-bottom: var(--s-8);
+  .cs-head-band {
+    background: var(--ground);
   }
 
-  .crumbs {
-    margin: 0 0 var(--s-6);
-    color: var(--ink-60);
-  }
-
-  .crumbs a {
-    text-decoration: none;
-  }
-
-  .crumbs [aria-current] {
-    color: var(--ink);
-  }
-
-  .eyebrow {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-4);
-  }
-
-  .h {
-    font-size: var(--h-1);
-    margin: 0;
-    max-width: 16ch;
-  }
-
-  .lead {
-    font-size: var(--lead);
-    color: var(--ink-60);
-    max-width: 62ch;
-    margin: var(--s-6) 0 0;
-  }
-
-  .links-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-3);
-    margin-top: var(--s-6);
-  }
-
-  .spec-lists {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--s-6);
-    margin-top: var(--s-6);
-  }
-
-  @media (min-width: 768px) {
-    .spec-lists {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .meta-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-4);
-    margin: var(--s-8) 0 0;
-    padding: var(--s-6) 0;
-    border-top: 2px solid var(--ink);
-    border-bottom: var(--rule);
-  }
-
-  .meta-grid div {
-    margin: 0;
-  }
-
-  .meta-grid dt {
-    color: var(--accent-strong);
-    margin-bottom: var(--s-1);
-  }
-
-  .meta-grid dd {
-    margin: 0;
-    font-weight: 500;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
-  }
-
-  .deliv {
-    margin-top: 0;
-  }
-
-  .deliv .meta {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-2);
-  }
-
-  .deliv ul {
-    margin: 0;
-    padding-left: 1.25rem;
-    display: grid;
-    gap: var(--s-1);
-  }
-
-  .evidence {
+  .cs-head {
+    padding-top: var(--s-8);
     padding-bottom: var(--s-12);
     display: grid;
     gap: var(--s-4);
   }
 
-  .ehead {
-    color: var(--accent-strong);
-    margin: 0;
-  }
-
-  .ebox {
-    aspect-ratio: 16 / 9;
-    border: 1px dashed var(--line-strong);
-    display: flex;
+  .cs-back {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: var(--s-6);
-    color: var(--ink-60);
+    gap: 0.4rem;
+    text-decoration: none;
+    color: var(--ink-secondary);
+    width: fit-content;
+    margin-bottom: var(--s-4);
   }
 
-  .ev {
+  .cs-back:hover {
+    color: var(--accent-aa);
+  }
+
+  .cs-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .cs-eyebrow-type {
+    color: var(--ink-muted);
+  }
+
+  .cs-h1 {
     margin: 0;
+    font-size: var(--h-1);
+    line-height: 1.02;
+    letter-spacing: -0.038em;
+    max-width: 18ch;
   }
 
-  .ev img {
+  .cs-lead {
+    margin: 0;
+    font-size: var(--lead);
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .cs-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-2);
+  }
+
+  /* 4-column Alabaster specs bar */
+  .cs-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: var(--s-6) 0 0;
+    background: var(--surface-alabaster);
+    border: var(--rule);
+  }
+
+  .cs-specs > div {
+    padding: var(--s-4) var(--s-5);
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+    border-right: var(--rule);
+    border-bottom: var(--rule);
+  }
+
+  .cs-specs dt {
+    font-size: 0.68rem;
+  }
+
+  .cs-specs dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .cs-specs dd a {
+    text-decoration: none;
+  }
+
+  .cs-specs dd a:hover {
+    color: var(--accent-aa);
+  }
+
+  .cs-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cs-stage-wrap {
+    margin-top: var(--s-6);
+  }
+
+  /* Split narrative */
+  .cs-body-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .cs-card {
+    background: var(--ground);
+    border: var(--rule);
+    padding: var(--s-6);
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  .cs-card-group {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .cs-card-group + .cs-card-group {
+    padding-top: var(--s-5);
+    border-top: var(--rule);
+  }
+
+  .cs-deliv-inline {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .cs-features {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .cs-stack-line {
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  /* Extra evidence */
+  .cs-extra {
+    margin-top: var(--s-12);
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .cs-extra-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+
+  .cs-fig {
+    margin: 0;
+    background: var(--ground);
+    border: var(--rule);
+  }
+
+  .cs-fig img {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     display: block;
-    background: var(--line);
   }
 
-  .ev figcaption {
-    color: var(--ink-60);
-    padding-top: var(--s-2);
+  .cs-fig figcaption {
+    padding: var(--s-3) var(--s-4);
+    border-top: var(--rule);
+    color: var(--ink-muted);
+    font-size: 0.7rem;
   }
 
-  .prevnext {
+  /* Prev / Next */
+  .cs-prevnext {
+    margin-top: var(--s-12);
+    padding-top: var(--s-6);
+    border-top: var(--rule);
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--s-4);
-    padding-bottom: var(--s-16);
   }
 
-  .pn {
+  .cs-pn {
     text-decoration: none;
-    display: grid;
-    gap: var(--s-1);
-    max-width: 40ch;
+    color: var(--ink-secondary);
+    font-size: 0.72rem;
+    max-width: 44ch;
   }
 
-  .pn .meta {
-    color: var(--accent-strong);
+  .cs-pn:hover {
+    color: var(--accent-aa);
   }
 
-  .pn.right {
-    text-align: right;
+  .cs-pn-right {
     margin-left: auto;
+    text-align: right;
   }
 
-  .pnt {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    text-transform: uppercase;
-    line-height: 1.05;
-  }
-
-  @media (min-width: 900px) {
-    .meta-grid {
-      grid-template-columns: repeat(3, 1fr);
+  @media (min-width: 810px) {
+    .cs-specs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .evidence {
-      grid-template-columns: 1fr 1fr;
+    .cs-specs > div {
+      border-bottom: 0;
     }
 
-    .ehead {
-      grid-column: 1 / -1;
+    .cs-specs > div:last-child {
+      border-right: 0;
+    }
+
+    .cs-body-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--s-10);
+    }
+
+    .cs-aside {
+      position: sticky;
+      top: 88px;
+    }
+
+    .cs-extra-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
 
 <style is:global>
-  .prose {
-    padding-bottom: var(--s-12);
-    max-width: calc(var(--grid-max) - 0px);
+  /* CaseStudyStage styles */
+  .cs-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 290px;
+    background: var(--surface-obsidian);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--s-4);
+    user-select: none;
   }
 
-  .prose h2 {
+  .cs-plate {
+    position: absolute;
+    inset: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    background: var(--surface-obsidian-card);
+    will-change: transform;
+    transition: inset 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
+  }
+
+  .cs-plate.is-blueprint {
+    inset: 0;
+    box-shadow: none;
+  }
+
+  .cs-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: filter 320ms ease;
+  }
+
+  .cs-img.is-blueprint {
+    filter: grayscale(35%) contrast(1.06);
+  }
+
+  .cs-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  .cs-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .cs-hud-top,
+  .cs-hud-bottom {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+  }
+
+  .cs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(10, 10, 10, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--ink-on-dark);
+    font-size: 0.68rem;
+  }
+
+  .cs-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+  }
+
+  .cs-sep {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .cs-year {
+    color: rgba(255, 255, 255, 0.75);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cs-switch {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    background: rgba(10, 10, 10, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .cs-mode-btn {
+    border: 0;
+    padding: 0.35rem 0.65rem;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.64rem;
+    cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease-out),
+      color var(--dur-1) var(--ease-out);
+  }
+
+  .cs-mode-btn.on {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .cs-hud-bottom {
+    padding: 0.55rem 0.85rem;
+    background: rgba(10, 10, 10, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.66rem;
+    color: var(--ink-on-dark);
+  }
+
+  .cs-readout {
+    color: rgba(255, 255, 255, 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 810px) {
+    .cs-stage {
+      padding: var(--s-5);
+      min-height: 440px;
+    }
+
+    .cs-plate {
+      inset: 28px;
+    }
+  }
+
+  /* Narrative prose */
+  .cs-prose h2 {
     font-family: var(--font-display);
-    font-size: var(--h-2);
-    line-height: 0.98;
-    text-transform: uppercase;
-    font-weight: 400;
-    margin: var(--s-12) 0 var(--s-4);
-    padding-top: var(--s-8);
-    border-top: var(--rule);
-    max-width: 20ch;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin: var(--s-8) 0 var(--s-3);
   }
 
-  .prose p,
-  .prose ul,
-  .prose ol {
-    max-width: 68ch;
+  .cs-prose h2:first-child {
+    margin-top: 0;
   }
 
-  .prose p {
+  .cs-prose h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin: var(--s-6) 0 var(--s-2);
+  }
+
+  .cs-prose p {
     margin: 0 0 var(--s-4);
+    color: var(--ink-secondary);
+    line-height: 1.65;
+    max-width: 64ch;
   }
 
-  .prose li {
-    margin-bottom: var(--s-2);
+  .cs-prose ul,
+  .cs-prose ol {
+    margin: 0 0 var(--s-4);
+    padding-left: 1.25rem;
+    color: var(--ink-secondary);
+    display: grid;
+    gap: 0.35rem;
+    max-width: 62ch;
+  }
+
+  .cs-prose strong {
+    color: var(--ink);
   }
 </style>

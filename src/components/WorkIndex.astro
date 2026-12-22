@@ -1,55 +1,197 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
 import SectionHeading from "./SectionHeading.astro";
-import "../styles/rows.css";
 
 type WorkEntry = CollectionEntry<"work">;
 const all: WorkEntry[] = await getCollection("work", (e: WorkEntry) => e.data.status === "published");
-const items: WorkEntry[] = all
-  .sort((a: WorkEntry, b: WorkEntry) => Number(b.data.featured) - Number(a.data.featured) || Number(b.data.kind === "concept") - Number(a.data.kind === "concept"))
+const featured: WorkEntry[] = all
+  .filter((e: WorkEntry) => e.data.featured)
+  .sort((a: WorkEntry, b: WorkEntry) => Number(b.data.kind === "concept") - Number(a.data.kind === "concept"))
   .slice(0, 4);
-const slugOf = (entry: WorkEntry) => entry.id.replace(/\.mdx?$/, "");
+
+const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
 ---
 
-<section class="section rule-top" aria-labelledby="work-heading">
+<section class="section section-alabaster" aria-labelledby="work-heading">
   <div class="wrap">
     <SectionHeading
       index="01"
       label="Selected Work"
-      title="Proof, not promises"
+      title="Proof, not promises."
       headingId="work-heading"
-      blurb="A curated index of representative engagements across Shopify, headless commerce, Webflow, Framer, and frontend systems."
+      blurb="A curated showcase of flagship builds across Shopify OS 2.0, headless commerce, Webflow, Framer, and frontend architecture."
     />
-    {items.length === 0 ? (
-      <p class="meta">No published case studies yet.</p>
-    ) : (
-      <ul class="rows" data-reveal-group>
-        {items.map((p, i) => (
-          <li>
-            <a class="row" href={`/work/${slugOf(p)}`}>
-              <span class="idx meta" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <span class="rt">
-                <span class="rtitle">{p.data.title}</span>
-                <span class="rclient meta">
-                  {p.data.client}
-                  {p.data.kind === "concept" ? " · Concept" : ""}
-                  {p.data.repoUrl ? " · GitHub" : ""}
-                </span>
-              </span>
-              <span class="rtype meta">{p.data.projectType}</span>
-              {/* <span class="ryear meta">{p.data.year}</span> */}
-              <span class="arr" aria-hidden="true">→</span>
+
+    <div class="work-grid" data-reveal-group>
+      {featured.map((p) => {
+        const cover = p.data.evidence[0];
+        return (
+          <article class="wcard">
+            <a class="wlink" href={`/work/${slugOf(p)}`}>
+              <div class="wmedia">
+                {cover && (
+                  <img
+                    src={`/${cover.image}`}
+                    alt={cover.alt}
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </div>
+              <div class="wbody">
+                <div class="wtop">
+                  <span class="eyebrow">{p.data.projectType}</span>
+                  <span class="meta wyear">{p.data.year}</span>
+                </div>
+                <h3 class="card-title wtitle">{p.data.title}</h3>
+                <p class="wdesc">{p.data.description}</p>
+                <div class="wfoot">
+                  <span class="meta wstack">{p.data.stack.slice(0, 4).join(" · ")}</span>
+                  <span class="warr" aria-hidden="true">↗</span>
+                </div>
+              </div>
             </a>
-          </li>
-        ))}
-      </ul>
-    )}
-    <p class="more"><a class="btn btn-ghost" href="/work">All work <span aria-hidden="true">→</span></a></p>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="more">
+      <a class="btn btn-ghost" href="/work">
+        Explore all {all.length} case studies <span aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </section>
 
 <style>
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+
+  .wcard {
+    background: var(--ground);
+    border: var(--rule);
+    transition: border-color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+    min-width: 0;
+  }
+
+  .wcard:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .wlink {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .wlink:hover {
+    color: inherit;
+  }
+
+  .wmedia {
+    aspect-ratio: 16 / 10;
+    background: var(--surface-tinted);
+    overflow: hidden;
+    border-bottom: var(--rule);
+  }
+
+  .wmedia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+
+  .wcard:hover .wmedia img {
+    transform: scale(1.03);
+  }
+
+  .wbody {
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    flex: 1;
+  }
+
+  .wtop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+
+  .wyear {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .wtitle {
+    transition: color var(--dur-1) var(--ease-out);
+  }
+
+  .wcard:hover .wtitle {
+    color: var(--accent-aa);
+  }
+
+  .wdesc {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: var(--body-sm);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .wfoot {
+    margin-top: auto;
+    padding-top: var(--s-4);
+    border-top: var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+
+  .wstack {
+    color: var(--ink-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .warr {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+
+  .wcard:hover .warr {
+    transform: translate(2px, -2px);
+  }
+
   .more {
-    margin: var(--s-8) 0 0;
+    margin-top: var(--s-10);
+  }
+
+  @media (min-width: 810px) {
+    .work-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

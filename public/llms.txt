@@ -1,0 +1,36 @@
+# webcodersevvy — Sewak Singh ("Sevvy")
+
+> Freelance web designer and developer specializing in custom Shopify OS 2.0 themes, headless commerce (Storefront API / Astro / Next.js), Webflow & Framer systems, frontend architecture, and Core Web Vitals optimization. Based in India (IST, UTC+5:30), serving brands, merchants, and creative agencies worldwide.
+
+## Primary Pages
+- [Home](https://webcodersevvy.vercel.app/): Studio overview, featured work, services, technical capabilities, process, about, and testimonials.
+- [Work](https://webcodersevvy.vercel.app/work): Complete index of 15 client and open-source concept case studies with category filtering, search, and Grid/Swiss Index views.
+- [Services & Scope Estimator](https://webcodersevvy.vercel.app/services): Six core services with deliverables, engagement models, and interactive scope/timeline estimator.
+- [Process & FAQs](https://webcodersevvy.vercel.app/process): Four-stage delivery process (Discover, Design, Build, Launch & Measure) and practical project FAQs.
+- [About](https://webcodersevvy.vercel.app/about): Background, working style, operating principles, and studio details for Sewak Singh ("Sevvy").
+- [Contact](https://webcodersevvy.vercel.app/contact): Direct project inquiry form powered by Astro Actions + Resend delivering directly to webcodersevvy@gmail.com.
+
+## Core Services
+- S.01 Shopify Theme Development (Liquid, OS 2.0, Theme Blocks, Section Rendering API, Web Components)
+- S.02 Headless Commerce (Shopify/Wix Storefront API, GraphQL, Astro, Next.js, Vercel)
+- S.03 Webflow & Framer (Editorial marketing sites, structured CMS, motion, Loom handoff)
+- S.04 Frontend Development (TypeScript, Solid.js, React, Design Tokens, WCAG 2.2 AA)
+- S.05 Performance Optimization (Core Web Vitals audits, image/font strategy, JS diet, SEO/CRO)
+- S.06 White-label Development (NDA-friendly senior engineering capacity for agencies)
+
+## Open-Source Concept Repositories (GitHub @webcodersevvy)
+- [VÉLISSÉ — Luxury Lingerie OS 2.0 Theme](https://webcodersevvy.vercel.app/work/13-velisse-shopify-theme) · https://github.com/webcodersevvy/velisse-shopify-theme
+- [QIRÉLIA — Luxury Parfums OS 2.0 Theme](https://webcodersevvy.vercel.app/work/14-qirelia-shopify-theme) · https://github.com/webcodersevvy/qirelia-shopify-theme
+- [VESLORIA — Luxury Skincare OS 2.0 Theme](https://webcodersevvy.vercel.app/work/15-vesloria-shopify-theme) · https://github.com/webcodersevvy/vesloria-shopify-theme
+- [SERAVOLT — Modular Handbags OS 2.0 Theme](https://webcodersevvy.vercel.app/work/16-seravolt-shopify-theme) · https://github.com/webcodersevvy/seravolt-shopify-theme
+
+## Contact
+- Email: webcodersevvy@gmail.com
+- Location: India (IST, UTC+5:30) · Remote Global (US, EU, AU friendly)
+- Availability: Booking Q1/Q2 2027
+- GitHub: https://github.com/webcodersevvy/
+- LinkedIn: https://www.linkedin.com/in/webcodersevvy/
+- Contra: https://contra.com/webcodersevvy/
+- Behance: https://www.behance.net/webcodersevvy/
+- Instagram: https://www.instagram.com/webcodersevvy/
+- X: https://x.com/webcodersevvy

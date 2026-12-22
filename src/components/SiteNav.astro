@@ -4,26 +4,43 @@ import MobileMenu from "./MobileMenu.tsx";
 const links = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
   { href: "/process", label: "Process" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
-const current = Astro.url.pathname;
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="site-head">
   <div class="wrap bar">
-    <a class="wordmark" href="/" aria-label="webcodersevvy — home">webcodersevvy<span class="dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="/" aria-label="webcodersevvy — home">
+      webcodersevvy<span class="dot" aria-hidden="true"></span>
+    </a>
     <nav class="desk" aria-label="Primary">
       <ul>
-        {links.map((l) => (
-          <li><a href={l.href} aria-current={current === l.href ? "page" : undefined}>{l.label}</a></li>
-        ))}
+        {links.map((l) => {
+          const active = current === l.href || (l.href !== "/" && current.startsWith(`${l.href}/`));
+          return (
+            <li>
+              <a href={l.href} aria-current={active ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
-      <a class="btn btn-nav" href="/contact">Start a project</a>
+      <div class="desk-actions">
+        <span class="status-pill" aria-label="Availability status: Available">
+          <span class="status-dot" aria-hidden="true"></span>
+          Available
+        </span>
+        <a class="btn btn-compact" href="/contact">
+          Start a project <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </nav>
-    <MobileMenu client:media="(max-width: 899px)" links={links} current={current} />
+    <MobileMenu client:media="(max-width: 1023px)" links={links} current={current} />
   </div>
 </header>
 
@@ -31,8 +48,10 @@ const current = Astro.url.pathname;
   .site-head {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: var(--bg);
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: var(--rule);
   }
 
@@ -41,16 +60,21 @@ const current = Astro.url.pathname;
     align-items: center;
     justify-content: space-between;
     gap: var(--s-4);
-    min-height: 64px;
+    min-height: 68px;
   }
 
   .wordmark {
     font-family: var(--font-display);
+    font-weight: 500;
     text-transform: lowercase;
-    font-size: 1.35rem;
-    letter-spacing: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
     text-decoration: none;
     line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.14rem;
+    flex-shrink: 0;
   }
 
   .wordmark:hover {
@@ -59,25 +83,25 @@ const current = Astro.url.pathname;
 
   .dot {
     display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.36rem;
+    height: 0.36rem;
     background: var(--accent);
-    margin-left: 0.15rem;
   }
 
   .desk {
     display: none;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 1024px) {
     .desk {
       display: flex;
       align-items: center;
-      gap: var(--s-6);
+      gap: var(--s-8);
     }
 
     .desk ul {
       display: flex;
+      align-items: center;
       gap: var(--s-6);
       list-style: none;
       margin: 0;
@@ -86,95 +110,112 @@ const current = Astro.url.pathname;
 
     .desk li a {
       display: inline-block;
-      padding-block: 0.75rem;
+      padding-block: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       text-decoration: none;
+      color: var(--ink-secondary);
+      transition: color var(--dur-1) var(--ease-out);
     }
 
     .desk li a:hover {
-      color: var(--accent-strong);
+      color: var(--ink);
     }
 
     .desk li a[aria-current="page"] {
-      color: var(--accent-strong);
-      text-decoration: underline;
-      text-underline-offset: 0.3em;
+      color: var(--accent-aa);
     }
 
-    .btn-nav {
-      padding: 0.6rem 1.1rem;
+    .desk-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
     }
   }
 </style>
 
 <style is:global>
-  /* Solid island: mobile menu (hidden on desktop, shown <900px) */
   .mmenu {
     display: block;
   }
 
   .mmenu-btn {
     background: transparent;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--line-strong);
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    padding: 0.55rem 1rem;
-    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    min-height: 40px;
     cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
   }
 
   .mmenu-btn:hover {
     background: var(--ink);
+    border-color: var(--ink);
     color: #fff;
   }
 
   .mmenu-panel {
-    position: absolute;
-    inset: 100% 0 auto 0;
-    background: var(--ink);
-    color: var(--bg);
-    border-top: 1px solid var(--ink);
+    position: fixed;
+    inset: 68px 0 0 0;
+    background: var(--surface-obsidian);
+    color: var(--ink-on-dark);
+    overflow-y: auto;
+    z-index: 59;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--s-6) var(--gutter) var(--s-10);
   }
 
   .mmenu-panel ul {
     list-style: none;
     margin: 0;
-    padding: var(--s-4) var(--gutter) var(--s-8);
+    padding: 0;
     display: grid;
-    gap: 0;
   }
 
   .mmenu-panel li {
-    border-bottom: 1px solid rgba(244, 244, 244, 0.18);
+    border-bottom: 1px solid var(--line-on-dark);
   }
 
   .mmenu-panel li a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--s-4) 0;
+    padding: var(--s-5) 0;
     font-family: var(--font-display);
     font-size: 1.75rem;
-    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: -0.025em;
     text-decoration: none;
-    color: var(--bg);
+    color: var(--ink-on-dark);
   }
 
+  .mmenu-panel li a[aria-current="page"],
   .mmenu-panel li a:hover {
     color: var(--accent);
   }
 
   .mmenu-panel .arr {
     color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
   }
 
-  @media (min-width: 900px) {
+  .mmenu-meta {
+    display: grid;
+    gap: var(--s-4);
+    padding-top: var(--s-6);
+  }
+
+  @media (min-width: 1024px) {
     .mmenu {
       display: none;
     }

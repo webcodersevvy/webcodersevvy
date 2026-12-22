@@ -1,72 +1,152 @@
 ---
-// Site-wide progressive enhancement. Zero static dependencies: reveals use the
-// Web Animations API + IntersectionObserver (same easing as the token system).
-// Dynamic import on idle: Lenis (desktop fine-pointer only).
-// Everything gated on prefers-reduced-motion. No-JS users see full content.
-// NOTE(perf): GSAP and Motion are installed for future scroll choreography
-// (work imagery, page transitions) once real assets exist. They are
-// intentionally NOT bundled in v1 — the platform covers current reveal needs
-// at ~0KB, per priority order (performance over animation complexity).
+// Site-wide progressive enhancements (View-Transition safe):
+// 1. Scroll progress bar (GPU scaleX, passive scroll listener + rAF)
+// 2. Live India (IST) StudioClock updater (tabular-nums)
+// 3. Below-the-fold scroll reveals via CSS transitions + IntersectionObserver
+// 4. Lenis smooth scrolling on idle fine-pointer desktops
+// Strictly gated on prefers-reduced-motion; hero stays immediately painted for instant LCP.
 ---
 
 <script>
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lenisInstance: { destroy?: () => void } | null = null;
+  let clockTimer: number | undefined;
+  let revealObserver: IntersectionObserver | null = null;
+  let scrollHandler: (() => void) | null = null;
+  let revealScrollHandler: (() => void) | null = null;
+  let printHandler: (() => void) | null = null;
 
-  if (!reduced) {
-    document.documentElement.classList.add("fx");
-    const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  function formatIST(): string {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      return "14:30:00";
+    }
+  }
 
-    const show = (els: Element[], lift: string, duration: number, gap: number) => {
-      els.forEach((el, i) => {
-        const target = el as HTMLElement;
-        const anim = target.animate(
-          [
-            { opacity: "0", transform: `translateY(${lift})` },
-            { opacity: "1", transform: "none" },
-          ],
-          { duration, easing: EASE, delay: i * gap, fill: "backwards" },
-        );
-        anim.finished
-          .then(() => {
-            target.style.opacity = "1";
-            target.style.transform = "none";
-          })
-          .catch(() => {});
+  function revealElement(el: HTMLElement) {
+    if (el.hasAttribute("data-revealed")) return;
+    if (el.hasAttribute("data-reveal-group")) {
+      Array.from(el.children).forEach((child, i) => {
+        (child as HTMLElement).style.transitionDelay = `${Math.min(i * 55, 275)}ms`;
       });
-    };
+    }
+    el.setAttribute("data-revealed", "");
+  }
 
-    // Hero stays immediately painted for zero LCP delay; animate below-the-fold reveals only.
-    const io = new IntersectionObserver(
+  function initSiteEnhancements() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (clockTimer) window.clearInterval(clockTimer);
+    if (revealObserver) revealObserver.disconnect();
+    if (scrollHandler) window.removeEventListener("scroll", scrollHandler);
+    if (revealScrollHandler) window.removeEventListener("scroll", revealScrollHandler);
+    if (printHandler) window.removeEventListener("beforeprint", printHandler);
+
+    // 1. Live IST StudioClock
+    const clocks = Array.from(document.querySelectorAll<HTMLElement>("[data-studio-clock]"));
+    if (clocks.length > 0) {
+      const tick = () => {
+        const now = formatIST();
+        for (const el of clocks) el.textContent = now;
+      };
+      tick();
+      clockTimer = window.setInterval(tick, 1000);
+    }
+
+    // 2. Scroll Progress bar (2px Signal Red scaleX)
+    const bar = document.querySelector<HTMLElement>("[data-scroll-progress]");
+    if (bar) {
+      let ticking = false;
+      const updateBar = () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / max));
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        ticking = false;
+      };
+      scrollHandler = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateBar);
+        }
+      };
+      updateBar();
+      window.addEventListener("scroll", scrollHandler, { passive: true });
+    }
+
+    const targets = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-group]"),
+    );
+
+    if (reduced) {
+      document.documentElement.classList.remove("fx");
+      targets.forEach((el) => el.setAttribute("data-revealed", ""));
+      return;
+    }
+
+    // 3. Below-the-fold scroll reveals (threshold: 0.01 ensures tall grids always trigger;
+    //    scroll listener fallback guarantees nothing stays hidden on fast scrollbar/anchor jumps)
+    document.documentElement.classList.add("fx");
+    revealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
-          io.unobserve(el);
-          if (el.hasAttribute("data-reveal-group")) {
-            show(Array.from(el.children), "22px", 600, 60);
-          } else {
-            show([el], "22px", 700, 0);
-          }
+          revealObserver?.unobserve(el);
+          revealElement(el);
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.01, rootMargin: "0px 0px 120px 0px" },
     );
-    document.querySelectorAll("[data-reveal], [data-reveal-group]").forEach((el) => io.observe(el));
 
-    // Lenis: enhancement only — idle, fine pointers, never render-blocking.
-    if (window.matchMedia("(pointer: fine)").matches) {
+    const checkInView = () => {
+      for (const el of targets) {
+        if (el.hasAttribute("data-revealed")) continue;
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.05) {
+          revealObserver?.unobserve(el);
+          revealElement(el);
+        }
+      }
+    };
+
+    for (const el of targets) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 1.05) {
+        revealElement(el);
+      } else {
+        revealObserver.observe(el);
+      }
+    }
+
+    revealScrollHandler = checkInView;
+    printHandler = () => {
+      targets.forEach((el) => revealElement(el));
+    };
+    window.addEventListener("scroll", revealScrollHandler, { passive: true });
+    window.addEventListener("beforeprint", printHandler);
+
+    // 4. Lenis smooth scroll on idle fine-pointer desktops
+    if (!lenisInstance && window.matchMedia("(pointer: fine)").matches) {
       const boot = () => {
         import("lenis")
           .then(({ default: Lenis }) => {
-            new Lenis({ anchors: true, autoRaf: true });
+            if (!lenisInstance) {
+              lenisInstance = new Lenis({ anchors: true, autoRaf: true });
+            }
           })
           .catch(() => {});
       };
       const w = window as unknown as {
         requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void;
       };
-      if (w.requestIdleCallback) w.requestIdleCallback(boot, { timeout: 2500 });
-      else window.setTimeout(boot, 1200);
+      if (w.requestIdleCallback) w.requestIdleCallback(boot, { timeout: 2200 });
+      else window.setTimeout(boot, 1000);
     }
   }
+
+  document.addEventListener("astro:page-load", initSiteEnhancements);
 </script>
