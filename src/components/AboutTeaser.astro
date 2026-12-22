@@ -1,121 +1,85 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
+
+const facts = [
+  { label: "Name", value: "Sewak Singh — “Sevvy”" },
+  { label: "Based", value: "India (IST) · Remote Global" },
+  { label: "Focus", value: "Shopify OS 2.0 · Headless · Frontend" },
+  { label: "Clients", value: "Independent Brands · Agencies · White-label" },
+];
 ---
 
-<section class="section rule-top" aria-labelledby="about-heading">
+<section class="section section-alabaster" aria-labelledby="about-heading">
   <div class="wrap">
     <SectionHeading
       index="05"
       label="About"
-      title="Designer who ships code"
+      title="Designer who ships code."
       headingId="about-heading"
     />
-    <div class="grid">
+
+    <div class="agrid">
       <div class="portrait">
         <img
           src="/images/about-portrait.webp"
-          alt="Editorial studio portrait of Sewak Singh (Sevvy) at a minimalist low base wooden chair"
-          width="960"
-          height="1200"
+          alt="Editorial studio portrait of Sewak Singh (Sevvy) in a charcoal suit on a minimalist wooden chair"
+          width="840"
+          height="1050"
           loading="lazy"
           decoding="async"
         />
       </div>
+
       <div class="bio">
         <p class="lead">
           I’m Sevvy (Sewak Singh) — a freelance web designer and developer
           specializing in commerce storefronts that pair sharp editorial
           typography with sub-second engineering.
         </p>
-        <p>
+        <p class="body">
           Over the past several years I’ve partnered with independent D2C
           brands, founders, and creative agencies to design and ship custom
           Shopify OS 2.0 themes, headless Storefront API builds, and focused
-          Core Web Vitals overhauls—without app bloat or brittle handoffs.
+          Core Web Vitals overhauls — without app bloat or brittle handoffs.
         </p>
+
         <dl class="facts">
-          <div>
-            <dt class="meta">Name</dt>
-            <dd class="meta">Sewak Singh — “Sevvy”</dd>
-          </div>
-          <div>
-            <dt class="meta">Based</dt>
-            <dd class="meta">India - Remote Global</dd>
-          </div>
-          <div>
-            <dt class="meta">Focus</dt>
-            <dd class="focus">
-              <span class="meta">Shopify</span>
-              <span class="meta">Headless</span>
-              <span class="meta">Frontend</span>
-            </dd>
-          </div>
-          <div>
-            <dt class="meta">Elsewhere</dt>
-            <dd class="elsewhere">
-              <a
-                href="https://github.com/webcodersevvy/"
-                class="meta link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/webcodersevvy/"
-                class="meta link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://contra.com/webcodersevvy/"
-                class="meta link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Contra
-              </a>
-              <a
-                href="https://instagram.com/webcodersevvy/"
-                class="meta link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Instagram
-              </a>
-            </dd>
-          </div>
+          {facts.map((f) => (
+            <div class="frow">
+              <dt class="eyebrow">{f.label}</dt>
+              <dd class="meta">{f.value}</dd>
+            </div>
+          ))}
         </dl>
-        <p class="more">
+
+        <div class="more">
           <a class="btn btn-ghost" href="/about">
             More about me <span aria-hidden="true">→</span>
           </a>
-        </p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .grid {
+  .agrid {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--s-8);
+    align-items: start;
   }
 
-  .grid > * {
+  .agrid > * {
     min-width: 0;
   }
 
   .portrait {
     aspect-ratio: 4 / 5;
-    border: var(--rule);
-    background: var(--line);
+    background: var(--surface-tinted);
     overflow: hidden;
     width: 100%;
-    max-width: 420px;
+    max-width: 100%;
   }
 
   .portrait img {
@@ -125,80 +89,80 @@ import SectionHeading from "./SectionHeading.astro";
     display: block;
   }
 
-  .focus,
-  .elsewhere {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: start;
-    align-items: center;
-    gap: var(--s-2) var(--s-4);
-  }
-
-  .elsewhere a {
-    text-decoration: none;
-  }
-
-  .elsewhere a:hover {
-    color: var(--accent-strong);
-  }
-
-  .lead {
-    font-size: var(--lead);
-    line-height: 1.5;
-    margin: 0 0 var(--s-4);
-  }
-
-  .bio p:not(.lead):not(.more) {
-    color: var(--ink-60);
-    max-width: 62ch;
-    margin: 0 0 var(--s-4);
-    overflow-wrap: break-word;
-  }
-
-  .facts {
+  .bio {
+    width: 100%;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--s-4) var(--s-6);
-    margin: var(--s-6) 0 0;
-    padding-top: var(--s-6);
-    border-top: var(--rule);
-  }
-
-  .facts > div {
-    margin: 0;
+    gap: var(--s-5);
     min-width: 0;
   }
 
-  .facts dt {
-    color: var(--accent-strong);
-    margin-bottom: var(--s-1);
+  .lead {
+    margin: 0;
+    font-size: var(--lead);
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 58ch;
   }
 
-  .facts dd {
+  .body {
     margin: 0;
-    font-weight: 500;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .facts {
+    margin: var(--s-2) 0 0;
+    display: grid;
+  }
+
+  .frow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding-block: var(--s-3);
+    min-width: 0;
+  }
+
+  .frow dd {
+    margin: 0;
+    color: var(--ink);
     overflow-wrap: anywhere;
   }
 
   .more {
-    margin: var(--s-8) 0 0;
+    padding-top: var(--s-2);
   }
 
-  @media (min-width: 560px) {
-    .facts {
-      grid-template-columns: 1fr 1fr;
+  @media (min-width: 810px) {
+    .agrid {
+      align-items: center;
+      grid-template-columns: 0.8fr 1fr;
+      gap: var(--s-8);
     }
-  }
 
-  @media (min-width: 900px) {
-    .grid {
-      grid-template-columns: 340px 1fr;
+    .portrait {
+      max-width: none;
+    }
+
+    /* .frow {
+      grid-template-columns: 80px 1fr;
+      align-items: baseline;
+      gap: var(--s-4);
+    } */
+  }
+  @media (min-width: 1200px) {
+    .agrid {
       gap: var(--s-12);
     }
 
     .portrait {
       max-width: none;
+    }
+
+    .frow {
+      grid-template-columns: 80px 1fr;
+      align-items: baseline;
+      gap: var(--s-4);
     }
   }
 </style>

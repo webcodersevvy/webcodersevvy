@@ -2,30 +2,37 @@
 import SectionHeading from "./SectionHeading.astro";
 
 const rows = [
-  { area: "Commerce", detail: "Shopify OS 2.0 · Liquid · Schemas · Checkout extensibility basics", tags: ["Shopify"] },
-  { area: "Headless", detail: "Storefront APIs · Content modeling · Static + island rendering", tags: ["APIs", "Astro"] },
-  { area: "Frontend", detail: "TypeScript · Solid.js · Semantic HTML · Vanilla CSS + tokens", tags: ["TS", "Solid"] },
-  { area: "Interaction", detail: "GSAP · Motion · Lenis smooth scroll · Scroll reveals (gated)", tags: ["GSAP", "Motion"] },
-  { area: "Data & State", detail: "Zod validation · Nanostores · Markdown content collections", tags: ["Zod"] },
-  { area: "Quality", detail: "WCAG 2.2 AA habits · SEO metadata + structured data · CWV budgets", tags: ["A11y", "SEO"] },
+  { area: "Commerce", detail: "Shopify OS 2.0 · Liquid · Theme Blocks · Section Rendering API · Checkout Extensibility", tags: ["Shopify"] },
+  { area: "Headless", detail: "Storefront GraphQL APIs · Structured Content Modeling · Static-First + Island Rendering", tags: ["APIs", "Astro"] },
+  { area: "Frontend", detail: "TypeScript · Solid.js · React · Semantic HTML5 · Vanilla CSS & OKLCH Design Tokens", tags: ["TS", "Solid"] },
+  { area: "Interaction", detail: "Raw WebGL Shaders · GSAP ScrollTrigger · Motion · Lenis Smooth Scroll (Reduced-Motion Gated)", tags: ["WebGL", "GSAP"] },
+  { area: "Data & State", detail: "Zod Schema Validation · Nanostores · Typed Content Collections · Metaobject Contracts", tags: ["Zod", "State"] },
+  { area: "Quality", detail: "WCAG 2.2 AA Keyboard & Contrast · Structured JSON-LD SEO · Automated Lighthouse CI Budgets", tags: ["A11y", "CWV"] },
 ];
 ---
 
-<section class="section rule-top" aria-labelledby="cap-heading">
+<section class="section section-obsidian" aria-labelledby="cap-heading">
   <div class="wrap">
     <SectionHeading
       index="03"
       label="Technical Capabilities"
-      title="Depth behind the design"
+      title="Depth behind the design."
       headingId="cap-heading"
-      blurb="The engineering layer that keeps projects fast, accessible, and maintainable after handoff."
+      blurb="The engineering layer that keeps storefronts fast, accessible, and maintainable long after handoff."
+      dark
     />
-    <dl class="grid" data-reveal-group>
+
+    <dl class="cap-grid" data-reveal-group>
       {rows.map((r, i) => (
-        <div class="cell">
-          <dt class="meta"><span class="idx" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span> {r.area}</dt>
-          <dd>{r.detail}</dd>
-          <dd class="tags">{r.tags.map((t) => <span class="tag">{t}</span>)}</dd>
+        <div class="ccard">
+          <dt class="meta ctitle">
+            <span class="cidx" aria-hidden="true">{String(i + 1).padStart(2, "0")} / </span>
+            {r.area}
+          </dt>
+          <dd class="cdetail">{r.detail}</dd>
+          <dd class="ctags">
+            {r.tags.map((t) => <span class="ctag">{t}</span>)}
+          </dd>
         </div>
       ))}
     </dl>
@@ -33,80 +40,65 @@ const rows = [
 </section>
 
 <style>
-  .grid {
+  .cap-grid {
     display: grid;
     grid-template-columns: 1fr;
-    margin: 0;
-    border-top: 2px solid var(--ink);
-  }
-
-  .cell {
-    padding: var(--s-6) 0;
-    border-bottom: var(--rule);
+    gap: 2px;
     margin: 0;
   }
 
-  .idx {
-    color: var(--accent-strong);
-  }
-
-  .cell dt {
-    margin-bottom: var(--s-2);
-  }
-
-  .cell dd {
+  .ccard {
+    background: var(--surface-obsidian-card);
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
     margin: 0;
-    max-width: 56ch;
+    min-width: 0;
   }
 
-  .tags {
+  .ctitle {
+    color: var(--ink-on-dark);
+  }
+
+  .cidx {
+    color: #ff4d4d;
+  }
+
+  .cdetail {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+    font-size: var(--body-sm);
+    line-height: 1.58;
+  }
+
+  .ctags {
+    margin: auto 0 0;
+    padding-top: var(--s-3);
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2);
-    margin-top: var(--s-3);
   }
 
-  @media (min-width: 768px) {
-    .grid {
+  .ctag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--ink-on-dark-muted);
+  }
+
+  @media (min-width: 810px) {
+    .cap-grid {
       grid-template-columns: 1fr 1fr;
-    }
-
-    .cell {
-      padding: var(--s-6) var(--s-6) var(--s-6) 0;
-    }
-
-    .cell:nth-child(odd) {
-      border-right: var(--rule);
-      padding-right: var(--s-8);
-    }
-
-    .cell:nth-child(even) {
-      padding-left: var(--s-8);
     }
   }
 
   @media (min-width: 1200px) {
-    .grid {
+    .cap-grid {
       grid-template-columns: repeat(3, 1fr);
-    }
-
-    .cell:nth-child(odd) {
-      border-right: none;
-      padding-right: var(--s-6);
-    }
-
-    .cell:nth-child(even) {
-      padding-left: 0;
-    }
-
-    .cell:not(:nth-child(3n)) {
-      border-right: var(--rule);
-      padding-right: var(--s-8);
-    }
-
-    .cell:nth-child(3n + 2),
-    .cell:nth-child(3n) {
-      padding-left: var(--s-8);
     }
   }
 </style>

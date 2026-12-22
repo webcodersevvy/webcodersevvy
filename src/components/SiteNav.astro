@@ -1,39 +1,78 @@
 ---
 import MobileMenu from "./MobileMenu.tsx";
+import NavDrawer from "./NavDrawer.tsx";
 
 const links = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
   { href: "/process", label: "Process" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
-const current = Astro.url.pathname;
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="site-head">
-  <div class="wrap bar">
-    <a class="wordmark" href="/" aria-label="webcodersevvy — home">webcodersevvy<span class="dot" aria-hidden="true"></span></a>
-    <nav class="desk" aria-label="Primary">
-      <ul>
-        {links.map((l) => (
-          <li><a href={l.href} aria-current={current === l.href ? "page" : undefined}>{l.label}</a></li>
-        ))}
-      </ul>
-      <a class="btn btn-nav" href="/contact">Start a project</a>
-    </nav>
-    <MobileMenu client:media="(max-width: 899px)" links={links} current={current} />
+  <div class="bar-surface">
+    <div class="wrap bar">
+      <a class="wordmark" href="/" aria-label="webcodersevvy — home">
+        webcodersevvy<span class="dot" aria-hidden="true"></span>
+      </a>
+      <nav class="desk" aria-label="Primary">
+        <ul>
+          {links.map((l) => {
+            const active =
+              current === l.href ||
+              (l.href !== "/" && current.startsWith(`${l.href}/`));
+            return (
+              <li>
+                <a href={l.href} aria-current={active ? "page" : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="desk-actions">
+          <span class="status-pill" aria-label="Availability status: Available">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available
+          </span>
+          <a class="btn btn-compact" href="/contact">
+            Start a project <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </nav>
+      <MobileMenu client:media="(max-width: 1199px)" />
+    </div>
   </div>
+  <NavDrawer
+    client:media="(max-width: 1199px)"
+    links={links}
+    current={current}
+  />
 </header>
 
 <style>
+  /* Important: NO backdrop-filter on .site-head itself so it never traps
+     descendant positioning; the translucent blur lives on .bar-surface above
+     the NavDrawer layer. overflow-y: visible prevents clipping & layout shift. */
   .site-head {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: var(--bg);
-    border-bottom: var(--rule);
+    z-index: 60;
+    overflow-y: visible;
+    height: 68px;
+  }
+
+  .bar-surface {
+    position: relative;
+    z-index: 2;
+    padding-inline: var(--section-px);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   .bar {
@@ -41,16 +80,22 @@ const current = Astro.url.pathname;
     align-items: center;
     justify-content: space-between;
     gap: var(--s-4);
-    min-height: 64px;
+    min-height: 68px;
+    height: 68px;
   }
 
   .wordmark {
     font-family: var(--font-display);
+    font-weight: 500;
     text-transform: lowercase;
-    font-size: 1.35rem;
-    letter-spacing: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
     text-decoration: none;
     line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.14rem;
+    flex-shrink: 0;
   }
 
   .wordmark:hover {
@@ -59,25 +104,25 @@ const current = Astro.url.pathname;
 
   .dot {
     display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.36rem;
+    height: 0.36rem;
     background: var(--accent);
-    margin-left: 0.15rem;
   }
 
   .desk {
     display: none;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 1200px) {
     .desk {
       display: flex;
       align-items: center;
-      gap: var(--s-6);
+      gap: var(--s-8);
     }
 
     .desk ul {
       display: flex;
+      align-items: center;
       gap: var(--s-6);
       list-style: none;
       margin: 0;
@@ -86,97 +131,237 @@ const current = Astro.url.pathname;
 
     .desk li a {
       display: inline-block;
-      padding-block: 0.75rem;
+      padding-block: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       text-decoration: none;
+      color: var(--ink-secondary);
+      transition: color var(--dur-1) var(--ease-out);
     }
 
     .desk li a:hover {
-      color: var(--accent-strong);
+      color: var(--ink);
     }
 
     .desk li a[aria-current="page"] {
-      color: var(--accent-strong);
-      text-decoration: underline;
-      text-underline-offset: 0.3em;
+      color: var(--accent-aa);
     }
 
-    .btn-nav {
-      padding: 0.6rem 1.1rem;
+    .desk-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
     }
   }
 </style>
 
 <style is:global>
-  /* Solid island: mobile menu (hidden on desktop, shown <900px) */
-  .mmenu {
-    display: block;
-  }
-
+  /* Mobile Menu Toggle Button */
   .mmenu-btn {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
     background: transparent;
-    border: 1px solid var(--ink);
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    padding: 0.55rem 1rem;
-    min-height: 44px;
     cursor: pointer;
   }
 
-  .mmenu-btn:hover {
-    background: var(--ink);
-    color: #fff;
-  }
-
-  .mmenu-panel {
+  /* NavDrawer — position: absolute behind .bar-surface inside <header>
+     so opening/closing causes zero layout shift. */
+  .nav-drawer-slot {
     position: absolute;
-    inset: 100% 0 auto 0;
-    background: var(--ink);
-    color: var(--bg);
-    border-top: 1px solid var(--ink);
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 68px);
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0ms linear 380ms;
   }
 
-  .mmenu-panel ul {
+  .nav-drawer-slot.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    transition: visibility 0ms linear 0ms;
+  }
+
+  .nav-drawer-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.35);
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out);
+  }
+
+  .nav-drawer-slot.is-open .nav-drawer-scrim {
+    opacity: 1;
+  }
+
+  .nav-drawer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--surface-obsidian);
+    color: var(--ink-on-dark);
+    padding-inline: var(--section-px);
+    padding-block: var(--s-8) var(--s-10);
+    transform: translateY(-100%);
+    opacity: 0.96;
+    will-change: transform, opacity;
+    transition:
+      transform 380ms var(--ease-out),
+      opacity 260ms ease;
+  }
+
+  .nav-drawer-inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .nav-drawer.is-open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav-drawer-list {
     list-style: none;
     margin: 0;
-    padding: var(--s-4) var(--gutter) var(--s-8);
+    padding: 0;
     display: grid;
-    gap: 0;
+    gap: 0.25rem;
   }
 
-  .mmenu-panel li {
-    border-bottom: 1px solid rgba(244, 244, 244, 0.18);
+  .nav-drawer-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 220ms ease,
+      transform 320ms var(--ease-out);
+    transition-delay: 0ms;
   }
 
-  .mmenu-panel li a {
+  .nav-drawer.is-open .nav-drawer-item {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: var(--stagger, 90ms);
+  }
+
+  .nav-drawer-link {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: var(--s-4) 0;
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    text-transform: uppercase;
     text-decoration: none;
-    color: var(--bg);
+    color: var(--ink-on-dark);
+    transition:
+      color 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
   }
 
-  .mmenu-panel li a:hover {
+  .nav-drawer-link-left {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--s-4);
+  }
+
+  .nav-drawer-idx {
+    color: var(--ink-on-dark-muted);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-drawer-label {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 6.5vw, 2.35rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .nav-drawer-arr {
     color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    transition: transform 180ms var(--ease-out);
   }
 
-  .mmenu-panel .arr {
-    color: var(--accent);
+  .nav-drawer-link:hover,
+  .nav-drawer-link[aria-current="page"] {
+    color: #ff4d4d;
   }
 
-  @media (min-width: 900px) {
-    .mmenu {
+  .nav-drawer-link:hover .nav-drawer-arr {
+    transform: translateX(4px);
+  }
+
+  .nav-drawer-link[aria-current="page"] .nav-drawer-idx {
+    color: #ff4d4d;
+  }
+
+  .nav-drawer-meta {
+    display: grid;
+    gap: var(--s-4);
+    padding-top: var(--s-8);
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 220ms ease,
+      transform 320ms var(--ease-out);
+  }
+
+  .nav-drawer.is-open .nav-drawer-meta {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 280ms;
+  }
+
+  .nav-drawer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .nav-drawer-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .nav-drawer-cta {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  @media (min-width: 1200px) {
+    .mmenu-btn,
+    .nav-drawer-slot {
       display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-drawer-slot,
+    .nav-drawer-scrim,
+    .nav-drawer,
+    .nav-drawer-item,
+    .nav-drawer-meta,
+    .mmenu-line {
+      transition: none !important;
     }
   }
 </style>

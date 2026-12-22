@@ -1,91 +1,167 @@
 ---
+import { getCollection, type CollectionEntry } from "astro:content";
+const workCount = (
+  await getCollection(
+    "work",
+    (e: CollectionEntry<"work">) => e.data.status === "published",
+  )
+).length;
+interface Props {
+  bgColor?: string;
+}
+
+const { bgColor = "var(--ground)" } = Astro.props;
 ---
 
-<section class="cta" aria-labelledby="cta-heading">
-  <div class="wrap">
-    <p class="meta eyebrow">
-      <span class="idx" aria-hidden="true">
-        07
-      </span>
-      <span aria-hidden="true"> — </span>Start a project
-    </p>
-    <h2 id="cta-heading" class="font-display h" data-reveal>
-      Have a store to build? Let’s talk.
-    </h2>
-    <p class="sub">
-      Tell me about your store/brand, timeline, and goals. I reply to every
-      qualified inquiry personally.
-    </p>
-    <div class="row">
-      <a class="btn btn-red" href="/contact">
-        Start a project <span aria-hidden="true">→</span>
+<section class="cta-band section" aria-labelledby="cta-heading">
+  <div class="wrap cta-grid">
+    <div class="cta-left">
+      <p class="eyebrow cta-eye">
+        <span class="sq" aria-hidden="true"></span>
+        Booking Q1/Q2 2027 · Global
+      </p>
+      <h2 id="cta-heading" class="cta-title">
+        Let’s architect your next flagship storefront.
+      </h2>
+      <a href="mailto:webcodersevvy@gmail.com" class="meta cta-mail">
+        webcodersevvy@gmail.com <span aria-hidden="true">↗</span>
       </a>
-      <a href="mailto:webcodersevvy@gmail.com" class="meta mail">
-        webcodersevvy@gmail.com
-      </a>
+    </div>
+
+    <div class="cta-card">
+      <p class="meta clock-line">
+        <span class="sq" aria-hidden="true"></span>
+        INDIA (IST){" "}
+        <span class="tnum" data-studio-clock>
+          14:30:00
+        </span>{" "}
+        · REMOTE
+      </p>
+      <p class="cta-brief">
+        Custom Shopify OS 2.0 themes, headless Storefront API builds, Framer
+        systems, and NDA white-label engineering for founders and creative
+        studios.
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn-red" href="/contact">
+          Start a project <span aria-hidden="true">→</span>
+        </a>
+        <a class="meta cta-work" href="/work">
+          Work ({workCount}) <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
-<style>
-  .cta {
-    background: var(--ink);
-    color: var(--bg);
-    padding-block: var(--s-16);
+<style define:vars={{ bgColor }}>
+  .cta-band {
+    background-color: var(--bgColor);
+    color: var(--ink);
+    padding-block: var(--section-py);
   }
 
-  .eyebrow {
-    margin: 0 0 var(--s-4);
-    color: var(--bg);
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-8);
+    align-items: center;
   }
 
-  .idx {
-    color: var(--accent-strong);
+  .cta-left {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
   }
 
-  .h {
-    font-size: clamp(2.5rem, 7vw, 6rem);
+  .cta-eye {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sq {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     margin: 0;
-    max-width: 14ch;
+    max-width: 15ch;
   }
 
-  .sub {
-    max-width: 58ch;
-    margin: var(--s-6) 0 0;
-    color: rgba(244, 244, 244, 0.72);
-    font-size: var(--lead);
-    line-height: 1.5;
+  .cta-mail {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    justify-self: start;
+    overflow-wrap: anywhere;
   }
 
-  .row {
+  .cta-mail:hover {
+    color: var(--accent-aa);
+  }
+
+  .cta-card {
+    background: var(--surface-obsidian);
+    color: var(--ink-on-dark);
+    padding: var(--s-7);
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .clock-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ff4d4d;
+    margin: 0;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cta-brief {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+    max-width: 50ch;
+  }
+
+  .cta-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s-6);
-    margin-top: var(--s-8);
+    justify-content: space-between;
+    gap: var(--s-4);
   }
 
-  .btn-red {
-    background: var(--accent-strong);
-    border-color: var(--accent-strong);
-    color: #fff;
-  }
-
-  .btn-red:hover {
-    background: var(--bg);
-    border-color: var(--bg);
-    color: var(--ink);
-  }
-
-  .mail {
-    margin: 0;
-    color: rgba(244, 244, 244, 0.72);
+  .cta-work {
+    color: var(--ink-on-dark);
     text-decoration: none;
   }
 
-  @media (min-width: 1024px) {
-    .cta {
-      padding-block: var(--s-24);
+  .cta-work:hover {
+    color: #ff4d4d;
+  }
+
+  @media (min-width: 810px) {
+    .cta-grid {
+      grid-template-columns: 1fr 1.05fr;
+      gap: var(--s-12);
+    }
+
+    .cta-card {
+      padding: var(--s-8);
     }
   }
 </style>

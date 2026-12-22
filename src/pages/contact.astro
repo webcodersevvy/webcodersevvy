@@ -1,200 +1,235 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ContactForm from "../components/ContactForm.tsx";
-import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
+
+const SITE = "https://webcodersevvy.vercel.app";
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE}/contact/#page`,
+      url: `${SITE}/contact/`,
+      name: "Contact — webcodersevvy",
+      description:
+        "Start a project with Sevvy — Shopify OS 2.0, headless commerce, Webflow, Framer, performance audits, and white-label NDA inquiries.",
+      mainEntity: {
+        "@type": "Person",
+        name: "Sewak Singh",
+        alternateName: "Sevvy",
+        email: "mailto:webcodersevvy@gmail.com",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Contact", item: `${SITE}/contact/` },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title="Contact — webcodersevvy"
-  description="Start a project with Sevvy — Shopify, headless commerce, Webflow, Framer, and frontend inquiries, including white-label collaborations."
+  description="Start a project with Sevvy — Shopify OS 2.0, headless commerce, Webflow, Framer, performance audits, and white-label NDA inquiries."
   canonicalPath="/contact"
 >
-  <SiteNav />
-  <main id="main">
-    <PageHeader
-      eyebrow="Contact"
-      title="Start a project"
-      lead="Tell me about your store, timeline, and goals. Every qualified inquiry gets a personal reply."
-    />
-    <div class="wrap cgrid">
-      <div class="formcol">
-        <ContactForm client:load />
-      </div>
-      <aside class="aside" aria-label="Contact details">
-        <div class="ablock">
-          <p class="meta h">Direct</p>
-          <p>
-            <a href="mailto:webcodersevvy@gmail.com" class="meta email">
-              webcodersevvy@gmail.com
-            </a>
-          </p>
-          <p class="meta">Replies within 1 business day</p>
+  <JsonLd data={structured} />
+  <PageHeader
+    eyebrow="Contact — Direct inquiry"
+    title="Start a project."
+    lead="Tell me about your store, timeline, and goals. Every qualified inquiry gets a personal reply within one business day."
+  />
+
+    <section class="section section-alabaster" aria-label="Project inquiry form">
+      <div class="wrap cgrid">
+        <div class="form-card">
+          <ContactForm client:load />
         </div>
-        <div class="ablock">
-          <p class="meta h">Elsewhere</p>
-          <ul class="elsewhere">
-            <li>
-              <a
-                class="meta"
-                href="https://github.com/webcodersevvy/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub ↗
+
+        <aside class="aside" aria-label="Contact details">
+          <div class="acard">
+            <p class="eyebrow">Direct contact</p>
+            <p class="acard-email">
+              <a href="mailto:webcodersevvy@gmail.com" class="meta">
+                webcodersevvy@gmail.com
               </a>
-            </li>
-            <li>
-              <a
-                class="meta"
-                href="https://www.linkedin.com/in/webcodersevvy/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn ↗
-              </a>
-            </li>
-            <li>
-              <a
-                class="meta"
-                href="https://contra.com/webcodersevvy/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Contra ↗
-              </a>
-            </li>
-            <li>
-              <a
-                class="meta"
-                href="https://www.behance.net/webcodersevvy/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Behance ↗
-              </a>
-            </li>
-            <li>
-              <a
-                class="meta"
-                href="https://x.com/webcodersevvy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                X / Twitter ↗
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="ablock">
-          <p class="meta h">Before you write</p>
-          <ul class="check2">
-            <li>What are you selling, and to whom?</li>
-            <li>What does success look like in numbers you trust?</li>
-            <li>Timeline and budget range — rough is fine.</li>
-            <li>Two sites you admire, and why.</li>
-          </ul>
-        </div>
-      </aside>
+            </p>
+            <p class="acard-copy">Replies personally within 1 business day.</p>
+            <p class="acard-copy">India (IST) · Remote Global — US, EU &amp; AU friendly.</p>
+          </div>
+
+          <div class="acard">
+            <p class="eyebrow">Profiles</p>
+            <ul class="profiles meta">
+              <li>
+                <a href="https://github.com/webcodersevvy/" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/webcodersevvy/" target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href="https://contra.com/webcodersevvy/" target="_blank" rel="noopener noreferrer">
+                  Contra
+                </a>
+              </li>
+              <li>
+                <a href="https://www.behance.net/webcodersevvy/" target="_blank" rel="noopener noreferrer">
+                  Behance
+                </a>
+              </li>
+              <li>
+                <a href="https://instagram.com/webcodersevvy/" target="_blank" rel="noopener noreferrer">
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href="https://x.com/webcodersevvy" target="_blank" rel="noopener noreferrer">
+                  X
+                </a>
+              </li>
+            </ul>
+            <p class="acard-copy">Find all repositories and portfolio work under @webcodersevvy.</p>
+          </div>
+
+          <div class="acard">
+            <p class="eyebrow">Before you write</p>
+            <ol class="checklist">
+              <li>What are you selling, and to whom?</li>
+              <li>What does success look like in numbers you trust?</li>
+              <li>Rough timeline and budget range.</li>
+              <li>Two websites you admire, and why.</li>
+            </ol>
+          </div>
+        </aside>
     </div>
-  </main>
-  <Footer />
+  </section>
 </BaseLayout>
 
 <style>
   .cgrid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-12);
-    padding-bottom: var(--s-16);
+    gap: var(--s-6);
+    align-items: start;
+  }
+
+  .form-card {
+    background: var(--ground);
+    padding: var(--s-6);
   }
 
   .aside {
     display: grid;
-    gap: var(--s-8);
-    align-content: start;
+    gap: var(--s-4);
   }
 
-  .ablock {
-    border-top: 2px solid var(--ink);
-    padding-top: var(--s-4);
+  .acard {
+    background: var(--ground);
+    padding: var(--s-6);
+    display: grid;
+    gap: var(--s-3);
   }
 
-  .h {
-    color: var(--accent-strong);
-    margin: 0 0 var(--s-3);
+  .acard-email {
+    margin: 0;
   }
 
-  .big {
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin: 0 0 var(--s-2);
+  .acard-email a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.78rem;
   }
 
-  .aside ul {
+  .acard-email a:hover {
+    color: var(--accent-aa);
+  }
+
+  .acard-copy {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .profiles {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.7rem;
+  }
+
+  .profiles li:not(:last-child)::after {
+    content: "·";
+    margin-left: 0.65rem;
+    color: var(--ink-muted);
+  }
+
+  .profiles a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .profiles a:hover {
+    color: var(--accent-aa);
+  }
+
+  .checklist {
+    margin: 0;
+    padding-left: 1.25rem;
     display: grid;
     gap: var(--s-2);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
   }
 
-  .big a {
-    text-decoration: none;
-  }
-
-  .aside li a {
-    color: var(--ink-60);
-    text-decoration: none;
-  }
-
-  .aside li a:hover {
-    color: var(--accent-strong);
-  }
-
-  .check2 {
-    padding-left: 1.25rem !important;
-    list-style: disc !important;
-    color: var(--ink-60);
-  }
-
-  .elsewhere {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .email {
-    text-decoration: none;
-  }
-
-  @media (min-width: 900px) {
+  @media (min-width: 810px) {
     .cgrid {
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: var(--s-8);
+    }
+
+    .form-card {
+      padding: var(--s-8);
     }
   }
 </style>
 
 <style is:global>
   .fnote {
-    color: var(--ink-60);
+    color: var(--ink-muted);
     margin: 0 0 var(--s-6);
+    font-size: 0.68rem;
   }
 
   .fsum {
-    border: 2px solid var(--accent);
-    padding: var(--s-4) var(--s-6);
+    border: 1px solid var(--accent);
+    background: #fff5f5;
+    padding: var(--s-4) var(--s-5);
     margin: 0 0 var(--s-6);
   }
 
   .fsum .meta {
-    color: var(--accent-strong);
+    color: var(--accent-aa);
     margin: 0 0 var(--s-2);
   }
 
   .fsum ul {
     margin: 0;
     padding-left: 1.25rem;
+    font-size: 0.9rem;
   }
 
   .fallback-row {
@@ -209,30 +244,28 @@ import Footer from "../components/Footer.astro";
     overflow: hidden;
   }
 
-  .btn[disabled] {
-    opacity: 0.6;
-    cursor: wait;
-  }
-
   .fsent {
-    border: 2px solid var(--ink);
+    background: var(--surface-alabaster);
     padding: var(--s-8);
     display: grid;
     gap: var(--s-4);
   }
 
   .fsent .meta {
-    color: var(--accent-strong);
+    color: var(--accent-aa);
     margin: 0;
   }
 
   .fsent p {
     margin: 0;
+    color: var(--ink-secondary);
   }
 
   .thanks-h {
     font-size: var(--h-2);
+    line-height: 1.05;
     margin: 0;
+    color: var(--ink);
   }
 
   .fgrid {
@@ -241,7 +274,7 @@ import Footer from "../components/Footer.astro";
     gap: var(--s-4);
   }
 
-  @media (min-width: 700px) {
+  @media (min-width: 810px) {
     .fgrid {
       grid-template-columns: 1fr 1fr;
     }
@@ -255,49 +288,67 @@ import Footer from "../components/Footer.astro";
 
   .field label {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+    color: var(--ink);
   }
 
   .field input,
   .field select,
   .field textarea {
     font: inherit;
+    font-size: 0.92rem;
     color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--line-strong);
+    background: var(--surface-alabaster);
+    border: var(--rule);
     border-radius: 0;
-    padding: 0.7rem 0.9rem;
+    padding: 0.78rem 0.9rem;
     width: 100%;
+    transition: border-color var(--dur-1) var(--ease-out),
+      background-color var(--dur-1) var(--ease-out);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--ink-muted);
   }
 
   .field textarea {
     resize: vertical;
-    min-height: 140px;
+    min-height: 150px;
   }
 
   .field input:hover,
   .field select:hover,
   .field textarea:hover {
+    border-color: var(--line-strong);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: var(--focus-ring);
+    outline-offset: 0;
     border-color: var(--ink);
+    background: var(--ground);
   }
 
   .field [aria-invalid="true"] {
-    border-color: var(--accent-strong);
+    border-color: var(--accent-aa);
     border-width: 2px;
   }
 
   .ferr {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--accent-strong);
+    font-size: 0.68rem;
+    color: var(--accent-aa);
     margin: 0;
   }
 
   .fhint {
-    font-size: 0.85rem;
-    color: var(--ink-60);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
     margin: 0;
   }
 
@@ -306,11 +357,23 @@ import Footer from "../components/Footer.astro";
     align-items: center;
     gap: var(--s-3);
     margin: var(--s-2) 0 var(--s-6);
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
   }
 
   .check input {
-    width: 1.25rem;
-    height: 1.25rem;
-    accent-color: var(--accent-strong);
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--accent-aa);
+  }
+
+  .form-submit {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .form-submit[disabled] {
+    opacity: 0.6;
+    cursor: wait;
   }
 </style>

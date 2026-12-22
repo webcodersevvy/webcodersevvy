@@ -3,38 +3,44 @@ import SectionHeading from "./SectionHeading.astro";
 
 const items = [
   {
-    quote: "Sevvy rebuilt our entire OS 2.0 storefront from a sluggish template into something genuinely editorial. Our merchandising team can launch seasonal lookbooks in minutes without touching code.",
+    quote:
+      "Sevvy rebuilt our entire OS 2.0 storefront from a sluggish template into something genuinely editorial. Our merchandising team can launch seasonal lookbooks in minutes without touching code.",
     name: "Elena Vance",
     role: "Founder, Vespera Atelier",
   },
   {
-    quote: "Rarely do you find a developer who catches 2px type spacing issues and trims 400KB of unused JavaScript in the same pull request. Staged previews were spotless every Friday.",
+    quote:
+      "Rarely do you find a developer who catches 2px type spacing issues and trims 400KB of unused JavaScript in the same pull request. Staged previews were spotless every Friday.",
     name: "Marcus Lindqvist",
     role: "Creative Director, Formwork Digital",
   },
   {
-    quote: "Our headless migration stayed on schedule down to the day. Mobile product pages feel instant, and Sevvy's handoff documentation made onboarding our internal team effortless.",
+    quote:
+      "Our headless migration stayed on schedule down to the day. Mobile product pages feel instant, and Sevvy's handoff documentation made onboarding our internal team effortless.",
     name: "Dr. Hana Sato",
     role: "Co-founder, Kōra Botanicals",
   },
 ];
 ---
 
-<section class="section rule-top" aria-labelledby="quotes-heading">
+<section class="section section-white" aria-labelledby="quotes-heading">
   <div class="wrap">
     <SectionHeading
       index="06"
       label="Testimonials"
-      title="In clients' words"
+      title="In clients’ words."
       headingId="quotes-heading"
-      blurb="Feedback from founders, creative directors, and agency partners across storefront and frontend engagements."
     />
-    <ul class="cards" data-reveal-group>
+
+    <ul class="tgrid" data-reveal-group>
       {items.map((t) => (
-        <li class="card">
+        <li class="tcard">
           <blockquote>
-            <p class="q">“{t.quote}”</p>
-            <footer class="meta">{t.name} — {t.role}</footer>
+            <p class="tq">“{t.quote}”</p>
+            <footer>
+              <strong class="tname">{t.name}</strong>
+              <span class="meta trole">{t.role}</span>
+            </footer>
           </blockquote>
         </li>
       ))}
@@ -43,41 +49,61 @@ const items = [
 </section>
 
 <style>
-  .cards {
+  .tgrid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--s-4);
+    gap: 2px;
   }
 
-  .card {
-    border: var(--rule);
-    border-top: 2px solid var(--ink);
+  .tcard {
+    background: var(--surface-alabaster);
     padding: var(--s-6);
+    min-width: 0;
   }
 
-  .card blockquote {
+  .tcard blockquote {
     margin: 0;
-    display: grid;
-    gap: var(--s-4);
     height: 100%;
-    align-content: space-between;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-6);
   }
 
-  .q {
-    font-size: 1.05rem;
-    line-height: 1.55;
+  .tq {
     margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--ink);
   }
 
-  .card footer {
-    color: var(--ink-60);
+  .tcard footer {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: var(--s-4);
   }
 
-  @media (min-width: 900px) {
-    .cards {
+  .tname {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .trole {
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 810px) {
+    .tgrid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .tgrid {
       grid-template-columns: repeat(3, 1fr);
     }
   }

@@ -1,66 +1,100 @@
-/* webcodersevvy — design tokens (Phase 1)
-   Monochrome editorial / architectural / typography-driven.
-   Accent locked per user: #FF0000 (selective use only). */
+/* webcodersevvy v2.0 — Studio Redesign Design Tokens
+   Matched 1:1 with Framer project: Webcodersevvy — Studio Redesign.
+   Monochrome architectural Swiss precision + selective Signal Red (#E60000). */
 
 :root {
-  --bg: #f4f4f4;
-  --ink: #000000;
-  --ink-60: rgba(0, 0, 0, 0.6);
-  --ink-40: rgba(0, 0, 0, 0.4);
-  --line: rgba(0, 0, 0, 0.14);
-  --line-strong: rgba(0, 0, 0, 0.32);
-  --accent: #ff0000;
+  /* Surfaces */
+  --ground: #ffffff;
+  --surface-alabaster: #f6f6f5;
+  --surface-tinted: #ededeb;
+  --surface-obsidian: #0a0a0a;
+  --surface-obsidian-card: #141414;
+
+  /* Ink */
+  --ink: #0a0a0a;
+  --ink-secondary: #525252;
+  --ink-muted: #686868;
+  --ink-on-dark: #f5f5f4;
+  --ink-on-dark-muted: #a3a3a3;
+
+  /* Borders */
+  --line: rgba(10, 10, 10, 0.11);
+  --line-strong: rgba(10, 10, 10, 0.24);
+  --line-on-dark: rgba(255, 255, 255, 0.13);
+
+  /* Signal Red Accent */
+  --accent: #e60000;
+  --accent-aa: #b80000; /* WCAG AA 6.5:1 on white/alabaster for small text */
   --accent-ink: #ffffff;
-  /* Functional derivative for small text + interactive backgrounds.
-     Pure #FF0000 on paper = 3.6:1 (large/graphic only). #B30000 = 6.5:1 on
-     paper, 7.2:1 under white — WCAG AA for body text. Brand moments
-     (logo dot, display ampersands, arrows, focus ring) stay pure red. */
-  --accent-strong: #b30000;
 
-  /* Typography — --font-display is owned by Astro's Fonts API
-     (Melodrama via Fontshare, see astro.config.mjs + <Font> in BaseLayout).
-     Do NOT redefine it here; var(--font-display) resolves to Astro's
-     family + optimized fallbacks. */
-  --font-body: "Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Legacy aliases for smooth component compatibility */
+  --bg: var(--ground);
+  --ink-60: var(--ink-secondary);
+  --ink-40: var(--ink-muted);
+  --accent-strong: var(--accent-aa);
 
-  /* Type scale (fluid) */
-  --h-display: clamp(3rem, 9vw, 9rem);
-  --h-1: clamp(2.25rem, 5vw, 4.5rem);
-  --h-2: clamp(1.5rem, 3vw, 2.5rem);
-  --lead: clamp(1.125rem, 1.6vw, 1.375rem);
-  --body: 1rem;
+  /* Fluid Type Scale (mobile-first, tuned to Framer breakpoints 390 / 810 / 1200) */
+  --h-display: clamp(2rem, 2.5vw, 3.6rem);
+  --h-1: clamp(2.25rem, 4.4vw, 3.45rem);
+  --h-2: clamp(1.85rem, 3.4vw, 3rem);
+  --h-3: clamp(1.25rem, 1.8vw, 1.55rem);
+  --lead: clamp(1.02rem, 1.3vw, 1.16rem);
+  --body: 0.98rem;
+  --body-sm: 0.875rem;
   --meta: 0.75rem;
 
-  /* Spacing (4px base) */
+  /* Spacing scale */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
   --s-4: 1rem;
+  --s-5: 1.25rem;
   --s-6: 1.5rem;
+  --s-7: 1.75rem;
   --s-8: 2rem;
+  --s-10: 2.5rem;
   --s-12: 3rem;
   --s-16: 4rem;
-  --s-24: 6rem;
+  --s-20: 5rem;
 
-  /* Layout */
-  --grid-max: 1440px;
-  --gutter: clamp(1rem, 3vw, 2rem);
+  /* Layout (Framer: Phone 48/16, Tablet 64/32, Desktop 80/48, max 1344px) */
+  --grid-max: 1344px;
+  --gutter: 1rem;
+  --section-px: 1rem;
+  --section-py: 3rem;
+  --footer-pt: 3rem;
+  --footer-pb: 1rem;
   --rule: 1px solid var(--line);
+  --rule-strong: 1px solid var(--line-strong);
+  --rule-dark: 1px solid var(--line-on-dark);
 
   /* Focus */
   --focus-ring: 2px solid var(--accent);
   --focus-offset: 3px;
 
-  /* Motion (gated by prefers-reduced-motion in global.css) */
+  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-1: 160ms;
-  --dur-2: 320ms;
-  --dur-3: 640ms;
+  --dur-2: 260ms;
+  --dur-3: 520ms;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   :root {
-    --gutter: clamp(1.5rem, 4vw, 3rem);
+    --gutter: 2rem;
+    --section-px: 2rem;
+    --section-py: 4rem;
+    --footer-pt: 4rem;
+    --footer-pb: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 3rem;
+    --section-px: 3rem;
+    --section-py: 5rem;
+    --footer-pt: 5rem;
+    --footer-pb: 3rem;
   }
 }

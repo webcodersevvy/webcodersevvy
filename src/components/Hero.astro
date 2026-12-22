@@ -1,133 +1,334 @@
 ---
+const specs = [
+  { label: "Focus", value: "Shopify / Headless / Frontend" },
+  { label: "Services", value: "Design + Build + Optimize" },
+  { label: "Clients", value: "Brands · Agencies · White-label" },
+  { label: "Status", value: "Available — Q1/Q2 2027" },
+];
+
+const platforms = [
+  {
+    name: "Shopify",
+    src: "/images/platforms/shopify.svg",
+    width: 19,
+    height: 22,
+  },
+  { name: "Astro", src: "/images/platforms/astro.svg", width: 17, height: 22 },
+  {
+    name: "Next.js",
+    src: "/images/platforms/nextjs.svg",
+    width: 22,
+    height: 22,
+  },
+  {
+    name: "Framer",
+    src: "/images/platforms/framer.svg",
+    width: 15,
+    height: 22,
+  },
+  {
+    name: "Webflow",
+    src: "/images/platforms/webflow.svg",
+    width: 32,
+    height: 20,
+  },
+  {
+    name: "TypeScript",
+    src: "/images/platforms/typescript.svg",
+    width: 22,
+    height: 22,
+  },
+  {
+    name: "Vercel",
+    src: "/images/platforms/vercel.svg",
+    width: 23,
+    height: 20,
+  },
+  {
+    name: "GitHub",
+    src: "/images/platforms/github.svg",
+    width: 22,
+    height: 22,
+  },
+];
 ---
 
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="wrap">
-    <p class="meta eyebrow" data-hero>
-      Sewak Singh — “Sevvy” · Freelance web designer{" "}
-      <span aria-hidden="true">&</span> developer
-    </p>
-    <h1 id="hero-heading" class="font-display h1" data-hero>
-      Shopify{" "}
-      <span class="rd" aria-hidden="true">
-        &
-      </span>
-      <span class="sr-only">&amp;</span> headless commerce, designed
-      <span class="rd" aria-hidden="true">
-        +
-      </span>
-      <span class="sr-only">and</span> engineered.
-    </h1>
-    <p class="lead" data-hero>
-      I design and build fast, precise storefronts — Shopify theme development,
-      headless commerce, Webflow, Framer, and performance optimization — for
-      brands, merchants, and agencies that care about craft.
-    </p>
-    <div class="ctas" data-hero>
-      <a class="btn" href="/contact">
-        Start a project <span aria-hidden="true">→</span>
-      </a>
-      <a class="btn btn-ghost" href="/work">
-        View selected work
-      </a>
+<section class="hero section section-white" aria-labelledby="hero-heading">
+  <div class="wrap hero-inner">
+    <div class="opening-split">
+      <div class="visual-frame">
+        <picture>
+          <source
+            media="(max-width: 809px)"
+            srcset="/images/hero-stack-sm.webp"
+            type="image/webp"
+          />
+          <img
+            src="/images/hero-stack.webp"
+            alt="Showcase of bespoke editorial Shopify and headless commerce storefronts designed and engineered by webcodersevvy"
+            width="1056"
+            height="845"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
+      <div class="narrative">
+        <div class="text-group">
+          <div class="title-group">
+            <p class="eyebrow">Freelance web designer &amp; developer</p>
+            <h1 id="hero-heading" class="font-display h1">
+              Shopify{" "}
+              <span class="rd" aria-hidden="true">
+                &amp;
+              </span>
+              <span class="sr-only">and</span> headless commerce, designed{" "}
+              <span class="rd" aria-hidden="true">
+                +
+              </span>
+              <span class="sr-only">and</span> engineered.
+            </h1>
+          </div>
+          <p class="lead">
+            I design and build fast, precise storefronts — Shopify OS 2.0
+            themes, headless Storefront API builds, Webflow, Framer, and Core
+            Web Vitals optimization — for brands, merchants, and agencies that
+            care about craft.
+          </p>
+        </div>
+        <div class="ctas">
+          <a class="btn" href="/contact">
+            Book Now
+          </a>
+          <a class="btn btn-ghost" href="/work">
+            View Projects
+          </a>
+        </div>
+      </div>
     </div>
-    <dl class="spec" data-hero>
-      <div>
-        <dt>Focus</dt>
-        <dd>Shopify / Headless / Frontend</dd>
-      </div>
-      <div>
-        <dt>Services</dt>
-        <dd>Design + Build + Optimize</dd>
-      </div>
-      <div>
-        <dt>Clients</dt>
-        <dd>Brands · Agencies · White-label</dd>
-      </div>
-      <div>
-        <dt>Status</dt>
-        <dd>Available</dd>
-      </div>
+
+    <dl class="spec-strip">
+      {specs.map((s) => (
+        <div class="spec-cell">
+          <dt class="eyebrow">{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
     </dl>
+
+    <div class="stack-bar" aria-label="Core platforms and stack">
+      <span class="meta stack-label">Core platforms &amp; stack</span>
+      <ul class="logo-row">
+        {platforms.map((p) => (
+          <li title={p.name}>
+            <img
+              src={p.src}
+              alt={p.name}
+              width={p.width}
+              height={p.height}
+              loading="eager"
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: var(--s-16) var(--s-12);
+    padding-block: var(--s-10) var(--s-12);
   }
 
-  .eyebrow {
-    margin: 0 0 var(--s-6);
-    max-width: 70ch;
+  .hero-inner {
+    display: grid;
+    gap: var(--s-8);
+  }
+
+  .opening-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-8);
+    align-items: center;
+  }
+
+  .visual-frame {
+    aspect-ratio: 16 / 9;
+    background: var(--surface-alabaster);
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .visual-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .narrative {
+    display: grid;
+    gap: var(--s-12);
+    align-content: center;
+    min-width: 0;
+  }
+
+  .text-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+  }
+  .title-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
   }
 
   .h1 {
     font-size: var(--h-display);
+    text-align: justify;
+    text-wrap: initial;
     margin: 0;
-    max-width: 12ch;
+    max-width: 100%;
   }
 
   .rd {
     color: var(--accent);
   }
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
   .lead {
     font-size: var(--lead);
-    line-height: 1.5;
-    max-width: 58ch;
-    margin: var(--s-8) 0 0;
-    color: var(--ink-60);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--ink-secondary);
+    max-width: 100%;
+    text-align: justify;
+    margin: 0;
   }
 
   .ctas {
+    width: 100%;
+    display: flex;
+    gap: var(--s-3);
+    padding-top: var(--s-1);
+    max-width: 100%;
+  }
+
+  .ctas .btn {
+    width: 100%;
+  }
+
+  .spec-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .spec-cell {
+    padding: var(--s-4) var(--s-5);
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+    background: var(--surface-alabaster);
+  }
+
+  .spec-cell dd {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .stack-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    padding-top: var(--s-2);
+  }
+
+  .stack-label {
+    color: var(--ink-muted);
+  }
+
+  .logo-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-3);
-    margin-top: var(--s-8);
+    align-items: center;
+    gap: var(--s-5) var(--s-6);
+    color: var(--ink-secondary);
   }
 
-  .spec {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-4);
-    margin: var(--s-12) 0 0;
-    padding: var(--s-6) 0;
-    border-top: 2px solid var(--ink);
-    border-bottom: var(--rule);
+  .logo-row li {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.9;
+    transition:
+      opacity var(--dur-1) var(--ease-out),
+      transform var(--dur-1) var(--ease-out);
   }
 
-  .spec div {
-    margin: 0;
+  .logo-row li img {
+    display: block;
+    width: auto;
+    height: 22px;
+    object-fit: contain;
   }
 
-  .spec dt {
-    font-family: var(--font-mono);
-    font-size: var(--meta);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent-strong);
-    margin-bottom: var(--s-1);
+  .logo-row li:hover {
+    opacity: 1;
+    transform: translateY(-1px);
   }
 
-  .spec dd {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 500;
+  @media (min-width: 810px) {
+    .hero {
+      padding-block: var(--s-16);
+    }
+    .opening-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--s-8);
+    }
+
+    .visual-frame {
+      aspect-ratio: 1 / 1;
+    }
+    .spec-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stack-bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
 
-  @media (min-width: 900px) {
-    .spec {
+  @media (min-width: 1200px) {
+    .hero {
+      padding-block: var(--s-20);
+    }
+
+    .visual-frame {
+      aspect-ratio: 5 / 4;
+    }
+
+    .h1 {
+      max-width: 80%;
+    }
+
+    .spec-strip {
       grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero-inner {
+      gap: var(--s-12);
     }
   }
 </style>
