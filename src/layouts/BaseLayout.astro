@@ -6,6 +6,7 @@ import Enhancements from "../components/Enhancements.astro";
 import SiteNav from "../components/SiteNav.astro";
 import Footer from "../components/Footer.astro";
 import Analytics from "@vercel/analytics/astro";
+import AnalyticsScripts from "../components/AnalyticsScripts.astro";
 
 export interface Props {
   title: string;
@@ -64,6 +65,7 @@ const ogImageUrl = new URL(ogImage, SITE + "/").toString();
     <Font cssVariable="--font-mono" preload />
     <ClientRouter />
     <Analytics />
+    <AnalyticsScripts />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -74,6 +76,17 @@ const ogImageUrl = new URL(ogImage, SITE + "/").toString();
     </main>
     <Footer />
     <Enhancements />
+    <noscript>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/115286585"
+          style="position:absolute; left:-9999px;"
+          width="1"
+          height="1"
+          alt=""
+        />
+      </div>
+    </noscript>
   </body>
 </html>
 
