@@ -65,9 +65,8 @@ export default function WorkFilter(props: WorkFilterProps) {
           <div class="wf-views" role="group" aria-label="View mode">
             <button
               type="button"
-              class="wf-view-btn"
-              classList={{ on: view() === "grid" }}
-              aria-pressed={view() === "grid"}
+              class={["wf-view-btn", { on: view() === "grid" }]}
+              aria-pressed={view() === "grid" ? "true" : "false"}
               onClick={() => setView("grid")}
             >
               <span class="wf-dot" aria-hidden="true" />
@@ -75,9 +74,8 @@ export default function WorkFilter(props: WorkFilterProps) {
             </button>
             <button
               type="button"
-              class="wf-view-btn"
-              classList={{ on: view() === "index" }}
-              aria-pressed={view() === "index"}
+              class={["wf-view-btn", { on: view() === "index" }]}
+              aria-pressed={view() === "index" ? "true" : "false"}
               onClick={() => setView("index")}
             >
               <span class="wf-dot" aria-hidden="true" />
@@ -113,9 +111,8 @@ export default function WorkFilter(props: WorkFilterProps) {
           <div class="wf-pills" role="group" aria-label="Filter work by discipline">
             <button
               type="button"
-              class="wf-pill"
-              classList={{ on: active() === "All" }}
-              aria-pressed={active() === "All"}
+              class={["wf-pill", { on: active() === "All" }]}
+              aria-pressed={active() === "All" ? "true" : "false"}
               onClick={() => setActive("All")}
             >
               <span class="wf-dot" aria-hidden="true" />
@@ -125,9 +122,8 @@ export default function WorkFilter(props: WorkFilterProps) {
               {(cat) => (
                 <button
                   type="button"
-                  class="wf-pill"
-                  classList={{ on: active() === cat.label }}
-                  aria-pressed={active() === cat.label}
+                  class={["wf-pill", { on: active() === cat.label }]}
+                  aria-pressed={active() === cat.label ? "true" : "false"}
                   onClick={() => setActive(cat.label)}
                 >
                   <span class="wf-dot" aria-hidden="true" />

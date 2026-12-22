@@ -1,5 +1,4 @@
-import { createEffect } from "solid-js";
-import { useStore } from "@nanostores/solid";
+import { createEffect, createSignal, onSettled } from "solid-js";
 import { isMenuOpen, toggleMenu, closeMenu } from "../stores/ui";
 
 interface Link {
@@ -8,21 +7,31 @@ interface Link {
 }
 
 export default function MobileMenu(props: { links: Link[]; current: string }) {
-  const open = useStore(isMenuOpen);
+  const [open, setOpen] = createSignal(isMenuOpen.get());
   let btn!: HTMLButtonElement;
   let panel: HTMLElement | undefined;
 
-  createEffect(() => {
-    if (open()) {
-      document.body.style.overflow = "hidden";
-      panel?.querySelector("a")?.focus();
-    } else {
-      document.body.style.overflow = "";
-      if (panel && document.activeElement && panel.contains(document.activeElement)) {
-        btn?.focus();
+  onSettled(() => {
+    setOpen(isMenuOpen.get());
+    return isMenuOpen.subscribe((value) => {
+      setOpen(value);
+    });
+  });
+
+  createEffect(
+    () => open(),
+    (isOpen) => {
+      if (isOpen) {
+        document.body.style.overflow = "hidden";
+        panel?.querySelector("a")?.focus();
+      } else {
+        document.body.style.overflow = "";
+        if (panel && document.activeElement && panel.contains(document.activeElement)) {
+          btn?.focus();
+        }
       }
     }
-  });
+  );
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Escape") {
@@ -51,7 +60,7 @@ export default function MobileMenu(props: { links: Link[]; current: string }) {
         class="mmenu-btn"
         ref={btn}
         onClick={toggleMenu}
-        aria-expanded={open()}
+        aria-expanded={open() ? "true" : "false"}
         aria-controls="mobile-nav"
       >
         {open() ? "Close" : "Menu"}

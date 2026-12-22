@@ -1,4 +1,4 @@
-import { createSignal, For, onMount } from "solid-js";
+import { createSignal, For, onSettled } from "solid-js";
 import { actions, isInputError } from "astro:actions";
 import type { Inquiry } from "../lib/validation";
 
@@ -73,7 +73,7 @@ export default function ContactForm() {
   const [mailto, setMailto] = createSignal("");
 
   // Pre-fill fields when arriving from the interactive Scope Estimator
-  onMount(() => {
+  onSettled(() => {
     const params = new URLSearchParams(window.location.search);
     const track = params.get("track");
     const budget = params.get("budget");
@@ -264,7 +264,7 @@ export default function ContactForm() {
                 placeholder="Jane Smith"
                 value={values().name}
                 onInput={set("name")}
-                aria-invalid={Boolean(err("name"))}
+                aria-invalid={err("name") ? "true" : "false"}
                 aria-describedby={err("name") ? "f-name-err" : undefined}
               />
               {err("name") && (
@@ -283,7 +283,7 @@ export default function ContactForm() {
                 placeholder="you@brand.com"
                 value={values().email}
                 onInput={set("email")}
-                aria-invalid={Boolean(err("email"))}
+                aria-invalid={err("email") ? "true" : "false"}
                 aria-describedby={err("email") ? "f-email-err" : undefined}
               />
               {err("email") && (
@@ -299,7 +299,7 @@ export default function ContactForm() {
                 name="projectType"
                 value={values().projectType}
                 onChange={set("projectType")}
-                aria-invalid={Boolean(err("projectType"))}
+                aria-invalid={err("projectType") ? "true" : "false"}
                 aria-describedby={err("projectType") ? "f-projectType-err" : undefined}
               >
                 <option value="">Select…</option>
@@ -329,7 +329,7 @@ export default function ContactForm() {
               placeholder="What are you selling, what does success look like, and what is your target launch window?"
               value={values().message}
               onInput={set("message")}
-              aria-invalid={Boolean(err("message"))}
+              aria-invalid={err("message") ? "true" : "false"}
               aria-describedby={err("message") ? "f-message-err" : "f-message-hint"}
             />
             {!err("message") && (
@@ -355,7 +355,7 @@ export default function ContactForm() {
             <label for="f-whiteLabel">This is a white-label / agency inquiry</label>
           </div>
 
-          <button class="btn form-submit" type="submit" disabled={submitting()} aria-busy={submitting()}>
+          <button class="btn form-submit" type="submit" disabled={submitting()} aria-busy={submitting() ? "true" : "false"}>
             {submitting() ? "Sending inquiry…" : "Send inquiry"}{" "}
             <span aria-hidden="true">→</span>
           </button>

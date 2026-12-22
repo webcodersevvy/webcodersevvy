@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, onSettled, Show } from "solid-js";
 
 export interface CaseStudyStageProps {
   image?: string;
@@ -120,7 +120,7 @@ export default function CaseStudyStage(props: CaseStudyStageProps) {
   const accent = () => props.accentColor ?? "#E60000";
   const enable3D = () => props.enable3D ?? true;
 
-  onMount(() => {
+  onSettled(() => {
     if (!stageEl || !canvasEl) return;
     const container = stageEl;
     const canvas = canvasEl;
@@ -294,7 +294,7 @@ export default function CaseStudyStage(props: CaseStudyStageProps) {
     // Paint initial frame immediately
     draw(performance.now());
 
-    onCleanup(() => {
+    return () => {
       if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -304,7 +304,7 @@ export default function CaseStudyStage(props: CaseStudyStageProps) {
         if (fs) gl.deleteShader(fs);
         if (prog) gl.deleteProgram(prog);
       }
-    });
+    };
   });
 
   const onPointerMove = (e: PointerEvent) => {
@@ -340,8 +340,7 @@ export default function CaseStudyStage(props: CaseStudyStageProps) {
     >
       <div
         ref={plateEl}
-        class="cs-plate"
-        classList={{ "is-blueprint": mode() === "blueprint" }}
+        class={["cs-plate", { "is-blueprint": mode() === "blueprint" }]}
       >
         <Show
           when={props.image}
@@ -355,8 +354,7 @@ export default function CaseStudyStage(props: CaseStudyStageProps) {
             width="1600"
             height="1000"
             decoding="async"
-            class="cs-img"
-            classList={{ "is-blueprint": mode() === "blueprint" }}
+            class={["cs-img", { "is-blueprint": mode() === "blueprint" }]}
           />
         </Show>
         <canvas ref={canvasEl} class="cs-canvas" aria-hidden="true" />
@@ -377,18 +375,16 @@ export default function CaseStudyStage(props: CaseStudyStageProps) {
         <div class="cs-switch" role="group" aria-label="Stage view mode">
           <button
             type="button"
-            class="cs-mode-btn meta"
-            classList={{ on: mode() === "stage" }}
-            aria-pressed={mode() === "stage"}
+            class={["cs-mode-btn meta", { on: mode() === "stage" }]}
+            aria-pressed={mode() === "stage" ? "true" : "false"}
             onClick={() => switchMode("stage")}
           >
             3D Stage
           </button>
           <button
             type="button"
-            class="cs-mode-btn meta"
-            classList={{ on: mode() === "blueprint" }}
-            aria-pressed={mode() === "blueprint"}
+            class={["cs-mode-btn meta", { on: mode() === "blueprint" }]}
+            aria-pressed={mode() === "blueprint" ? "true" : "false"}
             onClick={() => switchMode("blueprint")}
           >
             Blueprint

@@ -184,9 +184,8 @@ export default function ScopeEstimator() {
               {(t) => (
                 <button
                   type="button"
-                  class="est-track"
-                  classList={{ on: t.id === trackId() }}
-                  aria-pressed={t.id === trackId()}
+                  class={["est-track", { on: t.id === trackId() }]}
+                  aria-pressed={t.id === trackId() ? "true" : "false"}
                   onClick={() => setTrackId(t.id)}
                 >
                   <span class="est-track-idx meta">{t.index}</span>
@@ -204,9 +203,8 @@ export default function ScopeEstimator() {
               {(tier) => (
                 <button
                   type="button"
-                  class="est-tier meta"
-                  classList={{ on: tier.id === tierId() }}
-                  aria-pressed={tier.id === tierId()}
+                  class={["est-tier meta", { on: tier.id === tierId() }]}
+                  aria-pressed={tier.id === tierId() ? "true" : "false"}
                   onClick={() => setTierId(tier.id)}
                 >
                   {tier.label}
@@ -226,9 +224,8 @@ export default function ScopeEstimator() {
                 return (
                   <button
                     type="button"
-                    class="est-addon meta"
-                    classList={{ on: isOn() }}
-                    aria-pressed={isOn()}
+                    class={["est-addon meta", { on: isOn() }]}
+                    aria-pressed={isOn() ? "true" : "false"}
                     onClick={() => toggleAddon(a.id)}
                   >
                     <span class="est-addon-dot" aria-hidden="true" />
@@ -251,9 +248,8 @@ export default function ScopeEstimator() {
           </div>
           <button
             type="button"
-            class="est-toggle"
-            classList={{ on: isAgency() }}
-            aria-pressed={isAgency()}
+            class={["est-toggle", { on: isAgency() }]}
+            aria-pressed={isAgency() ? "true" : "false"}
             aria-label="Toggle agency white-label partnership"
             onClick={() => setIsAgency((v) => !v)}
           >
