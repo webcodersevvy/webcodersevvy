@@ -27,7 +27,7 @@ evidence:
     alt: "Desktop mockup of SERAVOLT Modular Handbags Shopify storefront featuring WebGL brass blueprint stage and architectural typography."
     caption: "SERAVOLT flagship — raw WebGL <sv-brass-stage> architectural grid with Brushed Volt Brass sheen."
   - image: "images/work/16-seravolt-shopify-theme-2.jpg"
-    alt: "Tablet and mobile mockup displaying SERAVOLT modular handbag chassis/module picker and native <sv-cart-drawer>."
+    alt: "Tablet and mobile mockup displaying SERAVOLT modular handbag chassis/module picker and native sv-cart-drawer Web Component."
     caption: "Modular chassis variant picker, seravolt.* engineering specs, and native cart drawer."
 ---
 

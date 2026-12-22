@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import CTA from "../components/CTA.astro";
+import JsonLd from "../components/JsonLd.astro";
 
 const principles = [
   {
@@ -36,6 +37,36 @@ const facts = [
     value: "Independent Brands · Merchants · Creative Agencies",
   },
 ];
+
+const SITE = "https://webcodersevvy.vercel.app";
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${SITE}/about/#page`,
+      url: `${SITE}/about/`,
+      name: "About — Sevvy · webcodersevvy",
+      description:
+        "Sewak Singh (Sevvy) — freelance web designer and developer specializing in Shopify OS 2.0, headless commerce, Framer, and frontend engineering.",
+      mainEntity: {
+        "@type": "Person",
+        name: "Sewak Singh",
+        alternateName: ["Sevvy", "webcodersevvy"],
+        jobTitle: "Freelance Web Designer & Developer",
+        url: `${SITE}/about/`,
+        image: `${SITE}/images/about-portrait.webp`,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "About", item: `${SITE}/about/` },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
@@ -43,6 +74,7 @@ const facts = [
   description="Sewak Singh (Sevvy) — freelance web designer and developer working at the intersection of commerce, editorial typography, and sub-second frontend engineering."
   canonicalPath="/about"
 >
+  <JsonLd data={structured} />
   <PageHeader
     eyebrow='About — Sewak Singh ("Sevvy")'
     title="Designer who ships code."

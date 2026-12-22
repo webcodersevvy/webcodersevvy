@@ -2,6 +2,35 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ContactForm from "../components/ContactForm.tsx";
+import JsonLd from "../components/JsonLd.astro";
+
+const SITE = "https://webcodersevvy.vercel.app";
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE}/contact/#page`,
+      url: `${SITE}/contact/`,
+      name: "Contact — webcodersevvy",
+      description:
+        "Start a project with Sevvy — Shopify OS 2.0, headless commerce, Webflow, Framer, performance audits, and white-label NDA inquiries.",
+      mainEntity: {
+        "@type": "Person",
+        name: "Sewak Singh",
+        alternateName: "Sevvy",
+        email: "mailto:webcodersevvy@gmail.com",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Contact", item: `${SITE}/contact/` },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
@@ -9,6 +38,7 @@ import ContactForm from "../components/ContactForm.tsx";
   description="Start a project with Sevvy — Shopify OS 2.0, headless commerce, Webflow, Framer, performance audits, and white-label NDA inquiries."
   canonicalPath="/contact"
 >
+  <JsonLd data={structured} />
   <PageHeader
     eyebrow="Contact — Direct inquiry"
     title="Start a project."
