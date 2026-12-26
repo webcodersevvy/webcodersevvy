@@ -184,7 +184,7 @@ const faqJsonLd = {
 
   .stage-card {
     background: var(--ground);
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
@@ -224,7 +224,7 @@ const faqJsonLd = {
 
   .stage-sub {
     background: var(--surface-alabaster);
-    padding: var(--s-4);
+    padding: var(--card-pad);
     display: grid;
     gap: var(--s-2);
     align-content: start;
@@ -262,9 +262,9 @@ const faqJsonLd = {
     align-items: center;
     justify-content: space-between;
     gap: var(--s-4);
-    padding: var(--s-5) var(--s-6);
+    padding: var(--card-pad);
     font-weight: 500;
-    font-size: 1rem;
+    font-size: var(--body);
     cursor: pointer;
     color: var(--ink);
     transition: background-color var(--dur-1) var(--ease-out);
@@ -293,17 +293,17 @@ const faqJsonLd = {
 
   .qa-ans {
     margin: 0;
-    padding: 0 var(--s-6) var(--s-5);
+    padding: 0 var(--card-pad) var(--card-pad);
     color: var(--ink-secondary);
-    font-size: 0.94rem;
-    line-height: 1.65;
+    font-size: var(--body-sm);
+    line-height: 1.62;
     max-width: 72ch;
+    text-align: justify;
   }
 
   @media (min-width: 810px) {
     .stage-card {
       grid-template-columns: 0.9fr 1.1fr;
-      padding: var(--s-8);
       gap: var(--s-8);
       align-items: start;
     }

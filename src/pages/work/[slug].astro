@@ -323,11 +323,12 @@ const structured = {
 
   .cs-h1 {
     margin: 0;
-    font-size: clamp(1.85rem, 4.4vw, 3.45rem);
+    font-size: var(--h-1);
     line-height: 1.06;
     letter-spacing: -0.035em;
     max-width: 18ch;
     overflow-wrap: anywhere;
+    text-align: justify;
   }
 
   .cs-lead {
@@ -361,7 +362,7 @@ const structured = {
 
   .cs-specs > div {
     background: var(--surface-alabaster);
-    padding: var(--s-4);
+    padding: var(--card-pad);
     display: grid;
     gap: 0.3rem;
     min-width: 0;
@@ -413,7 +414,7 @@ const structured = {
 
   .cs-card {
     background: var(--ground);
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: grid;
     gap: var(--s-6);
     min-width: 0;
@@ -485,10 +486,11 @@ const structured = {
   }
 
   .cs-fig figcaption {
-    padding: var(--s-3) var(--s-4);
+    padding: var(--card-pad);
     color: var(--ink-muted);
-    font-size: 0.7rem;
+    font-size: var(--meta);
     overflow-wrap: anywhere;
+    text-align: justify;
   }
 
   /* Prev / Next */
@@ -526,16 +528,8 @@ const structured = {
       margin-top: var(--s-6);
     }
 
-    .cs-specs > div {
-      padding: var(--s-4) var(--s-5);
-    }
-
     .cs-cover-wrap {
       margin-top: var(--s-6);
-    }
-
-    .cs-card {
-      padding: var(--s-6);
     }
 
     .cs-body-grid {

@@ -133,7 +133,7 @@ const structured = {
 
   .svc-card {
     background: var(--ground);
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
@@ -177,7 +177,7 @@ const structured = {
 
   .svc-right {
     background: var(--surface-alabaster);
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: grid;
     gap: var(--s-5);
     min-width: 0;
@@ -220,7 +220,7 @@ const structured = {
 
   .enga-card {
     background: var(--ground);
-    padding: var(--s-6);
+    padding: var(--card-pad);
     display: grid;
     gap: var(--s-3);
     align-content: start;
@@ -236,7 +236,6 @@ const structured = {
   @media (min-width: 810px) {
     .svc-card {
       grid-template-columns: 1.15fr 1fr;
-      padding: var(--s-8);
       gap: var(--s-8);
       align-items: stretch;
     }
@@ -257,7 +256,7 @@ const structured = {
   }
 
   .est-left {
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: flex;
     flex-direction: column;
     gap: var(--s-6);
@@ -452,7 +451,7 @@ const structured = {
   .est-right {
     background: var(--surface-obsidian);
     color: var(--ink-on-dark);
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -551,11 +550,12 @@ const structured = {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--s-4) var(--s-5);
+    gap: 0.75em;
+    padding: 1.05em 1.4em;
     background: var(--accent-aa);
     color: #fff;
     text-decoration: none;
-    font-size: 0.75rem;
+    font-size: clamp(0.7rem, 0.78vw, 0.78rem);
     letter-spacing: 0.09em;
     transition: background-color var(--dur-1) var(--ease-out);
   }
@@ -569,21 +569,11 @@ const structured = {
     .est-tracks {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .est-left,
-    .est-right {
-      padding: var(--s-6);
-    }
   }
 
   @media (min-width: 1200px) {
     .est {
       grid-template-columns: 1.12fr 0.88fr;
-    }
-
-    .est-left,
-    .est-right {
-      padding: var(--s-8);
     }
   }
 </style>

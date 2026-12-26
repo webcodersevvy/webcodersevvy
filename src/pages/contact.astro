@@ -124,7 +124,7 @@ const structured = {
 
   .form-card {
     background: var(--ground);
-    padding: var(--s-5);
+    padding: var(--card-pad);
     min-width: 0;
   }
 
@@ -137,7 +137,7 @@ const structured = {
 
   .acard {
     background: var(--ground);
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: grid;
     gap: var(--s-3);
     min-width: 0;
@@ -205,10 +205,6 @@ const structured = {
       grid-template-columns: 1.25fr 0.95fr;
       gap: var(--s-8);
     }
-
-    .form-card {
-      padding: var(--s-8);
-    }
   }
 </style>
 
@@ -251,7 +247,7 @@ const structured = {
 
   .fsent {
     background: var(--surface-alabaster);
-    padding: var(--s-8);
+    padding: var(--card-pad);
     display: grid;
     gap: var(--s-4);
   }
@@ -302,13 +298,13 @@ const structured = {
   .field input,
   .field select,
   .field textarea {
-    font: inherit;
-    font-size: 0.92rem;
+    font-family: var(--font-body);
+    font-size: var(--body-sm);
     color: var(--ink);
     background: var(--surface-alabaster);
     border: var(--rule);
     border-radius: 0;
-    padding: 0.78rem 0.9rem;
+    padding: 0.72em 0.9em;
     width: 100%;
     transition: border-color var(--dur-1) var(--ease-out),
       background-color var(--dur-1) var(--ease-out);

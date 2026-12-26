@@ -127,7 +127,7 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
   }
 
   .wbody {
-    padding: var(--s-5);
+    padding: var(--card-pad);
     display: flex;
     flex-direction: column;
     gap: var(--s-3);
@@ -148,6 +148,7 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
 
   .wtitle {
     transition: color var(--dur-1) var(--ease-out);
+    text-align: justify;
   }
 
   .wcard:hover .wtitle {

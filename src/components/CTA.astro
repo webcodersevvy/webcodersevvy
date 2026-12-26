@@ -92,11 +92,12 @@ const { bgColor = "var(--ground)" } = Astro.props;
   .cta-title {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+    font-size: clamp(1.75rem, 3.3vw, 2.75rem);
     line-height: 1.05;
     letter-spacing: -0.035em;
     margin: 0;
     max-width: 15ch;
+    text-align: justify;
   }
 
   .cta-mail {
@@ -113,7 +114,7 @@ const { bgColor = "var(--ground)" } = Astro.props;
   .cta-card {
     background: var(--surface-obsidian);
     color: var(--ink-on-dark);
-    padding: var(--s-6);
+    padding: var(--card-pad);
     display: grid;
     gap: var(--s-5);
     min-width: 0;
@@ -160,10 +161,6 @@ const { bgColor = "var(--ground)" } = Astro.props;
     .cta-grid {
       grid-template-columns: 1fr 1.05fr;
       gap: var(--s-12);
-    }
-
-    .cta-card {
-      padding: var(--s-8);
     }
   }
 </style>

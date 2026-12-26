@@ -34,14 +34,14 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: "Geist",
+      name: "Cormorant",
       cssVariable: "--font-body",
-      weights: [400, 500],
+      weights: [400, 500, 600],
       styles: ["normal"],
       subsets: ["latin"],
       formats: ["woff2"],
       display: "swap",
-      fallbacks: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      fallbacks: ["Georgia", "Times New Roman", "serif"],
       optimizedFallbacks: true,
     },
     {
