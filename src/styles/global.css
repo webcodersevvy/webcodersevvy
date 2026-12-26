@@ -66,10 +66,18 @@ figcaption {
   text-align: justify;
 }
 
-p {
+p,
+li {
   text-align: justify;
 }
 
+nav li,
+footer li,
+.logo-row li,
+.profiles li,
+.nav-drawer-item,
+.cols li,
+.desk li,
 p.eyebrow,
 p.meta,
 .wf-label,
