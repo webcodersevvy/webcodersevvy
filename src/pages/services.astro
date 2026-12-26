@@ -133,16 +133,18 @@ const structured = {
 
   .svc-card {
     background: var(--ground);
-    padding: var(--s-6);
+    padding: var(--s-5);
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
+    min-width: 0;
   }
 
   .svc-left {
     display: flex;
     flex-direction: column;
     gap: var(--s-3);
+    min-width: 0;
   }
 
   .svc-idx {
@@ -178,6 +180,7 @@ const structured = {
     padding: var(--s-5);
     display: grid;
     gap: var(--s-5);
+    min-width: 0;
   }
 
   .svc-box-group {
@@ -248,20 +251,24 @@ const structured = {
 <style is:global>
   .est {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     background: var(--surface-alabaster);
+    min-width: 0;
   }
 
   .est-left {
-    padding: var(--s-6);
+    padding: var(--s-5);
     display: flex;
     flex-direction: column;
     gap: var(--s-6);
+    min-width: 0;
   }
 
   .est-group {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
+    min-width: 0;
   }
 
   .est-step {
@@ -272,8 +279,9 @@ const structured = {
 
   .est-tracks {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-2);
+    min-width: 0;
   }
 
   .est-track {
@@ -444,23 +452,27 @@ const structured = {
   .est-right {
     background: var(--surface-obsidian);
     color: var(--ink-on-dark);
-    padding: var(--s-6);
+    padding: var(--s-5);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: var(--s-8);
+    min-width: 0;
   }
 
   .est-out {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-5);
+    min-width: 0;
   }
 
   .est-out-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: var(--s-3);
+    gap: var(--s-2) var(--s-3);
     font-size: 0.7rem;
   }
 
@@ -551,6 +563,17 @@ const structured = {
   .est-cta:hover {
     background: var(--accent);
     color: #fff;
+  }
+
+  @media (min-width: 810px) {
+    .est-tracks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .est-left,
+    .est-right {
+      padding: var(--s-6);
+    }
   }
 
   @media (min-width: 1200px) {

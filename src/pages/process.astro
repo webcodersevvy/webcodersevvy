@@ -184,16 +184,18 @@ const faqJsonLd = {
 
   .stage-card {
     background: var(--ground);
-    padding: var(--s-6);
+    padding: var(--s-5);
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
+    min-width: 0;
   }
 
   .stage-left {
     display: grid;
     gap: var(--s-2);
     align-content: start;
+    min-width: 0;
   }
 
   .stage-title {
@@ -215,16 +217,18 @@ const faqJsonLd = {
 
   .stage-right {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
+    min-width: 0;
   }
 
   .stage-sub {
     background: var(--surface-alabaster);
-    padding: var(--s-5);
+    padding: var(--s-4);
     display: grid;
     gap: var(--s-2);
     align-content: start;
+    min-width: 0;
   }
 
   .stage-sub-h {

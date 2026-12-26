@@ -179,20 +179,25 @@ const structured = {
 <style is:global>
   .wf {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-8);
+    min-width: 0;
   }
 
   .wf-controls {
     background: var(--ground);
-    padding: var(--s-5);
+    padding: var(--s-4);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-5);
+    min-width: 0;
   }
 
   .wf-top {
     display: flex;
     flex-direction: column;
     gap: var(--s-4);
+    min-width: 0;
   }
 
   .wf-views {
@@ -202,6 +207,7 @@ const structured = {
     padding: 2px;
     background-color: var(--surface-alabaster);
     border: 1px solid var(--line);
+    max-width: 100%;
   }
 
   .wf-view-btn,
@@ -209,18 +215,18 @@ const structured = {
   .wf-reset {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     min-height: 36px;
-    padding: 0 0.9rem;
+    padding: 0.4rem 0.65rem;
     background: var(--ground);
     border: var(--rule-strong);
     color: var(--ink-secondary);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
-    white-space: nowrap;
+    min-width: 0;
     transition:
       background-color var(--dur-1) var(--ease-out),
       border-color var(--dur-1) var(--ease-out),
@@ -302,10 +308,11 @@ const structured = {
 
   .wf-pills {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: center;
-    justify-items: center;
+    justify-items: stretch;
     gap: 2px;
+    min-width: 0;
   }
 
   .wf-pill {
@@ -313,6 +320,7 @@ const structured = {
     display: flex;
     justify-content: center;
     text-align: center;
+    overflow-wrap: anywhere;
   }
 
   /* 3-Column Card Grid */
@@ -407,6 +415,7 @@ const structured = {
     font-weight: 500;
     line-height: 1.18;
     letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
   }
 
   .wf-desc {

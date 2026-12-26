@@ -63,7 +63,7 @@ const { bgColor = "var(--ground)" } = Astro.props;
 
   .cta-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-8);
     align-items: center;
   }
@@ -72,6 +72,7 @@ const { bgColor = "var(--ground)" } = Astro.props;
     display: grid;
     gap: var(--s-4);
     align-content: start;
+    min-width: 0;
   }
 
   .cta-eye {
@@ -112,9 +113,10 @@ const { bgColor = "var(--ground)" } = Astro.props;
   .cta-card {
     background: var(--surface-obsidian);
     color: var(--ink-on-dark);
-    padding: var(--s-7);
+    padding: var(--s-6);
     display: grid;
     gap: var(--s-5);
+    min-width: 0;
   }
 
   .clock-line {

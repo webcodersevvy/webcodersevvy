@@ -212,13 +212,15 @@ const platforms = [
   .ctas {
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     gap: var(--s-3);
     padding-top: var(--s-1);
     max-width: 100%;
   }
 
   .ctas .btn {
-    width: 100%;
+    flex: 1 1 140px;
+    min-width: 0;
   }
 
   .spec-strip {

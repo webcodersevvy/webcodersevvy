@@ -117,26 +117,30 @@ const structured = {
 <style>
   .cgrid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
     align-items: start;
   }
 
   .form-card {
     background: var(--ground);
-    padding: var(--s-6);
+    padding: var(--s-5);
+    min-width: 0;
   }
 
   .aside {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-4);
+    min-width: 0;
   }
 
   .acard {
     background: var(--ground);
-    padding: var(--s-6);
+    padding: var(--s-5);
     display: grid;
     gap: var(--s-3);
+    min-width: 0;
   }
 
   .acard-email {
@@ -147,6 +151,7 @@ const structured = {
     text-decoration: none;
     color: var(--ink);
     font-size: 0.78rem;
+    overflow-wrap: anywhere;
   }
 
   .acard-email a:hover {
