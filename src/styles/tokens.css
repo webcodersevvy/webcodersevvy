@@ -33,15 +33,15 @@
   --ink-40: var(--ink-muted);
   --accent-strong: var(--accent-aa);
 
-  /* Fluid Type Scale (mobile-first, tuned to 390 / 810 / 1200 + Cormorant body serif) */
+  /* Fluid Type Scale (mobile-first, tuned to 390 / 810 / 1200 + Public Sans body) */
   --h-display: clamp(1.95rem, 3.1vw, 3.6rem);
   --h-1: clamp(1.95rem, 4.2vw, 3.45rem);
   --h-2: clamp(1.65rem, 3.2vw, 2.85rem);
-  --h-3: clamp(1.2rem, 1.8vw, 1.5rem);
-  --lead: clamp(1.12rem, 1.45vw, 1.32rem);
-  --body: clamp(1.06rem, 1.15vw, 1.18rem);
-  --body-sm: clamp(0.98rem, 1.05vw, 1.08rem);
-  --meta: clamp(0.7rem, 0.78vw, 0.76rem);
+  --h-3: clamp(1.18rem, 1.75vw, 1.48rem);
+  --lead: clamp(1.02rem, 1.25vw, 1.15rem);
+  --body: clamp(0.94rem, 1.02vw, 1rem);
+  --body-sm: clamp(0.86rem, 0.92vw, 0.92rem);
+  --meta: clamp(0.68rem, 0.74vw, 0.74rem);
 
   /* Spacing scale */
   --s-1: 0.25rem;

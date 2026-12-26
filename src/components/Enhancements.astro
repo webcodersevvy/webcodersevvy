@@ -8,7 +8,11 @@
 ---
 
 <script>
-  let lenisInstance: { destroy?: () => void } | null = null;
+  let lenisInstance: {
+    destroy?: () => void;
+    scrollTo?: (target: number, opts?: { immediate?: boolean }) => void;
+    resize?: () => void;
+  } | null = null;
   let clockTimer: number | undefined;
   let revealObserver: IntersectionObserver | null = null;
   let scrollHandler: (() => void) | null = null;
@@ -147,6 +151,21 @@
       else window.setTimeout(boot, 1000);
     }
   }
+
+  document.addEventListener("astro:after-swap", () => {
+    if (lenisInstance?.scrollTo) {
+      lenisInstance.scrollTo(0, { immediate: true });
+      lenisInstance.resize?.();
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-group]");
+    for (const el of targets) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 1.05) {
+        revealElement(el);
+      }
+    }
+  });
 
   document.addEventListener("astro:page-load", initSiteEnhancements);
 </script>

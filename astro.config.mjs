@@ -10,6 +10,12 @@ export default defineConfig({
   output: "static",
   integrations: [solid(), sitemap()],
 
+  // Instant route switching: prefetch all internal links on hover (and top nav on load).
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "hover",
+  },
+
   // Native Astro Image Optimization (Sharp):
   // responsive srcset generation, automatic width/height (zero CLS), AVIF/WebP via <Picture />.
   image: {
@@ -34,14 +40,14 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: "Cormorant",
+      name: "Public Sans",
       cssVariable: "--font-body",
-      weights: [400, 500, 600],
+      weights: [400, 500],
       styles: ["normal"],
       subsets: ["latin"],
       formats: ["woff2"],
       display: "swap",
-      fallbacks: ["Georgia", "Times New Roman", "serif"],
+      fallbacks: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       optimizedFallbacks: true,
     },
     {

@@ -16,7 +16,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 <header class="site-head">
   <div class="bar-surface">
     <div class="wrap bar">
-      <a class="wordmark" href="/" aria-label="webcodersevvy — home">
+      <a class="wordmark" href="/" aria-label="webcodersevvy — home" data-astro-prefetch="load">
         webcodersevvy<span class="dot" aria-hidden="true"></span>
       </a>
       <nav class="desk" aria-label="Primary">
@@ -27,7 +27,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
               (l.href !== "/" && current.startsWith(`${l.href}/`));
             return (
               <li>
-                <a href={l.href} aria-current={active ? "page" : undefined}>
+                <a href={l.href} aria-current={active ? "page" : undefined} data-astro-prefetch="load">
                   {l.label}
                 </a>
               </li>
@@ -39,7 +39,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
             <span class="status-dot" aria-hidden="true"></span>
             Available
           </span>
-          <a class="btn btn-compact" href="/contact">
+          <a class="btn btn-compact" href="/contact" data-astro-prefetch="load">
             Start a project <span aria-hidden="true">→</span>
           </a>
         </div>
