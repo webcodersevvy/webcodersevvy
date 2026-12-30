@@ -41,10 +41,9 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
                     src={cover.image}
                     formats={["avif", "webp"]}
                     fallbackFormat="jpeg"
-                    widths={[
-                      480, 800, 1200, 1440, 1600, 1920, 2048, 3600, 4096, 5760,
-                    ]}
-                    sizes="(max-width: 809px) calc(100vw - (32 * 2)px), 100vw"
+                    widths={[800, 1200, 1600, 1920, 2400, 3200, 3840]}
+                    sizes="(max-width: 809px) calc(100vw - (16 * 2)px), (max-width: 1199px) calc(50vw - (32 * 2)px), calc(50vw - (64 * 2)px)"
+                    quality={85}
                     alt={cover.alt}
                     loading="lazy"
                     decoding="async"

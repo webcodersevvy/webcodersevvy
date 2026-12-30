@@ -17,9 +17,10 @@ const { image, alt, caption } = Astro.props;
       <Picture
         src={image}
         formats={["avif", "webp"]}
-        fallbackFormat="webp"
-        widths={[400, 640, 880, 1200, 1600]}
-        sizes="(max-width: 809px) calc(100vw - 32px), (max-width: 1199px) calc(100vw - 64px), 1248px"
+        fallbackFormat="jpeg"
+        widths={[1200, 1600, 1920, 2400, 3200, 3840]}
+        sizes="(max-width: 809px) calc(100vw - (16 * 2)px), (max-width: 1199px) calc(100vw - (32 * 2)px), calc(100vw - (64 * 2)px)"
+        quality={90}
         alt={alt}
         loading="eager"
         fetchpriority="high"
@@ -42,7 +43,7 @@ const { image, alt, caption } = Astro.props;
 
   .cs-cover-frame {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--surface-tinted);
   }
