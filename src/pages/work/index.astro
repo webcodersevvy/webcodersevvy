@@ -110,7 +110,12 @@ const structured = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: "Work", item: `${SITE}/work/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Work",
+          item: `${SITE}/work/`,
+        },
       ],
     },
   ],
@@ -143,8 +148,8 @@ const structured = {
                       srcset={p.coverSrcSet}
                       sizes="(max-width: 809px) calc(100vw - 32px), (max-width: 1199px) 46vw, 31vw"
                       alt={p.coverAlt || p.title}
-                      width={p.coverWidth || 1200}
-                      height={p.coverHeight || 900}
+                      width={p.coverWidth || 1920}
+                      height={p.coverHeight || 1080}
                       loading="lazy"
                       decoding="async"
                     />
@@ -355,7 +360,7 @@ const structured = {
   }
 
   .wf-media {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--surface-tinted);
   }

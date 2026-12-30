@@ -38,13 +38,13 @@ const slugOf = (e: WorkEntry) => e.id.replace(/\.mdx?$/, "");
 
 const engagementLabel =
   d.kind === "concept"
-    ? "Concept · Open Source"
+    ? "Custom Theme"
     : d.projectType === "White-label Development"
       ? "Agency Partner · NDA"
       : "Client Engagement";
 
 const repoShort = d.repoUrl
-  ? `GitHub: ${d.repoUrl
+  ? `${d.repoUrl
       .replace(/^https?:\/\/(www\.)?github\.com\//, "")
       .replace(/\/$/, "")
       .replace("/", " / ")}`
@@ -253,7 +253,7 @@ const structured = {
         <nav class="cs-prevnext" aria-label="More case studies">
           {prev ? (
             <a class="cs-pn meta" href={`/work/${slugOf(prev)}`} rel="prev">
-              <span aria-hidden="true">( PREV ) - </span> {prev.data.title}
+              <span aria-hidden="true">PREV - </span> {prev.data.title}
             </a>
           ) : (
             <span />
@@ -264,7 +264,7 @@ const structured = {
               href={`/work/${slugOf(next)}`}
               rel="next"
             >
-              {next.data.title} <span aria-hidden="true">- ( NEXT )</span>
+              {next.data.title} <span aria-hidden="true">- NEXT</span>
             </a>
           ) : (
             <span />
